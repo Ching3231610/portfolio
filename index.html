@@ -368,7 +368,7 @@
 
     .modal-card {
       background: #FFFFFF;
-      max-width: 680px;
+      max-width: 760px;
       width: 100%;
       border-radius: var(--radius-lg);
       padding: 32px;
@@ -413,8 +413,60 @@
     .modal-text {
       font-size: 0.98rem;
       color: var(--text-secondary);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       white-space: pre-line;
+    }
+
+    /* 彈窗內多圖集區 */
+    .modal-gallery-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .modal-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .modal-gallery img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      cursor: zoom-in;
+      transition: transform 0.2s;
+    }
+
+    .modal-gallery img:hover {
+      transform: scale(1.02);
+    }
+
+    /* 圖片放大燈箱 Lightbox */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 18, 24, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 300;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-backdrop img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: var(--radius-md);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
     /* 頁尾 */
@@ -470,7 +522,7 @@
       <div class="section-header">
         <div>
           <h2 class="section-title">精選作品與專案</h2>
-          <p class="section-subtitle">點擊任意卡片可檢視完整創作理念、負責分工與影片連結</p>
+          <p class="section-subtitle">點擊任意卡片可檢視完整創作理念、多張劇照花絮與影片連結</p>
         </div>
         <div class="filter-group">
           <button class="filter-btn active" data-filter="all">全部作品</button>
@@ -487,10 +539,11 @@
           data-title="《鯨魚鯨魚！帶我到夢裡》互動網頁專題"
           data-role="UI/UX 資訊架構・設計系統・Figma 原型與前端切版"
           data-desc="針對約 5.5 分鐘無對白 2D+3D 兒童動畫設計的專屬互動展示網頁。以夢境青藍與暖陽橘建立明亮清透的雜誌感視覺系統，整合故事摘要、創作初衷、2D 角色三視圖與 3D 場景幕後解析，降低親子與一般觀眾的觀影理解門檻。"
+          data-gallery="images/whale-ui-1.jpg, images/whale-ui-2.jpg, images/whale-ui-3.jpg"
           data-link="https://你的雲端或Figma原型連結">
           <div class="card-thumb">
-            <!-- 換成你的圖片：<img src="images/whale-ui.jpg" alt="互動網頁專題"> -->
-            <div class="thumb-placeholder">放入 Figma 網頁設計全覽圖</div>
+            <!-- 換成你的封面圖：<img src="images/whale-ui-1.jpg" alt="互動網頁專題"> -->
+            <div class="thumb-placeholder">放入 Figma 網頁設計封面圖</div>
           </div>
           <div class="card-body">
             <span class="card-tag">UI/UX 網頁設計</span>
@@ -505,10 +558,11 @@
           data-title="《鯨魚鯨魚！帶我到夢裡》2D+3D 結合動畫"
           data-role="3D 動畫分鏡・Blender 動畫製作・最終剪輯"
           data-desc="片長約 5.5 分鐘、適合 3 至 12 歲兒童觀賞的無對白動畫。透過小男孩跟隨大鯨魚潛入深海夢境的奇幻旅程，融合手繪 2D 角色表現力與 Blender 3D 深海光影場景，傳遞陪伴與勇氣的情感核心。"
+          data-gallery="images/whale-3d-1.jpg, images/whale-3d-2.jpg, images/whale-3d-3.jpg, images/whale-2d-char.jpg"
           data-link="https://你的動畫完整版雲端連結">
           <div class="card-thumb">
-            <!-- 換成你的圖片：<img src="images/whale-3d.jpg" alt="鯨魚動畫劇照"> -->
-            <div class="thumb-placeholder">放入鯨魚動畫 3D 劇照</div>
+            <!-- 換成你的封面圖：<img src="images/whale-3d-1.jpg" alt="鯨魚動畫劇照"> -->
+            <div class="thumb-placeholder">放入鯨魚動畫 3D 封面圖</div>
           </div>
           <div class="card-body">
             <span class="card-tag">2D+3D 結合動畫</span>
@@ -523,14 +577,11 @@
           data-title="《三輪》旺旺孝親短影音"
           data-role="2025 金犢獎全球銅獎｜導演・剪輯"
           data-desc="榮獲 2025 金犢獎旺旺孝親短影音組全球銅獎。本片採用 LOG 格式拍攝以增加後製空間，美學風格上嘗試營造懷舊色調與記憶斑駁的電影感，透過精準剪輯處理四三拍的輕快節奏，部分畫面以彈性速度增加劇情流暢感，引發觀眾共鳴。"
+          data-gallery="images/sanlun-1.jpg, images/sanlun-2.jpg"
           data-link="https://drive.google.com/drive/u/0/folders/1xMISNORYe1ZFmwuFm2pGnHHO-n3ZGu_X">
           <div class="card-thumb">
-            <!-- 換成你的圖片：<img src="images/sanlun.jpg" alt="三輪短片劇照"> -->
-            <!-- 換成你的圖片：<img src="images/sanlun1.jpg" alt="三輪短片劇照"> -->
-            <!-- 換成你的圖片：<img src="images/sanlun2.jpg" alt="三輪短片劇照"> -->
-            <!-- 換成你的圖片：<img src="images/sanlun3.jpg" alt="三輪短片劇照"> -->
-            <!-- 換成你的圖片：<img src="images/sanlun4.jpg" alt="三輪短片劇照"> -->
-            <div class="thumb-placeholder">放入《三輪》短片劇照</div>
+            <!-- 換成你的封面圖：<img src="images/sanlun-1.jpg" alt="三輪短片劇照"> -->
+            <div class="thumb-placeholder">放入《三輪》短片封面圖</div>
           </div>
           <div class="card-body">
             <span class="card-tag award">2025 金犢獎全球銅獎</span>
@@ -545,10 +596,11 @@
           data-title="《最近的距離》直播廣告短片"
           data-role="2026 金犢獎映客直播廣告組優選｜副導演"
           data-desc="榮獲 2026 金犢獎映客直播廣告組優選。本件廣告以「最近的距離」作為發想，劇情以青年男女的曖昧開場，進入柔道競技的反轉，意在尋找陌生男女第一次面對面接觸、15 公分距離內的最合理情境；並帶出透過映客直播找到同頻共振的 Ta，體現美好就在身邊。"
+          data-gallery="images/distance-1.jpg, images/distance-2.jpg"
           data-link="https://你的最近的距離雲端連結">
           <div class="card-thumb">
-            <!-- 換成你的圖片：<img src="images/distance.jpg" alt="最近的距離劇照"> -->
-            <div class="thumb-placeholder">放入《最近的距離》劇照</div>
+            <!-- 換成你的封面圖：<img src="images/distance-1.jpg" alt="最近的距離劇照"> -->
+            <div class="thumb-placeholder">放入《最近的距離》封面圖</div>
           </div>
           <div class="card-body">
             <span class="card-tag award">2026 金犢獎優選</span>
@@ -563,10 +615,11 @@
           data-title="《青春巴斯塔》青春有影"
           data-role="2025 第十一屆青春有影大學盃百大精選獎｜演員・飾 KIKI"
           data-desc="榮獲 2025 第十一屆青春有影大學盃百大精選獎。透過實際參與鏡頭前表演，培養跨領域換位思考——表演不僅是情緒的釋放，更是對景別、走位與鏡頭語言的精準配合。"
+          data-gallery="images/pasta-1.jpg, images/pasta-2.jpg"
           data-link="https://你的青春巴斯塔雲端連結">
           <div class="card-thumb">
-            <!-- 換成你的圖片：<img src="images/pasta.jpg" alt="青春巴斯塔劇照"> -->
-            <div class="thumb-placeholder">放入《青春巴斯塔》劇照</div>
+            <!-- 換成你的封面圖：<img src="images/pasta-1.jpg" alt="青春巴斯塔劇照"> -->
+            <div class="thumb-placeholder">放入《青春巴斯塔》封面圖</div>
           </div>
           <div class="card-body">
             <span class="card-tag award">2025 青春有影百大精選獎</span>
@@ -581,10 +634,11 @@
           data-title="《事事順暢》品牌形象廣告"
           data-role="2025 金犢獎太陽星全效克菲爾益生菌形象廣告設計獎｜副導演"
           data-desc="參與 2025 金犢獎太陽星全效克菲爾益生菌形象廣告製作，擔任副導演負責現場拍攝進度掌控、鏡位銜接與表演節奏協調，將產品機能轉化為生活化的幽默敘事。"
+          data-gallery="images/smooth-1.jpg, images/smooth-2.jpg"
           data-link="https://你的事事順暢雲端連結">
           <div class="card-thumb">
-            <!-- 換成你的圖片：<img src="images/smooth.jpg" alt="事事順暢劇照"> -->
-            <div class="thumb-placeholder">放入《事事順暢》劇照</div>
+            <!-- 換成你的封面圖：<img src="images/smooth-1.jpg" alt="事事順暢劇照"> -->
+            <div class="thumb-placeholder">放入《事事順暢》封面圖</div>
           </div>
           <div class="card-body">
             <span class="card-tag">商業廣告製作</span>
@@ -599,10 +653,11 @@
           data-title="《希望的種子》微電影"
           data-role="2023 大和影展參賽作品｜攝影"
           data-desc="2023 大和影展參賽微電影作品，擔任攝影負責畫面構圖、自然光影運用與運鏡設計，透過影像氛圍烘托故事的溫暖與成長主題。"
+          data-gallery="images/seed-1.jpg, images/seed-2.jpg"
           data-link="https://你的希望的種子雲端連結">
           <div class="card-thumb">
-            <!-- 換成你的圖片：<img src="images/seed.jpg" alt="希望的種子劇照"> -->
-            <div class="thumb-placeholder">放入《希望的種子》劇照</div>
+            <!-- 換成你的封面圖：<img src="images/seed-1.jpg" alt="希望的種子劇照"> -->
+            <div class="thumb-placeholder">放入《希望的種子》封面圖</div>
           </div>
           <div class="card-body">
             <span class="card-tag">微電影攝影</span>
@@ -617,10 +672,11 @@
           data-title="2024 夯運動黑克松競賽｜品牌角色與企劃"
           data-role="2024 夯運動黑克松競賽全國首獎｜品牌角色設計・專案簡報"
           data-desc="榮獲 2024 夯運動黑克松競賽全國首獎。針對運動產業創新提出完整企劃方案，並獨立設計具親和力的品牌原創角色與視覺識別，結合清晰的專案簡報架構獲得評審一致肯定。"
+          data-gallery="images/hackathon-1.jpg, images/hackathon-2.jpg"
           data-link="https://你的黑克松企劃雲端連結">
           <div class="card-thumb">
-            <!-- 換成你的圖片：<img src="images/hackathon.jpg" alt="夯運動黑克松作品"> -->
-            <div class="thumb-placeholder">放入品牌角色與企劃視覺圖</div>
+            <!-- 換成你的封面圖：<img src="images/hackathon-1.jpg" alt="夯運動黑克松作品"> -->
+            <div class="thumb-placeholder">放入品牌角色與企劃封面圖</div>
           </div>
           <div class="card-body">
             <span class="card-tag award">2024 全國首獎</span>
@@ -635,10 +691,11 @@
           data-title="《按傻P》客家菜包傳統工藝花燈"
           data-role="傳統花燈工藝設計｜造型設計・鐵絲骨架・布貼裝飾"
           data-desc="結合在地客家飲食文化與傳統花燈技法，以「按傻P」（客語驕傲、臭屁之意）賦予客家菜包擬人化表情，手工彎折鐵絲骨架並以布料貼飾完成立體燈藝作品。"
+          data-gallery="images/lantern-1.jpg, images/lantern-2.jpg, images/lantern-3.jpg"
           data-link="https://你的花燈作品照片雲端連結">
           <div class="card-thumb">
-            <!-- 換成你的圖片：<img src="images/lantern.jpg" alt="按傻P花燈"> -->
-            <div class="thumb-placeholder">放入《按傻P》花燈作品照</div>
+            <!-- 換成你的封面圖：<img src="images/lantern-1.jpg" alt="按傻P花燈"> -->
+            <div class="thumb-placeholder">放入《按傻P》花燈封面圖</div>
           </div>
           <div class="card-body">
             <span class="card-tag">傳統工藝與文創</span>
@@ -714,8 +771,19 @@
       <h3 class="modal-title" id="modalTitle">作品名稱</h3>
       <div class="modal-meta" id="modalRole">負責職務</div>
       <p class="modal-text" id="modalDesc">作品詳細說明</p>
+
+      <div id="modalGallerySection" style="display: none;">
+        <div class="modal-gallery-label">作品劇照與製作花絮（點擊圖片可放大檢視）</div>
+        <div class="modal-gallery" id="modalGallery"></div>
+      </div>
+
       <a href="#" target="_blank" rel="noopener" class="btn-primary" id="modalLink">前往觀看完整影片 / 檔案 ↗</a>
     </div>
+  </div>
+
+  <!-- 圖片放大燈箱 -->
+  <div class="lightbox-backdrop" id="lightbox" title="點擊任意處關閉放大圖">
+    <img id="lightboxImg" src="" alt="放大作品圖" />
   </div>
 
   <script>
@@ -739,13 +807,18 @@
       });
     });
 
-    // 2. 點擊作品卡片開啟詳細視窗
+    // 2. 點擊作品卡片開啟詳細視窗（含多張圖集）
     const modal = document.getElementById('projectModal');
     const modalClose = document.getElementById('modalClose');
     const modalTitle = document.getElementById('modalTitle');
     const modalRole = document.getElementById('modalRole');
     const modalDesc = document.getElementById('modalDesc');
     const modalLink = document.getElementById('modalLink');
+    const modalGallerySection = document.getElementById('modalGallerySection');
+    const modalGallery = document.getElementById('modalGallery');
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
 
     cards.forEach(card => {
       card.addEventListener('click', () => {
@@ -753,6 +826,35 @@
         modalRole.textContent = card.dataset.role;
         modalDesc.textContent = card.dataset.desc;
         modalLink.href = card.dataset.link;
+
+        // 讀取多張圖片清單
+        modalGallery.innerHTML = '';
+        const rawGallery = (card.dataset.gallery || '')
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        if (rawGallery.length > 0) {
+          modalGallerySection.style.display = 'block';
+          rawGallery.forEach(src => {
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = card.dataset.title;
+            // 若該張圖尚未上傳到 images/，就自動隱藏破圖圖示
+            img.onerror = () => {
+              img.style.display = 'none';
+            };
+            img.addEventListener('click', (e) => {
+              e.stopPropagation();
+              lightboxImg.src = src;
+              lightbox.classList.add('open');
+            });
+            modalGallery.appendChild(img);
+          });
+        } else {
+          modalGallerySection.style.display = 'none';
+        }
+
         modal.classList.add('open');
       });
     });
@@ -760,6 +862,10 @@
     modalClose.addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', (e) => {
       if (e.target === modal) modal.classList.remove('open');
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
     });
   </script>
 </body>
