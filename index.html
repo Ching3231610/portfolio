@@ -85,43 +85,170 @@
       color: var(--accent-blue);
     }
 
-    /* 主視覺 Hero */
-    .hero {
+    /* 照片滑頁 Hero Slider */
+    .hero-slider-section {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 88px 24px 72px;
-      text-align: center;
+      padding: 36px 24px 56px;
     }
 
-    .hero-badge {
+    .hero-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 8;
+      min-height: 360px;
+      max-height: 540px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(30, 45, 61, 0.12);
+      background: linear-gradient(135deg, #2B7A9B 0%, #4895B5 55%, #F2A65A 100%);
+    }
+
+    .slides-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    /* 未放圖時的質感背景層 */
+    .slide-fallback-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      z-index: 0;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(18, 28, 38, 0.72) 0%, rgba(18, 28, 38, 0.15) 55%, transparent 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .slide-caption {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      padding: 36px 44px;
+      color: #FFFFFF;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    .slide-tag {
       display: inline-block;
-      background: #EBF5F9;
-      color: var(--accent-blue);
-      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 6px 16px;
+      padding: 4px 14px;
       border-radius: 999px;
-      margin-bottom: 20px;
-      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
     }
 
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
+    .slide-caption h2 {
+      font-size: clamp(1.4rem, 2.8vw, 2.1rem);
       font-weight: 700;
       line-height: 1.3;
-      margin-bottom: 18px;
+      margin-bottom: 6px;
+    }
+
+    .slide-caption p {
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 600px;
+    }
+
+    /* 左右切換箭頭 */
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.88);
       color: var(--text-primary);
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      transition: background 0.2s, transform 0.2s;
     }
 
-    .hero h1 span {
-      color: var(--accent-blue);
+    .slider-arrow:hover {
+      background: #FFFFFF;
+      transform: translateY(-50%) scale(1.06);
     }
 
-    .hero p {
-      max-width: 680px;
-      margin: 0 auto 32px;
-      font-size: 1.08rem;
-      color: var(--text-secondary);
+    .slider-arrow.prev {
+      left: 18px;
+    }
+
+    .slider-arrow.next {
+      right: 18px;
+    }
+
+    /* 底部圓點指示器 */
+    .slider-dots {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      gap: 8px;
+    }
+
+    .slider-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .slider-dot.active {
+      width: 26px;
+      background: #FFFFFF;
     }
 
     .btn-primary {
@@ -130,10 +257,11 @@
       color: #FFFFFF;
       text-decoration: none;
       font-weight: 700;
-      padding: 14px 32px;
+      padding: 12px 26px;
       border-radius: 999px;
+      font-size: 0.92rem;
       transition: background 0.2s, transform 0.2s;
-      box-shadow: 0 8px 20px rgba(43, 122, 155, 0.22);
+      box-shadow: 0 8px 20px rgba(43, 122, 155, 0.25);
     }
 
     .btn-primary:hover {
@@ -486,8 +614,17 @@
       .nav-links {
         display: none;
       }
-      .hero {
-        padding: 60px 20px 48px;
+      .hero-slider {
+        aspect-ratio: 4 / 3;
+        min-height: 300px;
+      }
+      .slide-caption {
+        padding: 24px 20px 36px;
+      }
+      .slider-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
       }
     }
   </style>
@@ -506,15 +643,61 @@
     </div>
   </header>
 
-  <!-- 主視覺區 -->
-  <section class="hero">
-    <span class="hero-badge">DIGITAL MEDIA & INTERACTIVE PORTFOLIO</span>
-    <h1>用影像說故事，<span>用互動連結體驗</span></h1>
-    <p>
-      專注於實拍影視製作、2D/3D 角色動畫與 UI/UX 互動網頁設計。擅長結合敘事溫度與數位媒體技術，打造具情感共鳴的跨媒介作品。
-    </p>
-    <a href="#works" class="btn-primary">瀏覽精選作品 ↓</a>
-  </section>
+  <!-- 照片輪播滑頁 Hero Slider -->
+  <div class="hero-slider-section">
+    <div class="hero-slider" id="heroSlider">
+      <div class="slides-track" id="slidesTrack">
+        <!-- 第 1 張滑頁 -->
+        <div class="slide">
+          <div class="slide-fallback-bg">滑頁 01｜上傳 images/hero-1.jpg 即可顯示作品大圖</div>
+          <img src="images/hero-1.jpg" alt="《鯨魚鯨魚！帶我到夢裡》2D+3D 動畫" onerror="this.style.display='none'">
+          <div class="slide-caption">
+            <div>
+              <span class="slide-tag">2D+3D 結合動畫・畢業專題</span>
+              <h2>《鯨魚鯨魚！帶我到夢裡》</h2>
+              <p>約 5.5 分鐘無對白兒童動畫｜3D 分鏡・Blender 動畫製作・最終剪輯</p>
+            </div>
+            <a href="#works" class="btn-primary">瀏覽全部作品 ↓</a>
+          </div>
+        </div>
+
+        <!-- 第 2 張滑頁 -->
+        <div class="slide" style="background: linear-gradient(135deg, #1E2D3D 0%, #2B7A9B 100%);">
+          <div class="slide-fallback-bg">滑頁 02｜上傳 images/hero-2.jpg 即可顯示作品大圖</div>
+          <img src="images/hero-2.jpg" alt="《三輪》2025 金犢獎全球銅獎" onerror="this.style.display='none'">
+          <div class="slide-caption">
+            <div>
+              <span class="slide-tag">2025 金犢獎全球銅獎・實拍短片</span>
+              <h2>《三輪》旺旺孝親短影音</h2>
+              <p>LOG 格式拍攝與懷舊電影調光｜導演・剪輯</p>
+            </div>
+            <a href="#works" class="btn-primary">瀏覽全部作品 ↓</a>
+          </div>
+        </div>
+
+        <!-- 第 3 張滑頁 -->
+        <div class="slide" style="background: linear-gradient(135deg, #355C7D 0%, #F2A65A 100%);">
+          <div class="slide-fallback-bg">滑頁 03｜上傳 images/hero-3.jpg 即可顯示作品大圖</div>
+          <img src="images/hero-3.jpg" alt="UI/UX 互動網頁與文創設計" onerror="this.style.display='none'">
+          <div class="slide-caption">
+            <div>
+              <span class="slide-tag">UI/UX 互動設計・跨領域整合</span>
+              <h2>互動網頁與視覺設計專題</h2>
+              <p>Figma 設計系統・響應式網頁切版・品牌角色與文創工藝</p>
+            </div>
+            <a href="#works" class="btn-primary">瀏覽全部作品 ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 左右切換按鈕 -->
+      <button class="slider-arrow prev" id="prevSlide" aria-label="上一張">‹</button>
+      <button class="slider-arrow next" id="nextSlide" aria-label="下一張">›</button>
+
+      <!-- 底部圓點 -->
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </div>
 
   <!-- 精選作品區 -->
   <section id="works" class="section-soft">
@@ -580,7 +763,7 @@
           data-gallery="images/sanlun-1.jpg, images/sanlun-2.jpg"
           data-link="https://drive.google.com/drive/u/0/folders/1xMISNORYe1ZFmwuFm2pGnHHO-n3ZGu_X">
           <div class="card-thumb">
-            <!-- 換成你的封面圖：<img src=imagessanlun.jpg" alt="三輪短片劇照"> -->
+            <!-- 換成你的封面圖：<img src="images/sanlun-1.jpg" alt="三輪短片劇照"> -->
             <div class="thumb-placeholder">放入《三輪》短片封面圖</div>
           </div>
           <div class="card-body">
@@ -787,6 +970,56 @@
   </div>
 
   <script>
+    // 0. 頂部照片輪播滑頁控制
+    const slidesTrack = document.getElementById('slidesTrack');
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+    const dotsContainer = document.getElementById('sliderDots');
+    const heroSlider = document.getElementById('heroSlider');
+
+    let currentSlide = 0;
+    let slideTimer;
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.className = 'slider-dot' + (index === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `切換到第 ${index + 1} 張`);
+      dot.addEventListener('click', () => goToSlide(index));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.slider-dot');
+
+    function goToSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slidesTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
+
+    function startAutoSlide() {
+      slideTimer = setInterval(() => goToSlide(currentSlide + 1), 4500);
+    }
+
+    function resetAutoSlide() {
+      clearInterval(slideTimer);
+      startAutoSlide();
+    }
+
+    prevBtn.addEventListener('click', () => {
+      goToSlide(currentSlide - 1);
+      resetAutoSlide();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      goToSlide(currentSlide + 1);
+      resetAutoSlide();
+    });
+
+    heroSlider.addEventListener('mouseenter', () => clearInterval(slideTimer));
+    heroSlider.addEventListener('mouseleave', startAutoSlide);
+    startAutoSlide();
+
     // 1. 分類篩選互動
     const filterBtns = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.project-card');
@@ -827,7 +1060,6 @@
         modalDesc.textContent = card.dataset.desc;
         modalLink.href = card.dataset.link;
 
-        // 讀取多張圖片清單
         modalGallery.innerHTML = '';
         const rawGallery = (card.dataset.gallery || '')
           .split(',')
@@ -840,7 +1072,6 @@
             const img = document.createElement('img');
             img.src = src;
             img.alt = card.dataset.title;
-            // 若該張圖尚未上傳到 images/，就自動隱藏破圖圖示
             img.onerror = () => {
               img.style.display = 'none';
             };
