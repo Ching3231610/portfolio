@@ -15,8 +15,8 @@
       --accent-blue-dark: #1D5A73;
       --accent-orange: #F2A65A;
       --border-light: rgba(43, 122, 155, 0.14);
-      --shadow-card: 0 12px 32px rgba(30, 45, 61, 0.07);
-      --radius-lg: 22px;
+      --shadow-card: 0 12px 32px rgba(30, 45, 61, 0.08);
+      --radius-lg: 24px;
       --radius-md: 14px;
     }
 
@@ -44,7 +44,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-light);
     }
@@ -88,27 +88,7 @@
     .container {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 52px 24px 80px;
-    }
-
-    /* 代表專題深度拆解區塊 (Featured Case Study) */
-    .featured-case {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 36px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 48px;
-    }
-
-    .featured-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
-      margin-bottom: 24px;
+      padding: 44px 24px 80px;
     }
 
     .page-eyebrow {
@@ -123,89 +103,259 @@
       letter-spacing: 0.04em;
     }
 
-    .featured-title {
-      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
-      font-weight: 700;
-      margin-bottom: 6px;
+    /* 大版面作品輪播展演台 */
+    .stage-wrapper {
+      margin-bottom: 52px;
     }
 
-    .featured-sub {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      max-width: 720px;
+    .stage-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
-    .case-steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .case-step-box {
-      background: #F7FAFC;
+    .stage-btn {
       border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 4px 14px rgba(30, 45, 61, 0.06);
+      transition: all 0.2s;
     }
 
-    .case-step-box strong {
-      display: block;
-      font-size: 0.96rem;
-      color: var(--accent-blue);
-      margin-bottom: 6px;
+    .stage-btn:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
     }
 
-    .case-step-box p {
-      font-size: 0.89rem;
+    .stage-counter {
+      font-size: 0.9rem;
+      font-weight: 700;
       color: var(--text-secondary);
-      line-height: 1.6;
+      padding: 0 6px;
     }
 
-    .ba-strip {
+    .stage-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 48px rgba(30, 45, 61, 0.1);
+      overflow: hidden;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: 1.15fr 1fr;
+    }
+
+    .stage-visual {
+      background: linear-gradient(135deg, #DCEEF6 0%, #FCEAD6 100%);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .stage-main-photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
       border-radius: var(--radius-md);
       overflow: hidden;
-      border: 1px solid var(--border-light);
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 10px 26px rgba(30, 45, 61, 0.12);
+      cursor: zoom-in;
     }
 
-    .ba-item-before {
-      padding: 18px 22px;
-      background: #FFF6F5;
+    .stage-main-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 2;
     }
 
-    .ba-item-after {
-      padding: 18px 22px;
-      background: #F2FAF7;
-    }
-
-    .ba-tag {
-      display: inline-block;
-      font-size: 0.76rem;
+    .stage-photo-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--accent-blue);
       font-weight: 700;
-      color: #FFFFFF;
-      padding: 2px 10px;
+      font-size: 0.95rem;
+      z-index: 1;
+    }
+
+    .stage-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+      gap: 10px;
+    }
+
+    .stage-thumb-btn {
+      border: 2px solid transparent;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #FFFFFF;
+      cursor: pointer;
+      padding: 0;
+      opacity: 0.72;
+      transition: all 0.2s;
+    }
+
+    .stage-thumb-btn.active,
+    .stage-thumb-btn:hover {
+      opacity: 1;
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    .stage-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stage-info {
+      padding: 34px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: #EBF5F9;
+      padding: 4px 12px;
       border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card-tag.award {
+      background: #FDEBD7;
+      color: #C87424;
+    }
+
+    .stage-title {
+      font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.3;
       margin-bottom: 8px;
     }
 
-    .ba-item-before .ba-tag { background: #D9534F; }
-    .ba-item-after .ba-tag { background: #2B7A9B; }
-
-    .ba-strip h4 {
-      font-size: 0.98rem;
-      margin-bottom: 4px;
+    .stage-role {
+      font-size: 0.92rem;
+      color: var(--accent-blue);
+      font-weight: 700;
+      margin-bottom: 14px;
     }
 
-    .ba-strip p {
-      font-size: 0.88rem;
+    .stage-desc {
+      font-size: 0.96rem;
       color: var(--text-secondary);
+      line-height: 1.75;
     }
 
-    /* 作品列表標題與分類篩選 */
+    .stage-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 8px 20px rgba(43, 122, 155, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-blue-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: #F3F7FA;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    /* 快速切換作品列 */
+    .stage-quick-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .quick-tab-btn {
+      border: 1px solid var(--border-light);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .quick-tab-btn:hover,
+    .quick-tab-btn.active {
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+      color: #FFFFFF;
+    }
+
+    /* 分類篩選與下方卡片列表 */
     .page-header {
-      margin-bottom: 32px;
+      margin-bottom: 28px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -214,14 +364,14 @@
     }
 
     .section-title {
-      font-size: clamp(1.6rem, 2.6vw, 2rem);
+      font-size: clamp(1.5rem, 2.5vw, 1.9rem);
       font-weight: 700;
     }
 
     .section-subtitle {
       color: var(--text-secondary);
-      font-size: 0.96rem;
-      margin-top: 6px;
+      font-size: 0.94rem;
+      margin-top: 4px;
     }
 
     .filter-group {
@@ -252,14 +402,12 @@
       background: var(--accent-blue);
       border-color: var(--accent-blue);
       color: #FFFFFF;
-      box-shadow: 0 6px 16px rgba(43, 122, 155, 0.22);
     }
 
-    /* 作品卡片網格 */
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
     }
 
     .project-card {
@@ -274,10 +422,11 @@
       flex-direction: column;
     }
 
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(43, 122, 155, 0.35);
-      box-shadow: 0 18px 40px rgba(30, 45, 61, 0.12);
+    .project-card:hover,
+    .project-card.selected {
+      transform: translateY(-5px);
+      border-color: var(--accent-blue);
+      box-shadow: 0 18px 38px rgba(43, 122, 155, 0.14);
     }
 
     .project-card.hidden {
@@ -309,169 +458,36 @@
       justify-content: center;
       color: var(--accent-blue);
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       padding: 16px;
       text-align: center;
       z-index: 1;
     }
 
     .card-body {
-      padding: 22px 24px 26px;
+      padding: 20px 22px 24px;
       flex: 1;
       display: flex;
       flex-direction: column;
     }
 
-    .card-tag {
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-blue);
-      background: #EBF5F9;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .card-tag.award {
-      background: #FDEBD7;
-      color: #C87424;
-    }
-
     .card-title {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text-primary);
+      margin-bottom: 6px;
     }
 
     .card-role {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--accent-blue);
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .card-desc {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      background: var(--accent-blue);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 11px 24px;
-      border-radius: 999px;
       font-size: 0.9rem;
-      transition: background 0.2s, transform 0.2s;
-      box-shadow: 0 8px 20px rgba(43, 122, 155, 0.25);
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-blue-dark);
-      transform: translateY(-2px);
-    }
-
-    /* 多圖集彈出視窗 Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(18, 28, 38, 0.6);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 200;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: #FFFFFF;
-      max-width: 780px;
-      width: 100%;
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      position: relative;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 20px;
-      right: 22px;
-      background: #F2F6F9;
-      border: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      cursor: pointer;
       color: var(--text-secondary);
-    }
-
-    .modal-close:hover {
-      background: #E2E8F0;
-      color: var(--text-primary);
-    }
-
-    .modal-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin: 8px 0;
-    }
-
-    .modal-meta {
-      font-size: 0.92rem;
-      color: var(--accent-blue);
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .modal-text {
-      font-size: 0.98rem;
-      color: var(--text-secondary);
-      margin-bottom: 22px;
-      white-space: pre-line;
-    }
-
-    .modal-gallery-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-    }
-
-    .modal-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .modal-gallery img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-light);
-      cursor: zoom-in;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .modal-gallery img:hover {
-      transform: scale(1.03);
-      box-shadow: 0 8px 20px rgba(30, 45, 61, 0.14);
+      line-height: 1.6;
     }
 
     /* 圖片放大燈箱 Lightbox */
@@ -506,13 +522,19 @@
       font-size: 0.9rem;
     }
 
+    @media (max-width: 900px) {
+      .stage-card {
+        grid-template-columns: 1fr;
+      }
+      .stage-info {
+        padding: 24px;
+      }
+    }
+
     @media (max-width: 640px) {
       .nav-links {
         gap: 16px;
         font-size: 0.88rem;
-      }
-      .featured-case, .modal-card {
-        padding: 24px 20px;
       }
     }
   </style>
@@ -532,52 +554,54 @@
   </header>
 
   <div class="container">
-    <!-- 核心代表專題深度拆解 -->
-    <div class="featured-case">
-      <div class="featured-top">
+    <!-- 大版面作品輪播展演台 -->
+    <section class="stage-wrapper" id="stageSection">
+      <div class="stage-header-bar">
         <div>
-          <span class="page-eyebrow">FEATURED CASE STUDY｜代表專題拆解</span>
-          <h2 class="featured-title">《鯨魚鯨魚！帶我到夢裡》跨媒介互動網頁與動畫整合</h2>
-          <p class="featured-sub">從無對白兒童互動動畫出發，結合 UI/UX 資訊架構與前端網頁開發，將單向觀影延伸為「可探索角色圖鑑、可親子共讀導引」的完整數位體驗。</p>
+          <span class="page-eyebrow">SHOWCASE STAGE｜大版面作品輪播</span>
+          <h1 class="section-title">精選作品展演台</h1>
         </div>
-        <a href="https://www.figma.com/proto/c4RZAVqhZWMqbcs8EHuqkg/%E3%80%8A%E9%AF%A8%E9%AD%9A%E9%AF%A8%E9%AD%9A%EF%BC%81%E5%B8%B6%E6%88%91%E5%88%B0%E5%A4%A2%E8%A3%A1%E3%80%8B%E4%BA%92%E5%8B%95%E7%B6%B2%E9%A0%81-UI-UX?node-id=11-72&starting-point-node-id=11%3A72&t=2oUe5R1wznUNLwwj-1" target="_blank" rel="noopener" class="btn-primary">體驗 Figma 互動原型 ↗</a>
-      </div>
-
-      <div class="case-steps">
-        <div class="case-step-box">
-          <strong>01. 為什麼結合動畫與網頁？</strong>
-          <p>無對白動畫能為兒童保留想像空間，但觀影後孩子常對夢境角色充滿疑問，家長也缺乏引導對話的切入點，因此透過網頁承接延伸互動。</p>
-        </div>
-        <div class="case-step-box">
-          <strong>02. Sitemap 資訊架構規劃</strong>
-          <p>將網站收斂為「首頁情境引導 → 動畫互動體驗 → 互動角色圖鑑 → 家長導讀專區」四大動線，兼顧兒童趣味探索與家長共讀需求。</p>
-        </div>
-        <div class="case-step-box">
-          <strong>03. 解決實際使用場景痛點</strong>
-          <p>針對展場觀眾以手機掃 QR Code 瀏覽的情境，優化響應式排版與點擊回饋，讓不同年齡層都能直覺操作。</p>
+        <div class="stage-controls">
+          <button class="stage-btn" id="prevWorkBtn">← 上一部</button>
+          <span class="stage-counter" id="stageCounter">1 / 9</span>
+          <button class="stage-btn" id="nextWorkBtn">下一部 →</button>
         </div>
       </div>
 
-      <div class="ba-strip">
-        <div class="ba-item-before">
-          <span class="ba-tag">調整前 BEFORE｜製作卡關</span>
-          <h4>圖鑑與導讀並列導致手機版滾動過長</h4>
-          <p>初期 Wireframe 將角色設定與家長導讀文字直接展開在同一頁面，視覺焦點分散，兒童不容易找到可點擊的互動區。</p>
+      <div class="stage-card">
+        <div class="stage-visual">
+          <div class="stage-main-photo" id="stageMainPhoto" title="點擊全螢幕放大圖片">
+            <img id="stageImg" src="" alt="作品大圖">
+            <div class="stage-photo-hint" id="stagePlaceholder">作品大圖預覽區</div>
+          </div>
+          <div class="stage-thumbs" id="stageThumbs"></div>
         </div>
-        <div class="ba-item-after">
-          <span class="ba-tag">調整後 AFTER｜解法與優化</span>
-          <h4>卡片分流＋漸進式彈窗揭露細節</h4>
-          <p>導入卡片式視覺分類與點擊彈窗機制，並將「兒童圖鑑」與「家長導讀」分層導覽，大幅提升閱讀清爽度與操作直覺性。</p>
+
+        <div class="stage-info">
+          <div>
+            <span class="card-tag" id="stageBadge">作品分類</span>
+            <h2 class="stage-title" id="stageTitle">作品名稱</h2>
+            <div class="stage-role" id="stageRole">擔任職務</div>
+            <p class="stage-desc" id="stageDesc">作品完整說明</p>
+          </div>
+
+          <div class="stage-actions">
+            <a href="#" target="_blank" rel="noopener" class="btn-primary" id="stageLink">查看完整作品／原型 ↗</a>
+            <button type="button" class="btn-secondary" id="stageZoomBtn">放大檢視目前畫面</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- 全部作品列表與分類篩選 -->
+      <!-- 作品快速切換列 -->
+      <div class="stage-quick-tabs" id="stageQuickTabs"></div>
+    </section>
+
+    <!-- 分類篩選與下方卡片列表 -->
     <div class="page-header">
       <div>
-        <span class="page-eyebrow">ALL PROJECTS｜全部作品</span>
-        <h1 class="section-title">精選作品與專案</h1>
-        <p class="section-subtitle">點擊任意作品卡片開啟多圖集彈窗，點擊劇照可再放大檢視</p>
+        <span class="page-eyebrow">ALL WORKS｜全部作品索引</span>
+        <h2 class="section-title">所有作品卡片（點擊可將作品輪上大版面）</h2>
+        <p class="section-subtitle">使用分類篩選或直接點擊任一卡片，即可切換上方大版面展示</p>
       </div>
       <div class="filter-group">
         <button class="filter-btn active" data-filter="all">全部作品</button>
@@ -588,36 +612,38 @@
       </div>
     </div>
 
-    <div class="project-grid">
-      <!-- 作品 1 -->
-      <article class="project-card" data-category="uiux"
+    <div class="project-grid" id="projectGrid">
+      <!-- 1 -->
+      <article class="project-card" data-index="0" data-category="uiux"
+        data-badge="UI/UX 網頁設計" data-award="false"
         data-title="《鯨魚鯨魚！帶我到夢裡》互動網頁專題"
         data-role="UI/UX 資訊架構・設計系統・Figma 原型與前端切版"
-        data-desc="針對無對白 2D+3D 兒童動畫設計的專屬互動展示網頁。以夢境青藍與暖陽橘建立明亮清透的雜誌感視覺系統，整合故事摘要、創作初衷、互動角色圖鑑與家長導讀解析，降低親子與一般觀眾的觀影理解門檻。"
+        data-desc="針對無對白 2D+3D 兒童互動動畫設計的專屬網站。以夢境青藍與暖陽橘建立明亮清透的視覺系統，規劃「首頁引導、動畫體驗、互動角色圖鑑、家長導讀」動線，並透過卡片分流與漸進式彈窗解決手機瀏覽滾動過長的問題，把單向看片延伸為親子共讀與探索體驗。"
         data-gallery="images/whale-ui-1.jpg, images/whale-ui-2.jpg, images/whale-ui-3.jpg"
         data-link="https://www.figma.com/proto/c4RZAVqhZWMqbcs8EHuqkg/%E3%80%8A%E9%AF%A8%E9%AD%9A%E9%AF%A8%E9%AD%9A%EF%BC%81%E5%B8%B6%E6%88%91%E5%88%B0%E5%A4%A2%E8%A3%A1%E3%80%8B%E4%BA%92%E5%8B%95%E7%B6%B2%E9%A0%81-UI-UX?node-id=11-72&starting-point-node-id=11%3A72&t=2oUe5R1wznUNLwwj-1">
         <div class="card-thumb">
           <img src="images/whale-ui-1.jpg" alt="《鯨魚鯨魚！帶我到夢裡》互動網頁">
-          <div class="thumb-placeholder">放入 Figma 網頁設計封面圖</div>
+          <div class="thumb-placeholder">《鯨魚鯨魚！帶我到夢裡》互動網頁</div>
         </div>
         <div class="card-body">
           <span class="card-tag">UI/UX 網頁設計</span>
           <h3 class="card-title">《鯨魚鯨魚！帶我到夢裡》互動網頁</h3>
           <div class="card-role">UI/UX 設計・設計系統・互動原型</div>
-          <p class="card-desc">為無對白兒童動畫打造的跨裝置互動網頁，結合互動角色圖鑑與家長導讀動線。</p>
+          <p class="card-desc">結合互動角色圖鑑與家長導讀動線的跨裝置兒童動畫網頁。</p>
         </div>
       </article>
 
-      <!-- 作品 2 -->
-      <article class="project-card" data-category="animation"
+      <!-- 2 -->
+      <article class="project-card" data-index="1" data-category="animation"
+        data-badge="2D+3D 結合動畫" data-award="false"
         data-title="《鯨魚鯨魚！帶我到夢裡》2D+3D 結合動畫"
         data-role="3D 動畫分鏡・Blender 動畫製作・最終剪輯"
-        data-desc="適合 3 至 12 歲兒童觀賞的無對白互動動畫。透過小男孩跟隨大鯨魚潛入深海夢境的奇幻旅程，融合手繪 2D 角色表現力與 Blender 3D 深海光影場景，傳遞陪伴與勇氣的情感核心。"
-        data-gallery="images/whale-3d-1.jpg, images/whale-3d-2.jpg, images/whale-3d-3.jpg, images/whale-2d-char.jpg"
+        data-desc="適合 3 至 12 歲兒童觀賞的無對白互動動畫。透過小男孩跟隨大鯨魚潛入深海夢境的奇幻旅程，融合 2D 角色表情與 Blender 3D 深海光影場景，傳遞陪伴與勇氣的情感核心。"
+        data-gallery="imageshero-1.png, images/whale-3d-1.jpg, images/whale-3d-2.jpg, images/whale-3d-3.jpg"
         data-link="https://你的動畫完整版雲端連結">
         <div class="card-thumb">
-          <img src="images/whale-3d-1.jpg" alt="《鯨魚鯨魚！帶我到夢裡》動畫短片">
-          <div class="thumb-placeholder">放入鯨魚動畫 3D 封面圖</div>
+          <img src="imageshero-1.png" alt="《鯨魚鯨魚！帶我到夢裡》動畫短片">
+          <div class="thumb-placeholder">《鯨魚鯨魚！帶我到夢裡》2D+3D 動畫</div>
         </div>
         <div class="card-body">
           <span class="card-tag">2D+3D 結合動畫</span>
@@ -627,35 +653,37 @@
         </div>
       </article>
 
-      <!-- 作品 3 -->
-      <article class="project-card" data-category="film"
+      <!-- 3 -->
+      <article class="project-card" data-index="2" data-category="film"
+        data-badge="2025 金犢獎全球銅獎" data-award="true"
         data-title="《三輪》旺旺孝親短影音"
         data-role="2025 金犢獎全球銅獎｜導演・剪輯"
-        data-desc="榮獲 2025 金犢獎旺旺孝親短影音組全球銅獎。本片採用 LOG 格式拍攝以增加後製空間，美學風格上嘗試營造懷舊色調與記憶斑駁的電影感，透過精準剪輯處理四三拍的輕快節奏，部分畫面以彈性速度增加劇情流暢感，引發觀眾共鳴。"
-        data-gallery="images/sanlun.jpg, images/sanlun1.jpg, images/sanlun2.jpg, images/sanlun3.jpg, images/sanlun4.jpg"
+        data-desc="榮獲 2025 金犢獎旺旺孝親短影音組全球銅獎。採用 LOG 格式拍攝以保留後製空間，營造懷舊色調與記憶斑駁的電影感，並透過精準剪輯處理四三拍輕快節奏與局部彈性速度，引發跨世代情感共鳴。"
+        data-gallery="imageshero-3.jpg, images/sanlun.jpg, images/sanlun1.jpg, images/sanlun2.jpg, images/sanlun3.jpg, images/sanlun4.jpg"
         data-link="https://drive.google.com/drive/u/0/home">
         <div class="card-thumb">
-          <img src="images/sanlun.jpg" alt="《三輪》孝親短影音">
-          <div class="thumb-placeholder">放入《三輪》短片封面圖</div>
+          <img src="imageshero-3.jpg" alt="《三輪》孝親短影音">
+          <div class="thumb-placeholder">《三輪》旺旺孝親短影音</div>
         </div>
         <div class="card-body">
           <span class="card-tag award">2025 金犢獎全球銅獎</span>
           <h3 class="card-title">《三輪》孝親短影音</h3>
           <div class="card-role">導演・剪輯</div>
-          <p class="card-desc">採用 LOG 格式拍攝與懷舊電影調光，以四三拍輕快剪輯節奏引發情感共鳴。</p>
+          <p class="card-desc">LOG 格式拍攝與懷舊電影調光，以四三拍輕快節奏呈現親情故事。</p>
         </div>
       </article>
 
-      <!-- 作品 4 -->
-      <article class="project-card" data-category="film"
+      <!-- 4 -->
+      <article class="project-card" data-index="3" data-category="film"
+        data-badge="2026 金犢獎優選" data-award="true"
         data-title="《最近的距離》直播廣告短片"
         data-role="2026 金犢獎映客直播廣告組優選｜副導演"
-        data-desc="榮獲 2026 金犢獎映客直播廣告組優選。本件廣告以「最近的距離」作為發想，劇情以青年男女的曖昧開場，進入柔道競技的反轉，意在尋找陌生男女第一次面對面接觸、15 公分距離內的最合理情境；並帶出透過映客直播找到同頻共振的 Ta，體現美好就在身邊。"
+        data-desc="榮獲 2026 金犢獎映客直播廣告組優選。以「最近的距離」為發想，由青年男女曖昧開場轉入柔道競技反轉，探討面對面 15 公分距離的合理情境，並帶出透過映客直播遇見同頻共振的 Ta。"
         data-gallery="images/distance-1.jpg, images/distance-2.jpg"
         data-link="https://drive.google.com/drive/u/0/home">
         <div class="card-thumb">
           <img src="images/distance-1.jpg" alt="《最近的距離》廣告短片">
-          <div class="thumb-placeholder">放入《最近的距離》封面圖</div>
+          <div class="thumb-placeholder">《最近的距離》直播廣告短片</div>
         </div>
         <div class="card-body">
           <span class="card-tag award">2026 金犢獎優選</span>
@@ -665,16 +693,17 @@
         </div>
       </article>
 
-      <!-- 作品 5 -->
-      <article class="project-card" data-category="film"
+      <!-- 5 -->
+      <article class="project-card" data-index="4" data-category="film"
+        data-badge="2025 青春有影百大精選獎" data-award="true"
         data-title="《青春巴斯塔》青春有影"
         data-role="2025 第十一屆青春有影大學盃百大精選獎｜演員・飾 KIKI"
-        data-desc="榮獲 2025 第十一屆青春有影大學盃百大精選獎。透過實際參與鏡頭前表演，培養跨領域換位思考——表演不僅是情緒的釋放，更是對景別、走位與鏡頭語言的精準配合。"
-        data-gallery="images/pasta-1.jpg, images/pasta-2.jpg"
+        data-desc="榮獲 2025 第十一屆青春有影大學盃百大精選獎。從幕後創作者走到鏡頭前擔任演員，深化對景別、走位與鏡頭語言配合的理解，培養跨角色換位思考。"
+        data-gallery="imageshero-4.jpg, images/pasta-1.jpg, images/pasta-2.jpg"
         data-link="https://你的青春巴斯塔雲端連結">
         <div class="card-thumb">
-          <img src="images/pasta-1.jpg" alt="《青春巴斯塔》短片演出">
-          <div class="thumb-placeholder">放入《青春巴斯塔》封面圖</div>
+          <img src="imageshero-4.jpg" alt="《青春巴斯塔》短片演出">
+          <div class="thumb-placeholder">《青春巴斯塔》短片演出</div>
         </div>
         <div class="card-body">
           <span class="card-tag award">2025 青春有影百大精選獎</span>
@@ -684,16 +713,17 @@
         </div>
       </article>
 
-      <!-- 作品 6 -->
-      <article class="project-card" data-category="film"
+      <!-- 6 -->
+      <article class="project-card" data-index="5" data-category="film"
+        data-badge="商業廣告製作" data-award="false"
         data-title="《事事順暢》品牌形象廣告"
         data-role="2025 金犢獎太陽星全效克菲爾益生菌形象廣告設計獎｜副導演"
-        data-desc="參與 2025 金犢獎太陽星全效克菲爾益生菌形象廣告製作，擔任副導演負責現場拍攝進度掌控、鏡位銜接與表演節奏協調，將產品機能轉化為生活化的幽默敘事。"
+        data-desc="參與 2025 金犢獎太陽星全效克菲爾益生菌形象廣告製作，擔任副導演掌控拍攝進度、鏡位銜接與表演節奏，將產品機能轉化為生活化的幽默敘事。"
         data-gallery="images/smooth-1.jpg, images/smooth-2.jpg"
         data-link="https://drive.google.com/drive/u/0/home">
         <div class="card-thumb">
           <img src="images/smooth-1.jpg" alt="《事事順暢》品牌形象廣告">
-          <div class="thumb-placeholder">放入《事事順暢》封面圖</div>
+          <div class="thumb-placeholder">《事事順暢》品牌形象廣告</div>
         </div>
         <div class="card-body">
           <span class="card-tag">商業廣告製作</span>
@@ -703,16 +733,17 @@
         </div>
       </article>
 
-      <!-- 作品 7 -->
-      <article class="project-card" data-category="film"
+      <!-- 7 -->
+      <article class="project-card" data-index="6" data-category="film"
+        data-badge="微電影攝影" data-award="false"
         data-title="《希望的種子》微電影"
         data-role="2023 大和影展參賽作品｜攝影"
-        data-desc="2023 大和影展參賽微電影作品，擔任攝影負責畫面構圖、自然光影運用與運鏡設計，透過影像氛圍烘托故事的溫暖與成長主題。"
+        data-desc="2023 大和影展參賽微電影作品，擔任攝影負責畫面構圖、自然光影運用與運鏡設計，以影像氛圍傳遞故事的溫暖與成長主題。"
         data-gallery="images/seed-1.jpg, images/seed-2.jpg"
         data-link="https://你的希望的種子雲端連結">
         <div class="card-thumb">
           <img src="images/seed-1.jpg" alt="《希望的種子》微電影">
-          <div class="thumb-placeholder">放入《希望的種子》封面圖</div>
+          <div class="thumb-placeholder">《希望的種子》微電影</div>
         </div>
         <div class="card-body">
           <span class="card-tag">微電影攝影</span>
@@ -722,16 +753,17 @@
         </div>
       </article>
 
-      <!-- 作品 8 -->
-      <article class="project-card" data-category="craft"
-        data-title="《晚安夯番薯》2024 夯運動黑克松競賽｜品牌角色與企劃"
+      <!-- 8 -->
+      <article class="project-card" data-index="7" data-category="craft"
+        data-badge="2024 全國首獎" data-award="true"
+        data-title="《晚安夯番薯》2024 夯運動黑克松競賽"
         data-role="2024 夯運動黑克松競賽全國首獎｜品牌角色設計・專案簡報"
-        data-desc="榮獲 2024 夯運動黑克松競賽全國首獎。針對運動產業創新提出完整企劃方案，並獨立設計具親和力的品牌原創角色與視覺識別，結合清晰的專案簡報架構獲得評審一致肯定。"
-        data-gallery="images/hackathon-1.jpg, images/hackathon-2.jpg"
+        data-desc="榮獲 2024 夯運動黑克松競賽全國首獎。針對運動產業創新提出完整企劃方案，獨立設計具親和力的品牌原創角色與視覺識別，結合清晰的專案簡報架構獲得評審肯定。"
+        data-gallery="imageshero-5.jpg, images/hackathon-1.jpg, images/hackathon-2.jpg"
         data-link="https://你的黑克松企劃雲端連結">
         <div class="card-thumb">
-          <img src="images/hackathon-1.jpg" alt="《晚安夯番薯》2024 夯運動黑克松">
-          <div class="thumb-placeholder">放入品牌角色與企劃封面圖</div>
+          <img src="imageshero-5.jpg" alt="《晚安夯番薯》2024 夯運動黑克松">
+          <div class="thumb-placeholder">《晚安夯番薯》2024 夯運動黑克松</div>
         </div>
         <div class="card-body">
           <span class="card-tag award">2024 全國首獎</span>
@@ -741,8 +773,9 @@
         </div>
       </article>
 
-      <!-- 作品 9 -->
-      <article class="project-card" data-category="craft"
+      <!-- 9 -->
+      <article class="project-card" data-index="8" data-category="craft"
+        data-badge="傳統工藝與文創" data-award="false"
         data-title="《按傻P》客家菜包傳統工藝花燈"
         data-role="傳統花燈工藝設計｜造型設計・鐵絲骨架・布貼裝飾"
         data-desc="結合在地客家飲食文化與傳統花燈技法，以「按傻P」（客語驕傲、臭屁之意）賦予客家菜包擬人化表情，手工彎折鐵絲骨架並以布料貼飾完成立體燈藝作品。"
@@ -750,7 +783,7 @@
         data-link="https://你的花燈作品照片雲端連結">
         <div class="card-thumb">
           <img src="images/lantern-1.jpg" alt="《按傻P》客家菜包花燈">
-          <div class="thumb-placeholder">放入《按傻P》花燈封面圖</div>
+          <div class="thumb-placeholder">《按傻P》客家菜包花燈</div>
         </div>
         <div class="card-body">
           <span class="card-tag">傳統工藝與文創</span>
@@ -759,24 +792,6 @@
           <p class="card-desc">將在地客家文化轉化為具幽默表情的實體立體花燈創作。</p>
         </div>
       </article>
-    </div>
-  </div>
-
-  <!-- 多圖集彈出視窗 Modal -->
-  <div class="modal-backdrop" id="projectModal">
-    <div class="modal-card">
-      <button class="modal-close" id="modalClose" aria-label="關閉視窗">✕</button>
-      <span class="card-tag" id="modalBadge">專案詳情</span>
-      <h3 class="modal-title" id="modalTitle">作品名稱</h3>
-      <div class="modal-meta" id="modalRole">負責職務</div>
-      <p class="modal-text" id="modalDesc">作品詳細說明</p>
-
-      <div id="modalGallerySection" style="display: none;">
-        <div class="modal-gallery-label">作品劇照與製作花絮（點擊圖片可放大檢視）</div>
-        <div class="modal-gallery" id="modalGallery"></div>
-      </div>
-
-      <a href="#" target="_blank" rel="noopener" class="btn-primary" id="modalLink">前往觀看完整影片 / 檔案 ↗</a>
     </div>
   </div>
 
@@ -794,112 +809,175 @@
 
   <script>
     // 圖片路徑多層相容處理：支援 images/xxx.jpg、imagesxxx.jpg 與 img src=imagesxxx.jpg
-    function attachSmartFallback(imgEl, originalSrc) {
-      const candidates = [];
+    function getPathCandidates(originalSrc) {
+      const list = [originalSrc];
       if (originalSrc.startsWith('images/')) {
         const bare = originalSrc.slice('images/'.length);
-        candidates.push('images' + bare);
-        candidates.push('img src=images' + bare);
+        list.push('images' + bare);
+        list.push('img src=images' + bare);
       }
-      let attempt = 0;
-      imgEl.addEventListener('error', () => {
-        if (attempt < candidates.length) {
-          imgEl.src = candidates[attempt++];
-        } else {
-          imgEl.style.display = 'none';
-        }
-      });
+      return list;
     }
 
+    function applySmartImage(imgEl, originalSrc, onAllFailed) {
+      const candidates = getPathCandidates(originalSrc);
+      let idx = 0;
+      imgEl.style.display = 'block';
+      imgEl.onload = () => {
+        imgEl.style.display = 'block';
+      };
+      imgEl.onerror = () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          imgEl.src = candidates[idx];
+        } else {
+          imgEl.style.display = 'none';
+          if (typeof onAllFailed === 'function') onAllFailed();
+        }
+      };
+      imgEl.src = candidates[0];
+    }
+
+    // 卡片縮圖自動相容
     document.querySelectorAll('.card-thumb img').forEach(img => {
-      attachSmartFallback(img, img.getAttribute('src'));
+      applySmartImage(img, img.getAttribute('src'));
     });
 
-    // 1. 分類篩選
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.project-card');
+    // 收集所有作品資料
+    const cardEls = Array.from(document.querySelectorAll('.project-card'));
+    const worksData = cardEls.map(card => ({
+      badge: card.dataset.badge,
+      isAward: card.dataset.award === 'true',
+      title: card.dataset.title,
+      role: card.dataset.role,
+      desc: card.dataset.desc,
+      gallery: (card.dataset.gallery || '').split(',').map(s => s.trim()).filter(Boolean),
+      link: card.dataset.link
+    }));
 
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.dataset.filter;
-        cards.forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      });
-    });
-
-    // 2. 多圖集彈窗與放大燈箱
-    const modal = document.getElementById('projectModal');
-    const modalClose = document.getElementById('modalClose');
-    const modalBadge = document.getElementById('modalBadge');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalRole = document.getElementById('modalRole');
-    const modalDesc = document.getElementById('modalDesc');
-    const modalLink = document.getElementById('modalLink');
-    const modalGallerySection = document.getElementById('modalGallerySection');
-    const modalGallery = document.getElementById('modalGallery');
+    const stageCounter = document.getElementById('stageCounter');
+    const stageBadge = document.getElementById('stageBadge');
+    const stageTitle = document.getElementById('stageTitle');
+    const stageRole = document.getElementById('stageRole');
+    const stageDesc = document.getElementById('stageDesc');
+    const stageLink = document.getElementById('stageLink');
+    const stageImg = document.getElementById('stageImg');
+    const stagePlaceholder = document.getElementById('stagePlaceholder');
+    const stageThumbs = document.getElementById('stageThumbs');
+    const stageQuickTabs = document.getElementById('stageQuickTabs');
+    const stageMainPhoto = document.getElementById('stageMainPhoto');
+    const stageZoomBtn = document.getElementById('stageZoomBtn');
 
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
 
-    const categoryLabelMap = {
-      uiux: 'UI/UX 網頁設計',
-      animation: '2D/3D 結合動畫',
-      film: '實拍影視',
-      craft: '文創與企劃'
-    };
+    let activeWorkIdx = 0;
+    let activePhotoSrc = '';
 
-    cards.forEach(card => {
-      card.addEventListener('click', () => {
-        modalBadge.textContent = categoryLabelMap[card.dataset.category] || '專案詳情';
-        modalTitle.textContent = card.dataset.title;
-        modalRole.textContent = card.dataset.role;
-        modalDesc.textContent = card.dataset.desc;
-        modalLink.href = card.dataset.link;
+    // 建立快速切換列按鈕
+    worksData.forEach((w, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quick-tab-btn' + (idx === 0 ? ' active' : '');
+      const shortTitle = w.title.split('》')[0].replace('《', '') + (w.title.includes('》') ? '》' : '');
+      btn.textContent = `${idx + 1}. ${shortTitle}`;
+      btn.addEventListener('click', () => loadWorkToStage(idx, false));
+      stageQuickTabs.appendChild(btn);
+    });
 
-        modalGallery.innerHTML = '';
-        const rawGallery = (card.dataset.gallery || '')
-          .split(',')
-          .map(s => s.trim())
-          .filter(Boolean);
+    const quickTabBtns = Array.from(document.querySelectorAll('.quick-tab-btn'));
 
-        if (rawGallery.length > 0) {
-          modalGallerySection.style.display = 'block';
-          rawGallery.forEach(src => {
-            const img = document.createElement('img');
-            img.src = src;
-            img.alt = card.dataset.title;
-            attachSmartFallback(img, src);
-            img.addEventListener('click', (e) => {
-              e.stopPropagation();
-              lightboxImg.src = img.currentSrc || src;
-              lightbox.classList.add('open');
-            });
-            modalGallery.appendChild(img);
+    function setStagePhoto(src, labelText) {
+      activePhotoSrc = src;
+      stagePlaceholder.textContent = labelText || '放入作品圖片即可顯示於大版面';
+      applySmartImage(stageImg, src, () => {
+        stagePlaceholder.textContent = `${labelText || '作品'}（尚未上傳圖檔或檔名不同）`;
+      });
+    }
+
+    function loadWorkToStage(index, shouldScroll = false) {
+      activeWorkIdx = (index + worksData.length) % worksData.length;
+      const item = worksData[activeWorkIdx];
+
+      stageCounter.textContent = `${activeWorkIdx + 1} / ${worksData.length}`;
+      stageBadge.textContent = item.badge;
+      stageBadge.className = 'card-tag' + (item.isAward ? ' award' : '');
+      stageTitle.textContent = item.title;
+      stageRole.textContent = item.role;
+      stageDesc.textContent = item.desc;
+      stageLink.href = item.link;
+
+      quickTabBtns.forEach((b, i) => b.classList.toggle('active', i === activeWorkIdx));
+      cardEls.forEach((c, i) => c.classList.toggle('selected', i === activeWorkIdx));
+
+      // 渲染花絮縮圖列
+      stageThumbs.innerHTML = '';
+      if (item.gallery.length > 0) {
+        setStagePhoto(item.gallery[0], item.title);
+        item.gallery.forEach((gSrc, gIdx) => {
+          const tBtn = document.createElement('button');
+          tBtn.type = 'button';
+          tBtn.className = 'stage-thumb-btn' + (gIdx === 0 ? ' active' : '');
+          const tImg = document.createElement('img');
+          tImg.alt = `${item.title} 花絮 ${gIdx + 1}`;
+          applySmartImage(tImg, gSrc, () => {
+            tBtn.style.display = 'none';
           });
-        } else {
-          modalGallerySection.style.display = 'none';
-        }
+          tBtn.appendChild(tImg);
+          tBtn.addEventListener('click', () => {
+            stageThumbs.querySelectorAll('.stage-thumb-btn').forEach(el => el.classList.remove('active'));
+            tBtn.classList.add('active');
+            setStagePhoto(gSrc, `${item.title}（圖 ${gIdx + 1}）`);
+          });
+          stageThumbs.appendChild(tBtn);
+        });
+      } else {
+        setStagePhoto('', item.title);
+      }
 
-        modal.classList.add('open');
+      if (shouldScroll) {
+        document.getElementById('stageSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    document.getElementById('prevWorkBtn').addEventListener('click', () => loadWorkToStage(activeWorkIdx - 1, false));
+    document.getElementById('nextWorkBtn').addEventListener('click', () => loadWorkToStage(activeWorkIdx + 1, false));
+
+    // 點擊下方卡片，把該作品輪上大版面
+    cardEls.forEach((card, idx) => {
+      card.addEventListener('click', () => loadWorkToStage(idx, true));
+    });
+
+    // 放大檢視目前大版面圖片
+    function openCurrentInLightbox() {
+      const displaySrc = stageImg.style.display !== 'none' && stageImg.currentSrc
+        ? stageImg.currentSrc
+        : activePhotoSrc;
+      if (displaySrc) {
+        lightboxImg.src = displaySrc;
+        lightbox.classList.add('open');
+      }
+    }
+
+    stageMainPhoto.addEventListener('click', openCurrentInLightbox);
+    stageZoomBtn.addEventListener('click', openCurrentInLightbox);
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    // 分類篩選
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cardEls.forEach(card => {
+          card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+        });
       });
     });
 
-    modalClose.addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('open');
-    });
-
-    lightbox.addEventListener('click', () => {
-      lightbox.classList.remove('open');
-    });
+    // 預設載入第一部作品到大版面
+    loadWorkToStage(0, false);
   </script>
 </body>
 </html>
