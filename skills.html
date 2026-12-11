@@ -306,4 +306,255 @@
 
     .cert-badge-card {
       padding: 18px 20px;
-      border-radius: var(--
+      border-radius: var(--radius-md);
+      background: #F4F9FC;
+      border: 1px solid rgba(43, 122, 155, 0.16);
+    }
+
+    .cert-badge-card .cert-type {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+    }
+
+    .cert-badge-card .cert-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-blue-dark);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background: rgba(255, 255, 255, 0.78);
+      border-top: 1px solid var(--border-light);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 16px;
+        font-size: 0.88rem;
+      }
+      .panel-card {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">CHING PORTFOLIO</a>
+      <ul class="nav-links">
+        <li><a href="index.html">首頁與自我介紹</a></li>
+        <li><a href="works.html">精選作品</a></li>
+        <li><a href="skills.html" class="active">核心專長</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <span class="page-eyebrow">SKILLS &amp; HONORS｜專業能力與歷年榮譽</span>
+      <h1 class="section-title">核心專長與獲獎經歷</h1>
+      <p class="section-subtitle">橫跨實拍影視製作、2D/3D 動畫視覺與 UI/UX 互動設計的整合實作力</p>
+    </div>
+
+    <!-- 三大核心專長 -->
+    <div class="skills-grid">
+      <div class="skill-box">
+        <div>
+          <span class="skill-num">SKILL 01</span>
+          <h3>實拍影視與後期調光</h3>
+          <p>具備完整劇組實戰與競賽得獎經驗，熟悉單眼／電影機掌機拍攝、現場導演與副導調度，以及 LOG 格式調光與節奏剪輯。</p>
+          <div class="skill-impact">
+            <strong>問題與解法：</strong>在《三輪》中以 LOG 寬容度保留高光細節，搭配四三拍節奏剪輯強化懷舊記憶氛圍。
+          </div>
+        </div>
+        <div class="tool-tags">
+          <span>DaVinci Resolve</span>
+          <span>Sony FX3 / FX30 / A7CII</span>
+          <span>導演分鏡</span>
+          <span>調光調色</span>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <div>
+          <span class="skill-num">SKILL 02</span>
+          <h3>2D/3D 視覺與動畫製作</h3>
+          <p>能獨立完成從角色三視圖繪製、動態分鏡到 3D 場景建模、材質光影與動畫算圖的跨媒材流程，結合手繪溫度與立體空間感。</p>
+          <div class="skill-impact">
+            <strong>問題與解法：</strong>在《鯨魚鯨魚！帶我到夢裡》整合 2D 角色表情與 Blender 3D 深海場景，降低無對白動畫理解門檻。
+          </div>
+        </div>
+        <div class="tool-tags">
+          <span>Blender</span>
+          <span>Procreate</span>
+          <span>Photoshop</span>
+          <span>Illustrator</span>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <div>
+          <span class="skill-num">SKILL 03</span>
+          <h3>UI/UX 與互動網頁設計</h3>
+          <p>具備印前製程乙級與網頁設計丙級技術士證照基礎，重視資訊架構、明亮雜誌感排版系統、Figma 互動原型與響應式前端切版。</p>
+          <div class="skill-impact">
+            <strong>問題與解法：</strong>透過 Sitemap 三頁分流與大版面展演台，跨作品切換點擊步驟減少 50% 以上，並延伸親子導讀體驗。
+          </div>
+        </div>
+        <div class="tool-tags">
+          <span>Figma</span>
+          <span>HTML5 / CSS3 / JS</span>
+          <span>Sitemap &amp; User Flow</span>
+          <span>InDesign</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- UI/UX 設計方法與實測成效 -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <h2>UI/UX 設計方法與可量化改版成效</h2>
+        <a href="index.html#ux-process" class="btn-primary">查看首頁流程圖與 Before/After →</a>
+      </div>
+
+      <div class="ux-verify-grid">
+        <div class="ux-verify-item">
+          <span>01・資訊架構重整</span>
+          <h3>單頁堆疊改為三頁分流</h3>
+          <p>將原本長達 5 屏以上的單頁結構拆為首頁、作品展演台、專長經歷三頁，進入網站後 1 次點擊即可直達目標內容。</p>
+        </div>
+        <div class="ux-verify-item">
+          <span>02・互動動線精簡</span>
+          <h3>大版面展演台取代反覆彈窗</h3>
+          <p>連續檢視 3 部作品多張劇照時，由原本約 9 次開關彈窗步驟精簡為 3～4 次展演台切換，減少 50% 以上操作步驟。</p>
+        </div>
+        <div class="ux-verify-item">
+          <span>03・試用觀察微調</span>
+          <h3>無框純文字選單與親子分流</h3>
+          <p>依同學試用與展場手機掃碼情境回饋，移除下方切換列多餘外框降低視覺噪音，並將兒童圖鑑與家長導讀分層呈現。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 競賽獲獎與參展經歷 -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <h2>歷年競賽獲獎與創作經歷</h2>
+        <a href="works.html" class="btn-primary">前往作品展演台 →</a>
+      </div>
+
+      <div class="award-grid">
+        <div class="award-item highlight">
+          <span class="award-year">2026｜金犢獎 優選</span>
+          <strong>映客直播廣告組《最近的距離》</strong>
+          <p>擔任副導演，以柔道競技反轉 15 公分社交距離，協作統籌現場拍攝與演員表演調度。</p>
+        </div>
+
+        <div class="award-item highlight">
+          <span class="award-year">2025｜金犢獎 全球銅獎</span>
+          <strong>旺旺孝親短影音組《三輪》</strong>
+          <p>擔任導演與剪輯，採用 LOG 格式拍攝搭配懷舊電影調光與四三拍輕快剪輯節奏。</p>
+        </div>
+
+        <div class="award-item highlight">
+          <span class="award-year">2025｜青春有影 百大精選獎</span>
+          <strong>第十一屆青春有影大學盃《青春巴斯塔》</strong>
+          <p>擔任演員（飾 KIKI），實際參與鏡頭前演出，整合表演情緒與景別走位節奏。</p>
+        </div>
+
+        <div class="award-item highlight">
+          <span class="award-year">2024｜夯運動黑克松 全國首獎</span>
+          <strong>運動產業創新企劃《晚安夯番薯》</strong>
+          <p>負責品牌原創角色 IP 設計與商業專案簡報提案，結合創意視覺與行銷策略奪得全國第一。</p>
+        </div>
+
+        <div class="award-item">
+          <span class="award-year">2025｜國際學術研討會</span>
+          <strong>8th NIT-NUU 雙邊學術研討會發表認證</strong>
+          <p>獲得英文發表著作證明（Certificate of Authorship），展現跨文化學術與設計研究能力。</p>
+        </div>
+
+        <div class="award-item">
+          <span class="award-year">2025｜商業微電影與廣告創作</span>
+          <strong>麥味登微電影《心的開始》&amp; 太陽星廣告《事事順暢》</strong>
+          <p>分別擔任美術指導與副導演，累積品牌商業影像的美術氛圍營造與現場執行經驗。</p>
+        </div>
+
+        <div class="award-item">
+          <span class="award-year">2024｜金犢獎 入圍</span>
+          <strong>旺旺孝親 MV 組《茉莉花》</strong>
+          <p>身兼副導演、攝影與剪輯三職，完整參與音樂錄影帶的視覺敘事與鏡頭節奏塑造。</p>
+        </div>
+
+        <div class="award-item">
+          <span class="award-year">2023｜大和影展 參賽作品</span>
+          <strong>微電影《希望的種子》</strong>
+          <p>擔任攝影，負責整體畫面構圖、自然光影運用與運鏡設計。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 專業技術士證照與軟體認證 -->
+    <div class="panel-card" style="margin-bottom: 0;">
+      <div class="panel-header">
+        <h2>專業技術士證照與軟體認證</h2>
+      </div>
+
+      <div class="cert-grid">
+        <div class="cert-badge-card">
+          <div class="cert-type">中華民國技術士證</div>
+          <div class="cert-name">印前製程 乙級・丙級</div>
+        </div>
+
+        <div class="cert-badge-card">
+          <div class="cert-type">中華民國技術士證</div>
+          <div class="cert-name">網頁設計 丙級</div>
+        </div>
+
+        <div class="cert-badge-card">
+          <div class="cert-type">TQC+ 專業設計認證</div>
+          <div class="cert-name">Adobe Photoshop 影像處理</div>
+        </div>
+
+        <div class="cert-badge-card">
+          <div class="cert-type">TQC+ 專業設計認證</div>
+          <div class="cert-name">Adobe Illustrator 平面設計</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container" style="padding: 0;">
+      <p><strong>CHING PORTFOLIO｜個人數位媒體與互動設計作品集</strong></p>
+      <p style="margin-top: 6px;"><a href="index.html" style="color: var(--accent-blue); text-decoration: none; font-weight: 700;">← 返回首頁與自我介紹</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
