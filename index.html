@@ -259,7 +259,7 @@
     }
 
     section {
-      padding: 44px 24px;
+      padding: 40px 24px;
     }
 
     .container {
@@ -273,11 +273,11 @@
       backdrop-filter: blur(10px);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      padding: 40px;
+      padding: 38px;
       box-shadow: var(--shadow-card);
       display: grid;
       grid-template-columns: 260px 1fr;
-      gap: 40px;
+      gap: 38px;
       align-items: center;
     }
 
@@ -344,9 +344,9 @@
       margin-bottom: 12px;
     }
 
-    /* 設計思考與問題解決歷程（UX Case Study） */
+    /* UI/UX 設計脈絡、流程圖與改版前後對比 */
     .ux-panel {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
@@ -370,7 +370,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 20px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .ux-info-box {
@@ -380,16 +380,11 @@
       border: 1px solid var(--border-light);
     }
 
-    .ux-info-box.problem {
-      border-left: 4px solid var(--accent-blue);
-    }
-
-    .ux-info-box.solution {
-      border-left: 4px solid var(--accent-orange);
-    }
+    .ux-info-box.problem { border-left: 4px solid var(--accent-blue); }
+    .ux-info-box.solution { border-left: 4px solid var(--accent-orange); }
 
     .ux-info-box h3 {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       margin-bottom: 8px;
       color: var(--text-primary);
     }
@@ -400,12 +395,72 @@
       line-height: 1.65;
     }
 
+    /* 流程圖與架構圖（Sitemap & User Flow） */
+    .flow-box {
+      background: #F4F9FC;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .flow-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .flow-step {
+      background: #FFFFFF;
+      border: 1px solid rgba(43, 122, 155, 0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .flow-step span {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+
+    .flow-step p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .sitemap-note {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      background: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border-left: 3px solid var(--accent-blue);
+    }
+
+    /* Before / After 改版對比 */
     .ba-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
       overflow: hidden;
+      margin-bottom: 24px;
     }
 
     .ba-before {
@@ -441,6 +496,39 @@
       font-size: 0.9rem;
       color: var(--text-secondary);
       line-height: 1.6;
+    }
+
+    /* 可量化小指標列 */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .metric-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FEF8F1 100%);
+      border: 1px solid rgba(242, 166, 90, 0.35);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .metric-num {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #C87424;
+      margin-bottom: 4px;
+    }
+
+    .metric-card strong {
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+
+    .metric-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
     }
 
     /* 分頁快速入口卡片區 */
@@ -580,3 +668,251 @@
               <p>無對白兒童互動動畫｜3D 分鏡・Blender 動畫製作・最終剪輯</p>
             </div>
             <a href="works.html" class="btn-primary">前往精選作品頁 →</a>
+          </div>
+        </div>
+
+        <div class="slide" style="background: linear-gradient(135deg, #355C7D 0%, #F2A65A 100%);">
+          <div class="slide-fallback-bg"></div>
+          <img src="imageshero-2.jpg" alt="UI/UX 互動網頁與文創設計" onerror="this.style.display='none'">
+          <div class="slide-caption">
+            <div>
+              <span class="slide-tag">UI/UX 互動設計・跨領域整合</span>
+              <h2>互動網頁與視覺設計專題</h2>
+              <p>Figma 設計系統・響應式網頁切版・互動圖鑑與家長導讀</p>
+            </div>
+            <a href="works.html" class="btn-primary">前往精選作品頁 →</a>
+          </div>
+        </div>
+
+        <div class="slide" style="background: linear-gradient(135deg, #1E2D3D 0%, #2B7A9B 100%);">
+          <div class="slide-fallback-bg"></div>
+          <img src="imageshero-3.jpg" alt="《三輪》2025 金犢獎全球銅獎" onerror="this.style.display='none'">
+          <div class="slide-caption">
+            <div>
+              <span class="slide-tag">2025 金犢獎全球銅獎・實拍短影音</span>
+              <h2>《三輪》旺旺孝親短影音</h2>
+              <p>LOG 格式拍攝與懷舊電影調光｜導演・剪輯</p>
+            </div>
+            <a href="works.html" class="btn-primary">前往精選作品頁 →</a>
+          </div>
+        </div>
+
+        <div class="slide" style="background: linear-gradient(135deg, #2C3E50 0%, #4CA1AF 100%);">
+          <div class="slide-fallback-bg"></div>
+          <img src="imageshero-4.jpg" alt="《青春巴斯塔》2025 青春有影百大精選獎" onerror="this.style.display='none'">
+          <div class="slide-caption">
+            <div>
+              <span class="slide-tag">2025 青春有影百大精選獎・實拍微電影</span>
+              <h2>《青春巴斯塔》青春有影</h2>
+              <p>跨領域從幕後挑戰幕前｜演員・飾 KIKI</p>
+            </div>
+            <a href="works.html" class="btn-primary">前往精選作品頁 →</a>
+          </div>
+        </div>
+
+        <div class="slide" style="background: linear-gradient(135deg, #2B7A9B 0%, #E67E22 100%);">
+          <div class="slide-fallback-bg"></div>
+          <img src="imageshero-5.jpg" alt="《晚安夯番薯》2024 夯運動黑客松全國首獎" onerror="this.style.display='none'">
+          <div class="slide-caption">
+            <div>
+              <span class="slide-tag">2024 夯運動黑客松全國首獎・賽事行銷與商業提案</span>
+              <h2>《晚安夯番薯》2024 夯運動黑客松</h2>
+              <p>賽事行銷與商業提案｜企劃構想・IP 設計</p>
+            </div>
+            <a href="works.html" class="btn-primary">前往精選作品頁 →</a>
+          </div>
+        </div>
+      </div>
+
+      <button class="slider-arrow prev" id="prevSlide" aria-label="上一張">‹</button>
+      <button class="slider-arrow next" id="nextSlide" aria-label="下一張">›</button>
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </div>
+
+  <!-- 自我介紹區（含個人照片） -->
+  <section id="about">
+    <div class="container">
+      <div class="about-card">
+        <div class="profile-photo-wrap">
+          <img src="images/me.jpg" alt="個人形象照" onerror="this.style.display='none'">
+          <div class="photo-placeholder">
+            放入個人照片<br><small style="font-weight: 400; margin-top: 6px;">上傳 images/me.jpg</small>
+          </div>
+        </div>
+
+        <div class="about-bio">
+          <span class="about-eyebrow">ABOUT ME｜自我介紹</span>
+          <h2 class="about-heading">用鏡頭捕捉細節，<br><span>用設計串起故事與互動</span></h2>
+          <p>
+            我是文化創意與數位行銷背景的創作者，平時在實拍短片、2D/3D 動畫與 UI/UX 互動設計之間探索敘事的可能性。比起單純追求炫技，我更在意作品能不能替說不出口的情緒找到載體，讓觀眾在畫面、節奏與操作互動中產生真實共鳴。
+          </p>
+          <p>
+            從前期分鏡發想、現場拍攝或 Blender 3D 動畫製作，到後期剪輯調光與網頁介面規劃，我習慣把不同媒材的思維互相串聯——例如把演員的肢體與鏡頭節奏帶進剪輯，或把動畫的故事脈絡轉化成清楚好懂的互動網頁體驗。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 專題設計脈絡、流程圖與改版前後對比 -->
+  <section id="ux-process">
+    <div class="container">
+      <div class="ux-panel">
+        <span class="about-eyebrow">UI/UX CASE STUDY｜架構流程・改版對比・量化驗證</span>
+        <h2 class="ux-panel-title">設計思考、操作流程與迭代成效</h2>
+        <p class="ux-panel-sub">以《鯨魚鯨魚！帶我到夢裡》專題延伸與個人多頁作品集為例，呈現問題拆解、架構動線、改版前後對比與實測調整結果</p>
+
+        <div class="ux-two-col">
+          <div class="ux-info-box problem">
+            <h3>01｜問題定義（Problem）：為什麼結合動畫與網頁？</h3>
+            <p>無對白兒童動畫能保留想像留白，但觀影後孩童常對角色細節感到好奇，家長也容易缺少引導共讀的切入點；同時，單頁式作品集在手機或跨作品檢視花絮時，容易出現長捲動與反覆開關彈窗的操作卡點。</p>
+          </div>
+          <div class="ux-info-box solution">
+            <h3>02｜解決方法（Method）：架構分流與展演台動線</h3>
+            <p>將網站重構為「首頁總覽、大版面作品展演台、核心專長與經歷」三頁架構，並在《鯨魚鯨魚！帶我到夢裡》延伸規劃「首頁引導 → 動畫體驗 → 互動角色圖鑑 → 家長導讀」，搭配同學試用回饋進行介面減法。</p>
+          </div>
+        </div>
+
+        <!-- 流程圖與 Sitemap 架構 -->
+        <div class="flow-box">
+          <h3>03｜使用者操作流程（User Flow）與 Sitemap 架構</h3>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <span>STEP 1・入口辨識</span>
+              <strong>進入首頁輪播</strong>
+              <p>快速掌握代表作類型與設計脈絡，1 次點擊進入作品或專長分頁。</p>
+            </div>
+            <div class="flow-step">
+              <span>STEP 2・大版面展演</span>
+              <strong>切換主舞台作品</strong>
+              <p>於 `works.html` 直接以「上／下一部」或無框選單切換作品，免重複開關彈窗。</p>
+            </div>
+            <div class="flow-step">
+              <span>STEP 3・細節與花絮</span>
+              <strong>點選縮圖與放大</strong>
+              <p>切換多張劇照或幕後花絮縮圖，點擊主畫面即可放大檢視細節。</p>
+            </div>
+            <div class="flow-step">
+              <span>STEP 4・延伸體驗</span>
+              <strong>連結原型與導讀</strong>
+              <p>串接 Figma 互動原型、角色圖鑑與家長導讀，延續觀影後互動。</p>
+            </div>
+          </div>
+          <div class="sitemap-note">
+            <strong>Sitemap 架構：</strong> 首頁（`index.html`：輪播精選＋自我介紹＋UX 脈絡） → 分流至「精選作品展演台（`works.html`：大版面輪播＋分類篩選）」與「核心專長與獲獎（`skills.html`：三大專長＋痛點解法＋獎項證照）」。
+          </div>
+        </div>
+
+        <!-- 改版前後對比 Before / After -->
+        <div class="ba-grid">
+          <div class="ba-before">
+            <span class="ba-badge">改版前 BEFORE｜改了什麼：單頁堆疊與並列長文</span>
+            <h4>操作斷點多、手機瀏覽容易滾動疲勞</h4>
+            <p>原本單頁式架構需長距離捲動，看多部作品花絮須反覆開關彈窗；專題 Wireframe 亦曾將角色圖鑑與家長導讀並列，導致手機版焦點分散。</p>
+          </div>
+          <div class="ba-after">
+            <span class="ba-badge">改版後 AFTER｜為什麼改：三頁分流與大版面展演</span>
+            <h4>減少視覺干擾、提升連貫瀏覽與跨裝置順暢度</h4>
+            <p>改為三頁分流＋頂部大版面展演台＋無框純文字切換列，並將圖鑑與導讀分層呈現，讓評審與觀眾能更快抓到重點並連續檢視作品。</p>
+          </div>
+        </div>
+
+        <!-- 可量化小指標 -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-num">-50% 以上</div>
+            <strong>跨作品花絮切換步驟減少</strong>
+            <p>連續檢視 3 部作品多圖時，由原本約 9 次開關彈窗步驟精簡為 3～4 次展演台切換。</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num">1 步直達</div>
+            <strong>主要分頁到達路徑縮短</strong>
+            <p>首頁導覽列與雙入口卡片讓使用者從進入網站起，1 次點擊即可前往作品或專長頁。</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num">2 輪測試微調</div>
+            <strong>結合試用回饋優化介面</strong>
+            <p>依同學與觀展情境試用回饋，移除下方選單多餘外框並強化圖片多層容錯載入。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分頁導覽入口卡片 -->
+  <section style="padding-top: 8px;">
+    <div class="container">
+      <div class="portal-grid">
+        <a href="works.html" class="portal-card cool">
+          <div>
+            <span class="portal-badge">PORTFOLIO GALLERY</span>
+            <h3>精選作品與專案</h3>
+            <p>以大版面展演台瀏覽我的 2D+3D 動畫、UI/UX 互動網頁、金犢獎得獎短片、微電影演出與文創花燈作品，支援多圖縮圖切換與全螢幕放大。</p>
+          </div>
+          <span class="portal-link-text">進入精選作品分頁 →</span>
+        </a>
+
+        <a href="skills.html" class="portal-card warm">
+          <div>
+            <span class="portal-badge">SKILLS &amp; ACHIEVEMENTS</span>
+            <h3>核心專長與獲獎經歷</h3>
+            <p>了解我在實拍影視調光、Blender 3D 建模動畫、UI/UX 互動原型設計上的跨領域技術棧、解決痛點實例，以及全國競賽獲獎與證照紀錄。</p>
+          </div>
+          <span class="portal-link-text" style="color: #C87424;">進入核心專長分頁 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="padding: 0;">
+      <p><strong>CHING PORTFOLIO｜個人數位媒體與互動設計作品集</strong></p>
+      <p style="margin-top: 6px;">影視製作・2D/3D 動畫・UI/UX 網頁設計</p>
+    </div>
+  </footer>
+
+  <script>
+    const slidesTrack = document.getElementById('slidesTrack');
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+    const dotsContainer = document.getElementById('sliderDots');
+    const heroSlider = document.getElementById('heroSlider');
+
+    let currentSlide = 0;
+    let slideTimer;
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.className = 'slider-dot' + (index === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `切換到第 ${index + 1} 張`);
+      dot.addEventListener('click', () => goToSlide(index));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.slider-dot');
+
+    function goToSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slidesTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
+
+    function startAutoSlide() {
+      slideTimer = setInterval(() => goToSlide(currentSlide + 1), 4500);
+    }
+
+    function resetAutoSlide() {
+      clearInterval(slideTimer);
+      startAutoSlide();
+    }
+
+    prevBtn.addEventListener('click', () => { goToSlide(currentSlide - 1); resetAutoSlide(); });
+    nextBtn.addEventListener('click', () => { goToSlide(currentSlide + 1); resetAutoSlide(); });
+    heroSlider.addEventListener('mouseenter', () => clearInterval(slideTimer));
+    heroSlider.addEventListener('mouseleave', startAutoSlide);
+    startAutoSlide();
+  </script>
+</body>
+</html>
