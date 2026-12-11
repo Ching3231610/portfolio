@@ -20,11 +20,7 @@
       --radius-md: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -65,12 +61,7 @@
       letter-spacing: 0.04em;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-    }
-
+    .nav-links { display: flex; gap: 28px; list-style: none; }
     .nav-links a {
       text-decoration: none;
       color: var(--text-secondary);
@@ -78,22 +69,10 @@
       font-weight: 700;
       transition: color 0.2s;
     }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent-blue); }
 
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--accent-blue);
-    }
-
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 52px 24px 80px;
-    }
-
-    .page-header {
-      margin-bottom: 36px;
-    }
-
+    .container { max-width: 1140px; margin: 0 auto; padding: 52px 24px 80px; }
+    .page-header { margin-bottom: 36px; }
     .page-eyebrow {
       display: inline-block;
       background: #FDEBD7;
@@ -105,19 +84,9 @@
       margin-bottom: 10px;
       letter-spacing: 0.04em;
     }
+    .section-title { font-size: clamp(1.65rem, 2.8vw, 2.1rem); font-weight: 700; }
+    .section-subtitle { color: var(--text-secondary); font-size: 0.96rem; margin-top: 6px; }
 
-    .section-title {
-      font-size: clamp(1.65rem, 2.8vw, 2.1rem);
-      font-weight: 700;
-    }
-
-    .section-subtitle {
-      color: var(--text-secondary);
-      font-size: 0.96rem;
-      margin-top: 6px;
-    }
-
-    /* 三大核心專長 */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -136,12 +105,7 @@
       flex-direction: column;
       justify-content: space-between;
     }
-
-    .skill-box:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 38px rgba(30, 45, 61, 0.11);
-    }
-
+    .skill-box:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(30, 45, 61, 0.11); }
     .skill-num {
       display: inline-block;
       font-size: 0.78rem;
@@ -152,19 +116,8 @@
       border-radius: 999px;
       margin-bottom: 10px;
     }
-
-    .skill-box h3 {
-      font-size: 1.2rem;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-    }
-
-    .skill-box p {
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-    }
-
+    .skill-box h3 { font-size: 1.2rem; color: var(--text-primary); margin-bottom: 12px; }
+    .skill-box p { font-size: 0.94rem; color: var(--text-secondary); margin-bottom: 14px; }
     .skill-impact {
       font-size: 0.88rem;
       color: var(--text-primary);
@@ -176,12 +129,7 @@
       line-height: 1.6;
     }
 
-    .tool-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .tool-tags { display: flex; flex-wrap: wrap; gap: 8px; }
     .tool-tags span {
       font-size: 0.82rem;
       background: #EEF6FA;
@@ -191,7 +139,6 @@
       font-weight: 700;
     }
 
-    /* 面板共用 */
     .panel-card {
       background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border-light);
@@ -200,7 +147,6 @@
       box-shadow: var(--shadow-card);
       margin-bottom: 32px;
     }
-
     .panel-header {
       display: flex;
       flex-wrap: wrap;
@@ -209,26 +155,19 @@
       gap: 12px;
       margin-bottom: 24px;
     }
+    .panel-header h2 { font-size: 1.45rem; color: var(--text-primary); }
 
-    .panel-header h2 {
-      font-size: 1.45rem;
-      color: var(--text-primary);
-    }
-
-    /* UI/UX 方法與量化指標驗證卡 */
     .ux-verify-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
     }
-
     .ux-verify-item {
       background: #F7FAFC;
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
       padding: 20px;
     }
-
     .ux-verify-item span {
       display: inline-block;
       font-size: 0.78rem;
@@ -239,26 +178,14 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
+    .ux-verify-item h3 { font-size: 1.02rem; margin-bottom: 6px; color: var(--text-primary); }
+    .ux-verify-item p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
 
-    .ux-verify-item h3 {
-      font-size: 1.02rem;
-      margin-bottom: 6px;
-      color: var(--text-primary);
-    }
-
-    .ux-verify-item p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    /* 獲獎經歷 */
     .award-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 18px;
     }
-
     .award-item {
       padding: 20px;
       background: linear-gradient(135deg, #FFFFFF 0%, #FAFBFD 100%);
@@ -269,12 +196,10 @@
       flex-direction: column;
       gap: 6px;
     }
-
     .award-item.highlight {
       background: linear-gradient(135deg, #FFFDF9 0%, #FEF5EA 100%);
       border-left-color: #D97724;
     }
-
     .award-year {
       display: inline-block;
       align-self: flex-start;
@@ -285,44 +210,22 @@
       padding: 2px 10px;
       border-radius: 999px;
     }
+    .award-item strong { font-size: 1.05rem; color: var(--text-primary); }
+    .award-item p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
 
-    .award-item strong {
-      font-size: 1.05rem;
-      color: var(--text-primary);
-    }
-
-    .award-item p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    /* 專業證照 */
     .cert-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
     }
-
     .cert-badge-card {
       padding: 18px 20px;
       border-radius: var(--radius-md);
       background: #F4F9FC;
       border: 1px solid rgba(43, 122, 155, 0.16);
     }
-
-    .cert-badge-card .cert-type {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-blue);
-      margin-bottom: 4px;
-    }
-
-    .cert-badge-card .cert-name {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
+    .cert-badge-card .cert-type { font-size: 0.78rem; font-weight: 700; color: var(--accent-blue); margin-bottom: 4px; }
+    .cert-badge-card .cert-name { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
 
     .btn-primary {
       display: inline-block;
@@ -335,11 +238,7 @@
       font-size: 0.9rem;
       transition: background 0.2s, transform 0.2s;
     }
-
-    .btn-primary:hover {
-      background: var(--accent-blue-dark);
-      transform: translateY(-2px);
-    }
+    .btn-primary:hover { background: var(--accent-blue-dark); transform: translateY(-2px); }
 
     footer {
       background: rgba(255, 255, 255, 0.78);
@@ -351,13 +250,8 @@
     }
 
     @media (max-width: 640px) {
-      .nav-links {
-        gap: 16px;
-        font-size: 0.88rem;
-      }
-      .panel-card {
-        padding: 24px 20px;
-      }
+      .nav-links { gap: 16px; font-size: 0.88rem; }
+      .panel-card { padding: 24px 20px; }
     }
   </style>
 </head>
@@ -381,7 +275,6 @@
       <p class="section-subtitle">橫跨實拍影視製作、2D/3D 動畫視覺與 UI/UX 互動設計的整合實作力</p>
     </div>
 
-    <!-- 三大核心專長 -->
     <div class="skills-grid">
       <div class="skill-box">
         <div>
@@ -435,7 +328,6 @@
       </div>
     </div>
 
-    <!-- UI/UX 設計方法與實測成效 -->
     <div class="panel-card">
       <div class="panel-header">
         <h2>UI/UX 設計方法與可量化改版成效</h2>
@@ -461,7 +353,6 @@
       </div>
     </div>
 
-    <!-- 競賽獲獎與參展經歷 -->
     <div class="panel-card">
       <div class="panel-header">
         <h2>歷年競賽獲獎與創作經歷</h2>
@@ -519,7 +410,6 @@
       </div>
     </div>
 
-    <!-- 專業技術士證照與軟體認證 -->
     <div class="panel-card" style="margin-bottom: 0;">
       <div class="panel-header">
         <h2>專業技術士證照與軟體認證</h2>
