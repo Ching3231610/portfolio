@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>互動展示 A/B 實驗原型（含作品連結）｜劉予晴 LIU, YU-CHING</title>
+  <title>獨立遊戲展示網頁 A/B 實驗原型｜劉予晴 LIU, YU-CHING</title>
   <style>
     :root {
       --bg-base: #0b0d12;
@@ -17,7 +17,11 @@
       --text-muted: #667085;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       background: var(--bg-base);
@@ -51,6 +55,7 @@
     .lab-sub {
       font-size: 11px;
       color: var(--text-sub);
+      margin-top: 2px;
     }
 
     .group-switch {
@@ -76,7 +81,10 @@
       transition: all 0.2s ease;
     }
 
-    .btn:hover { color: var(--text-main); border-color: rgba(255,255,255,0.22); }
+    .btn:hover {
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
 
     .btn.active-a {
       background: rgba(245, 158, 11, 0.14);
@@ -111,7 +119,9 @@
       border: 1px solid var(--border);
     }
 
-    .metrics-box strong { color: var(--accent-b); }
+    .metrics-box strong {
+      color: var(--accent-b);
+    }
 
     .task-banner {
       max-width: 1180px;
@@ -134,7 +144,9 @@
       font-size: 12.5px;
     }
 
-    .task-card.group-a-theme { border-left-color: var(--accent-a); }
+    .task-card.group-a-theme {
+      border-left-color: var(--accent-a);
+    }
 
     .container {
       max-width: 1180px;
@@ -158,7 +170,9 @@
     }
 
     @media (max-width: 860px) {
-      .card-grid { grid-template-columns: 1fr; }
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .game-card {
@@ -189,7 +203,7 @@
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.06em;
-      border: 1px solid rgba(255,255,255,0.06);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       position: relative;
       overflow: hidden;
     }
@@ -206,7 +220,9 @@
       z-index: 500;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+    }
 
     .modal-box {
       background: var(--bg-panel);
@@ -228,7 +244,9 @@
     }
 
     @media (max-width: 860px) {
-      .stage-layout { grid-template-columns: 1fr; }
+      .stage-layout {
+        grid-template-columns: 1fr;
+      }
     }
 
     .inpage-stage {
@@ -259,11 +277,18 @@
       transition: opacity 0.45s ease;
     }
 
-    .thumb-bar.dimmed { opacity: 0.25; }
-    .thumb-bar:hover { opacity: 1 !important; }
+    .thumb-bar.dimmed {
+      opacity: 0.25;
+    }
+
+    .thumb-bar:hover {
+      opacity: 1 !important;
+    }
 
     @media (max-width: 860px) {
-      .thumb-bar { grid-template-columns: repeat(3, 1fr); }
+      .thumb-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .thumb-item {
@@ -281,14 +306,16 @@
       transform: translateY(-3px);
     }
 
-    .hidden { display: none !important; }
+    .hidden {
+      display: none !important;
+    }
 
     .tag-pill {
       display: inline-block;
       font-size: 11px;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.06);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text-sub);
     }
 
@@ -315,15 +342,20 @@
       text-align: left;
     }
 
-    th { color: var(--text-main); }
+    th {
+      color: var(--text-main);
+    }
   </style>
 </head>
 <body>
 
   <header class="lab-bar">
     <div>
-      <div class="lab-title">作品展演 A/B 實驗原型（含作品連結）</div>
-      <div class="lab-sub">研究者：劉予晴 LIU, YU-CHING｜<a href="./index.html" style="color:#5ed3f3; text-decoration:none;">← 回作品集首頁 index.html</a></div>
+      <div class="lab-title">獨立遊戲展示網頁 A/B 實驗原型（含作品連結）</div>
+      <div class="lab-sub">
+        研究者：劉予晴 LIU, YU-CHING｜
+        <a href="./index.html" style="color:#5ed3f3; text-decoration:none;">← 回互動作品集首頁 index.html</a>
+      </div>
     </div>
 
     <div class="group-switch">
@@ -342,7 +374,7 @@
   <div class="task-banner">
     <div class="task-card group-a-theme" id="taskCard">
       <div>
-        <strong>測試情境：</strong>連續瀏覽至少 3 件作品並比較製作角色與獎項資訊，感受「彈窗開關」與「頁內縮圖切換」的差異（每項皆可點擊外部連結查看作品）。
+        <strong>測試情境：</strong>連續瀏覽至少 3 件作品並比較製作角色、展演視覺與外部作品連結，對照「彈窗開關」與「頁內縮圖切換」的操作流暢度。
       </div>
       <button class="btn" id="btnCompleteTask" type="button">記錄本組測試成績</button>
     </div>
@@ -352,7 +384,7 @@
     <!-- 對照組 A -->
     <section id="viewGroupA">
       <div class="text-filter-bar" id="filterBarA">
-        <button class="btn active-a" data-filter="ALL" type="button">全部作品（純文字）</button>
+        <button class="btn active-a" data-filter="ALL" type="button">全部項目（純文字）</button>
         <button class="btn" data-filter="互動動畫" type="button">互動動畫</button>
         <button class="btn" data-filter="影視創作" type="button">影視創作</button>
         <button class="btn" data-filter="工藝與介面" type="button">工藝與介面</button>
@@ -423,7 +455,6 @@
   </div>
 
   <script>
-    // 你可以把 link 替換成實際的 YouTube / Google Drive / Behance 作品連結
     const works = [
       {
         id: "01",
@@ -434,7 +465,7 @@
         accent: "#5ed3f3",
         img: "./images/whale-main.jpg",
         link: "https://www.instagram.com/yc_v_24/",
-        linkText: "前往 IG @yc_v_24 查看作品動態 ↗",
+        linkText: "開啟《鯨魚鯨魚！帶我到夢裡》作品連結 ↗",
         desc: "10 分鐘 16:9 無對白 2D/3D 互動動畫（3～12 歲），引導兒童情緒覺察與同理心，並規劃延伸實體繪本。"
       },
       {
@@ -446,7 +477,7 @@
         accent: "#f59e0b",
         img: "./images/tricycle-main.jpg",
         link: "https://www.instagram.com/yc_v_24/",
-        linkText: "前往 IG @yc_v_24 查看短片資訊 ↗",
+        linkText: "開啟《三輪》作品連結 ↗",
         desc: "2025 時報金犢獎孝道類短片全球銅獎作品，以三輪車意象與影像節奏呈現跨代陪伴情感。"
       },
       {
@@ -458,7 +489,7 @@
         accent: "#6ee7b7",
         img: "./images/distance-main.jpg",
         link: "https://www.instagram.com/yc_v_24/",
-        linkText: "前往 IG @yc_v_24 查看廣告作品 ↗",
+        linkText: "開啟《最近的距離》作品連結 ↗",
         desc: "2026 金犢獎直播廣告類優等獎作品，負責現場拍攝調度與鏡頭節奏執行。"
       },
       {
@@ -470,7 +501,7 @@
         accent: "#f472b6",
         img: "./images/pasta-main.jpg",
         link: "https://www.instagram.com/yc_v_24/",
-        linkText: "前往 IG @yc_v_24 查看演出紀錄 ↗",
+        linkText: "開啟《青春巴斯塔》作品連結 ↗",
         desc: "入選 2025 第十一屆青春有影大學盃百大精選獎，參與鏡頭表演與角色情緒塑造。"
       },
       {
@@ -482,7 +513,7 @@
         accent: "#a5b4fc",
         img: "./images/lantern-main.jpg",
         link: "https://www.instagram.com/yc_v_24/",
-        linkText: "前往 IG @yc_v_24 查看花燈實作 ↗",
+        linkText: "開啟《按傻P》作品連結 ↗",
         desc: "以苗栗客家菜包與客語「按傻P」為靈感，結合傳統鐵絲骨架與糊紙工藝進行當代造型轉譯。"
       },
       {
@@ -656,7 +687,7 @@
         hasLogged = true;
       }
       const note = currentGroup === "A"
-        ? "需開關彈窗檢視細節與連結"
+        ? "需開關彈窗檢視細節與作品連結"
         : "頁內直接切換＋縮圖預覽，並可一鍵開啟作品連結";
       const row = document.createElement("tr");
       row.innerHTML = `
