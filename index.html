@@ -1,1422 +1,1131 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="scroll-smooth">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — 影視導演・3D互動・UI/UX 介面設計</title>
-  <!-- 載入 Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 載入 Google Fonts: Noto Sans TC, Inter, JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            theater: '#090A0F',
-            panel: '#11131C',
-            panelLight: '#181B28',
-            ink: '#F4F4F5',
-            slateMuted: '#A1A1AA',
-            hairline: '#272A3A',
-            cyanGlow: '#38BDF8',
-            amberGlow: '#F59E0B',
-          },
-        },
-      },
-    };
-  </script>
-
+  <title>劉予晴 LIU, YU-CHING｜跨領域互動與多媒體作品集</title>
   <style>
-    /* 深邃劇場黑基底與抗鋸齒 */
+    :root {
+      --bg-base: #0a0b0e;
+      --bg-surface: #13161d;
+      --bg-elevated: #1c212b;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-active: rgba(94, 211, 243, 0.45);
+      --text-primary: #f3f5f8;
+      --text-secondary: #98a2b3;
+      --text-muted: #667085;
+      --accent-cyan: #5ed3f3;
+      --accent-amber: #f59e0b;
+      --stage-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.75);
+      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background-color: #090A0F;
-      color: #F4F4F5;
-      -webkit-font-smoothing: antialiased;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", sans-serif;
+      min-height: 100vh;
       overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(94, 211, 243, 0.06), transparent 38%),
+        radial-gradient(circle at 82% 85%, rgba(245, 158, 11, 0.04), transparent 42%);
     }
 
-    /* 隱藏橫向縮圖列捲軸 */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* 自訂雙層互動游標（僅於支援精準指標之裝置顯示） */
-    @media (pointer: fine) {
-      body.custom-cursor-active,
-      body.custom-cursor-active a,
-      body.custom-cursor-active button {
-        cursor: none !important;
-      }
-    }
-
-    #cursor-dot {
+    /* 磁吸跟隨游標（桌面端顯示） */
+    .custom-cursor {
       position: fixed;
       top: 0;
       left: 0;
-      width: 7px;
-      height: 7px;
-      background-color: #38BDF8;
-      border-radius: 9999px;
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid rgba(94, 211, 243, 0.6);
+      border-radius: 50%;
       pointer-events: none;
       z-index: 9999;
       transform: translate(-50%, -50%);
-      transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-
-    #cursor-ring {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 36px;
-      height: 36px;
-      border: 1.5px solid rgba(56, 189, 248, 0.55);
-      border-radius: 9999px;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%, -50%);
+      transition: width 0.25s var(--transition-smooth), height 0.25s var(--transition-smooth),
+                  background-color 0.25s ease, border-color 0.25s ease;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.25s ease,
-                  border-color 0.25s ease;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--bg-base);
     }
 
-    #cursor-ring.cursor-hover {
-      width: 74px;
-      height: 74px;
-      background-color: rgba(56, 189, 248, 0.14);
-      border-color: #38BDF8;
-      backdrop-filter: blur(4px);
+    .custom-cursor.active {
+      width: 64px;
+      height: 64px;
+      background-color: rgba(94, 211, 243, 0.92);
+      border-color: transparent;
     }
 
-    #cursor-label {
-      font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
-      font-size: 10px;
-      font-weight: 600;
-      color: #F4F4F5;
-      opacity: 0;
-      transform: scale(0.85);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      white-space: nowrap;
-      letter-spacing: 0.03em;
+    @media (hover: none) and (pointer: coarse) {
+      .custom-cursor { display: none; }
     }
 
-    #cursor-ring.cursor-hover #cursor-label {
-      opacity: 1;
-      transform: scale(1);
+    /* 頂部導覽列 */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      background: rgba(10, 11, 14, 0.78);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    /* 主展演台 3D 視差傾斜與動態光澤反射 */
-    #stage-tilt-container {
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.25s var(--transition-smooth);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-active);
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    .pill-btn.active-mode {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: rgba(94, 211, 243, 0.1);
+    }
+
+    /*即時 UX 遙測儀表板 */
+    .telemetry-hud {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(28, 33, 43, 0.75);
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .telemetry-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 8px var(--accent-cyan);
+    }
+
+    .telemetry-hud.dimmed-state .telemetry-dot {
+      background: var(--accent-amber);
+      box-shadow: 0 0 8px var(--accent-amber);
+    }
+
+    /* 主展演舞台區 */
+    main {
+      flex: 1;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 32px 16px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      main {
+        grid-template-columns: 1fr;
+        padding: 18px 20px;
+      }
+    }
+
+    /* 左側：3D 視差主視覺與對比拉桿舞台 */
+    .stage-wrapper {
+      perspective: 1200px;
+    }
+
+    .stage-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--stage-shadow);
       transform-style: preserve-3d;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+      transition: transform 0.18s ease-out, border-color 0.3s ease;
+      user-select: none;
     }
 
-    #stage-glare {
-      background: radial-gradient(
-        circle at var(--glare-x, 50%) var(--glare-y, 50%),
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(56, 189, 248, 0.05) 35%,
-        transparent 70%
-      );
+    .stage-card:hover {
+      border-color: var(--border-active);
+    }
+
+    .stage-media {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .stage-media img,
+    .stage-fallback {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 圖片載入失敗時的質感動態 SVG 替代封面 */
+    .stage-fallback {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px;
+      background: linear-gradient(135deg, #151923 0%, #0d1017 100%);
+      position: relative;
+    }
+
+    .fallback-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
       pointer-events: none;
-      transition: opacity 0.3s ease;
     }
 
-    /* 遮罩與縮放轉場動畫 */
-    @keyframes stageReveal {
-      0% {
-        opacity: 0.25;
-        clip-path: inset(0 6% 0 6% round 16px);
-        transform: scale(0.985);
+    /* 互動式 Before/After 結構對比拉桿 */
+    .compare-overlay {
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      overflow: hidden;
+      border-right: 2px solid var(--accent-cyan);
+      display: none;
+    }
+
+    .compare-overlay.visible {
+      display: block;
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      color: #05070a;
+      font-weight: 800;
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(94, 211, 243, 0.65);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .compare-handle.visible {
+      display: flex;
+    }
+
+    .stage-badge-bar {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .badge {
+      background: rgba(10, 11, 14, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--text-primary);
+    }
+
+    .badge-award {
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    /* 左右快速切換浮動箭頭 */
+    .stage-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(10, 11, 14, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      transition: all 0.2s ease;
+    }
+
+    .stage-nav-btn:hover {
+      background: var(--accent-cyan);
+      color: #05070a;
+      border-color: var(--accent-cyan);
+    }
+
+    .stage-prev { left: 14px; }
+    .stage-next { right: 14px; }
+
+    /* 右側：頁內即時展演資訊面板 */
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .project-title {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .project-role {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* 頁內多視角切換 Tab（免開彈窗） */
+    .view-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--bg-surface);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .view-tab {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .view-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .view-tab.active {
+      background: var(--bg-elevated);
+      color: var(--accent-cyan);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .project-desc {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #d0d5dd;
+      min-height: 98px;
+    }
+
+    .tools-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-tag {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .shortcut-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    kbd {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    /* 底部：視覺縮圖引導列（支援智慧降噪與 Dock 縮放） */
+    .dock-section {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 10px 32px 26px;
+      transition: opacity 0.45s var(--transition-smooth), filter 0.45s var(--transition-smooth);
+    }
+
+    .dock-section.auto-dimmed {
+      opacity: 0.26;
+      filter: grayscale(85%);
+    }
+
+    .dock-section:hover {
+      opacity: 1 !important;
+      filter: grayscale(0%) !important;
+    }
+
+    .dock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .thumb-strip {
+        grid-template-columns: repeat(3, 1fr);
       }
-      100% {
-        opacity: 1;
-        clip-path: inset(0 0% 0 0% round 16px);
-        transform: scale(1);
-      }
-    }
-    .animate-stage-reveal {
-      animation: stageReveal 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* 動態視覺降噪（Smart Auto-Dimming）過渡效果 */
-    .auto-dim-zone {
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                  filter 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    .thumb-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 8px;
+      cursor: pointer;
+      transition: transform 0.25s var(--transition-smooth), border-color 0.25s ease, background 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    body.immersive-dimmed .auto-dim-zone {
-      opacity: 0.22;
-      filter: grayscale(75%) brightness(0.75);
-      transform: translateY(4px);
+    .thumb-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      border-color: rgba(94, 211, 243, 0.5);
+      background: var(--bg-elevated);
     }
 
-    body.immersive-dimmed .auto-dim-zone:hover {
-      opacity: 1;
-      filter: grayscale(0%) brightness(1);
-      transform: translateY(0);
+    .thumb-card.active {
+      border-color: var(--accent-cyan);
+      background: rgba(94, 211, 243, 0.08);
+      transform: translateY(-4px);
     }
 
-    /* 縮圖 Dock 波浪式縮放物理回饋 */
-    .thumb-dock-item {
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.22s ease,
-                  box-shadow 0.22s ease;
-      transform-origin: bottom center;
+    .thumb-preview {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #10131a;
+      position: relative;
     }
 
-    /* Before/After 互動對比拉桿光暈 */
-    #compare-handle-line {
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
+    .thumb-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-mini-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: linear-gradient(135deg, #171c26, #0e1117);
+    }
+
+    .thumb-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .thumb-cat {
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    /* 關於我與研究背景抽屜視窗 */
+    .about-drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .about-drawer.open {
+      display: flex;
+    }
+
+    .about-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-active);
+      border-radius: 18px;
+      max-width: 620px;
+      width: 100%;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+    }
+
+    .about-box h2 {
+      font-size: 20px;
+      color: var(--text-primary);
+    }
+
+    .about-box p {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #d0d5dd;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
     }
   </style>
 </head>
-<body class="bg-theater text-ink font-sans selection:bg-cyanGlow selection:text-theater custom-cursor-active">
+<body>
 
-  <!-- 自訂雙層互動跟隨游標 -->
-  <div id="cursor-dot" class="hidden md:block"></div>
-  <div id="cursor-ring" class="hidden md:flex">
-    <span id="cursor-label">VIEW</span>
-  </div>
+  <div class="custom-cursor" id="cursor">VIEW</div>
 
-  <!-- 背景環境微光網格 -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <div class="absolute -top-40 -left-40 w-96 h-96 bg-cyanGlow/10 rounded-full blur-3xl"></div>
-    <div class="absolute top-1/3 -right-32 w-80 h-80 bg-amberGlow/10 rounded-full blur-3xl"></div>
-  </div>
+  <!-- 頂部導覽與即時 UX 遙測列 -->
+  <header>
+    <div class="brand">
+      <div class="brand-name">劉予晴 LIU, YU-CHING</div>
+      <div class="brand-sub">INTERACTIVE MEDIA · 3D ANIMATION · FILMMAKING · UI/UX</div>
+    </div>
 
-  <!-- 頂部極簡導覽列 -->
-  <header class="sticky top-0 z-40 bg-theater/85 backdrop-blur-xl border-b border-hairline">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#top" data-cursor="TOP" class="magnetic-target flex items-center gap-3 group">
-        <span class="relative flex h-2.5 w-2.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyanGlow opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyanGlow"></span>
-        </span>
-        <span class="font-semibold tracking-tight text-sm sm:text-base text-white">CREATOR // INTERACTIVE LAB</span>
-        <span class="hidden lg:inline-block font-mono text-[11px] text-slateMuted border-l border-hairline pl-3">
-          YUNTECH DMD MASTER PORTFOLIO
-        </span>
-      </a>
+    <div class="header-controls">
+      <div class="telemetry-hud" id="telemetryHud" title="即時互動架構監測：無彈窗切換與視覺降噪狀態">
+        <span class="telemetry-dot"></span>
+        <span id="hudStatus">狀態：探索導覽中</span>
+        <span>｜</span>
+        <span>免彈窗切換：<strong id="switchCount" style="color:#f3f5f8;">0</strong> 次</span>
+        <span>｜</span>
+        <span>已省點擊：<strong id="savedClicks" style="color:#5ed3f3;">0</strong> 步</span>
+      </div>
 
-      <nav class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium">
-        <a href="#stage-section" data-cursor="STAGE" class="magnetic-target px-3 py-2 rounded-xl text-slateMuted hover:text-white hover:bg-white/5 transition-colors">
-          互動展演台
-        </a>
-        <a href="#ux-study" data-cursor="RESEARCH" class="magnetic-target px-3 py-2 rounded-xl text-slateMuted hover:text-white hover:bg-white/5 transition-colors">
-          效率×沉浸研究
-        </a>
-        <a href="#about-section" data-cursor="PROFILE" class="magnetic-target px-3 py-2 rounded-xl text-slateMuted hover:text-white hover:bg-white/5 transition-colors">
-          跨領域履歷
-        </a>
-        <a href="#contact-section" data-cursor="MAIL" class="magnetic-target ml-1 px-3.5 py-2 rounded-xl bg-cyanGlow text-theater font-semibold hover:bg-sky-300 transition-colors">
-          聯絡
-        </a>
-      </nav>
+      <button class="pill-btn active-mode" id="smartDimBtn" type="button">
+        視覺降噪：自動
+      </button>
+
+      <button class="pill-btn" id="openAboutBtn" type="button">
+        關於與聯絡
+      </button>
     </div>
   </header>
 
-  <!-- 即時 UX 實驗遙測小窗（Live UX Telemetry HUD：將研究假設具象化） -->
-  <aside id="telemetry-hud" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 max-w-[275px] w-full bg-panel/90 backdrop-blur-xl border border-hairline rounded-2xl shadow-2xl overflow-hidden transition-all duration-300">
-    <div class="px-3.5 py-2.5 bg-panelLight/90 border-b border-hairline flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span id="hud-status-dot" class="w-2 h-2 rounded-full bg-cyanGlow"></span>
-        <span class="font-mono text-[11px] font-semibold tracking-wider text-white">UX TELEMETRY HUD</span>
-      </div>
-      <button id="toggle-hud-btn" type="button" data-cursor="MINIMIZE" class="text-xs font-mono text-slateMuted hover:text-white px-1.5 py-0.5 rounded">
-        —
-      </button>
-    </div>
-    <div id="hud-body" class="p-3.5 space-y-2.5 text-xs">
-      <div class="flex items-center justify-between">
-        <span class="text-slateMuted">目前介面狀態</span>
-        <span id="hud-mode-label" class="font-mono text-[11px] px-2 py-0.5 rounded bg-cyanGlow/15 text-cyanGlow font-medium">
-          探索導覽中
-        </span>
-      </div>
-      <div class="grid grid-cols-2 gap-2 pt-1">
-        <div class="bg-theater/80 p-2 rounded-xl border border-hairline">
-          <div class="font-mono text-[10px] text-slateMuted">無彈窗切換</div>
-          <div id="hud-switch-count" class="font-mono text-base font-bold text-white mt-0.5">0 次</div>
+  <!-- 主舞台：頁內即時展演台 -->
+  <main>
+    <div class="stage-wrapper">
+      <div class="stage-card" id="stageCard">
+        <div class="stage-badge-bar">
+          <span class="badge" id="stageCategory">3D 互動動畫</span>
+          <span class="badge badge-award" id="stageAward">畢業製作專題</span>
         </div>
-        <div class="bg-theater/80 p-2 rounded-xl border border-hairline">
-          <div class="font-mono text-[10px] text-slateMuted">省去開關步驟</div>
-          <div id="hud-saved-clicks" class="font-mono text-base font-bold text-amberGlow mt-0.5">0 步</div>
-        </div>
-      </div>
-      <p class="text-[11px] text-slateMuted leading-relaxed pt-0.5">
-        游標停駐主舞台 <span class="text-white font-mono">1.5s</span> 將自動啟動視覺降噪，弱化周邊縮圖干擾。
-      </p>
-    </div>
-  </aside>
 
-  <!-- 精簡編輯感首頁引言區 -->
-  <section id="top" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-7 sm:pt-12 sm:pb-9 border-b border-hairline">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-      <div class="lg:col-span-8 space-y-3">
-        <div class="inline-flex flex-wrap items-center gap-2 text-xs font-mono text-cyanGlow bg-cyanGlow/10 border border-cyanGlow/25 px-3 py-1 rounded-full">
-          <span>國立聯合大學 文化創意與數位行銷學系</span>
-          <span>•</span>
-          <span>報考：雲科大數媒系碩士班（互動媒體設計組）</span>
-        </div>
-        <h1 class="text-2xl sm:text-4xl lg:text-[40px] font-bold tracking-tight leading-tight text-white">
-          以動態敘事建構情感，<br class="hidden sm:inline" />
-          用<span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanGlow to-amberGlow">可感知的微互動</span>重塑展演體驗。
-        </h1>
-        <p class="text-sm sm:text-base text-slateMuted max-w-2xl leading-relaxed">
-          結合實拍微電影導演、Blender 3D 分鏡、Unity 互動設計與前端網頁開發。具備印前製程乙級與網頁設計丙級證照，專注研究獨立遊戲與多媒體展示網頁中「資訊探索效率」與「世界觀沉浸專注」的設計平衡。
-        </p>
-      </div>
+        <button class="stage-nav-btn stage-prev" id="prevBtn" type="button" aria-label="上一件作品">‹</button>
+        <button class="stage-nav-btn stage-next" id="nextBtn" type="button" aria-label="下一件作品">›</button>
 
-      <!-- 關鍵實績摘要卡片 -->
-      <div class="lg:col-span-4 grid grid-cols-3 gap-2.5 bg-panel p-4 rounded-2xl border border-hairline shadow-lg">
-        <div class="text-center border-r border-hairline pr-2">
-          <div class="font-mono text-base sm:text-lg font-bold text-amberGlow">全球銅獎</div>
-          <div class="text-[11px] text-slateMuted mt-0.5">2025 金犢獎</div>
+        <div class="stage-media" id="stageMedia">
+          <!-- 動態注入主視覺與結構對比圖層 -->
         </div>
-        <div class="text-center border-r border-hairline pr-2">
-          <div class="font-mono text-base sm:text-lg font-bold text-white">雙技術士</div>
-          <div class="text-[11px] text-slateMuted mt-0.5">印前乙級／網頁丙級</div>
-        </div>
-        <div class="text-center">
-          <div class="font-mono text-base sm:text-lg font-bold text-cyanGlow">Unity/3D</div>
-          <div class="text-[11px] text-slateMuted mt-0.5">互動動畫與遊戲</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- 核心旗艦區塊：高互動頁內即時展演台（In-page Interactive Stage） -->
-  <main id="stage-section" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-    
-    <!-- 頂部控制列：分類篩選 + 動態視覺降噪（Auto-Dimming）控制 -->
-    <div class="auto-dim-zone flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
-      <!-- 分類篩選膠囊 -->
-      <div id="category-filters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="作品分類篩選">
-        <button data-cat="all" data-cursor="FILTER" class="cat-btn active magnetic-target px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-cyanGlow text-theater font-semibold transition-all">
-          全部作品 (6)
-        </button>
-        <button data-cat="interactive" data-cursor="FILTER" class="cat-btn magnetic-target px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-panel text-slateMuted border border-hairline hover:border-cyanGlow/60 hover:text-white transition-all">
-          3D 動畫與互動系統
-        </button>
-        <button data-cat="film" data-cursor="FILTER" class="cat-btn magnetic-target px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-panel text-slateMuted border border-hairline hover:border-cyanGlow/60 hover:text-white transition-all">
-          影視導演與表演
-        </button>
-        <button data-cat="craft" data-cursor="FILTER" class="cat-btn magnetic-target px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-panel text-slateMuted border border-hairline hover:border-cyanGlow/60 hover:text-white transition-all">
-          工藝轉譯與品牌
-        </button>
-      </div>
-
-      <!-- 動態視覺降噪開關（支援「自動停駐感應」與「手動鎖定」） -->
-      <div class="flex items-center justify-between lg:justify-end gap-3 bg-panel px-4 py-2 rounded-xl border border-hairline">
-        <div class="flex items-center gap-2">
-          <span id="auto-dim-indicator" class="w-2 h-2 rounded-full bg-cyanGlow transition-colors"></span>
-          <span class="text-xs font-medium text-ink">智慧視覺降噪（停駐舞台自動弱化周邊）</span>
-        </div>
-        <button id="auto-dim-toggle" type="button" role="switch" aria-checked="true" data-cursor="TOGGLE"
-          class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-cyanGlow transition-colors duration-200 ease-in-out focus:outline-none">
-          <span id="auto-dim-knob"
-            class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-theater shadow ring-0 transition duration-200 ease-in-out translate-x-5"></span>
-        </button>
+        <div class="compare-handle" id="compareHandle">⇄</div>
       </div>
     </div>
 
-    <!-- 主展演舞台外框（支援 3D Tilt 視差與滑鼠左右拖曳切換） -->
-    <div id="stage-tilt-container" class="bg-panel rounded-3xl border border-hairline shadow-2xl overflow-hidden relative">
-      <!-- 動態光澤反射層 -->
-      <div id="stage-glare" class="absolute inset-0 z-20 opacity-0"></div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 relative z-10">
-        
-        <!-- 左側／上方：16:9 互動視覺主舞台（支援拖曳切換 + Before/After 拉桿） -->
-        <div id="stage-media-zone" class="lg:col-span-7 p-4 sm:p-6 bg-[#06070B] flex flex-col justify-between select-none">
-          <!-- 舞台頂部狀態列 -->
-          <div class="flex items-center justify-between text-xs font-mono text-slateMuted mb-3">
-            <div class="flex items-center gap-2">
-              <span id="stage-counter" class="text-cyanGlow font-semibold">STAGE 01 / 06</span>
-              <span class="text-hairline">|</span>
-              <span id="immersive-status-pill" class="text-[11px] text-slateMuted">停駐 1.5s 自動進入沉浸模式</span>
-            </div>
-            <span class="hidden sm:inline text-[11px]">拖曳畫面 / 鍵盤 ← → 切換 ｜ 1 2 3 切視角</span>
-          </div>
-
-          <!-- 16:9 互動視覺畫布 -->
-          <div id="stage-canvas-wrapper" data-cursor="DRAG / VIEW"
-            class="relative w-full aspect-video rounded-2xl overflow-hidden bg-panelLight border border-hairline shadow-inner group">
-            
-            <!-- 一般視角層（01 主視覺 / 03 幕後花絮） -->
-            <div id="stage-visual-render" class="w-full h-full animate-stage-reveal"></div>
-
-            <!-- 互動式 Before/After 線稿對比層（切換至 02 視角時啟動！） -->
-            <div id="before-after-container" class="hidden absolute inset-0 w-full h-full overflow-hidden">
-              <!-- 底層：3D 網格／分鏡線稿（After / Structure） -->
-              <div id="ba-after-layer" class="absolute inset-0 w-full h-full"></div>
-              <!-- 上層：成片畫面（Before / Final Render），隨拉桿位置裁切 -->
-              <div id="ba-before-layer" class="absolute inset-0 w-full h-full" style="clip-path: inset(0 50% 0 0);"></div>
-              
-              <!-- 中央可拖曳對比拉桿 -->
-              <div id="compare-handle-line" class="absolute top-0 bottom-0 w-0.5 bg-cyanGlow z-30 pointer-events-none" style="left: 50%;">
-                <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-theater border-2 border-cyanGlow text-cyanGlow flex items-center justify-center shadow-lg">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
-                  </svg>
-                </div>
-              </div>
-
-              <!-- 左右對比標籤 -->
-              <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur text-[11px] font-mono text-white border border-white/10 pointer-events-none">
-                FINAL 成片渲染
-              </span>
-              <span class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-md bg-cyanGlow/20 backdrop-blur text-[11px] font-mono text-cyanGlow border border-cyanGlow/40 pointer-events-none">
-                WIREFRAME 結構線稿
-              </span>
-              <div class="absolute bottom-3 right-3 z-20 px-2.5 py-1 rounded-md bg-black/75 text-[11px] font-mono text-amberGlow pointer-events-none">
-                ← 左右移動或拖曳拉桿對比 →
-              </div>
-            </div>
-            
-            <!-- 畫面左下角當前視角標籤 -->
-            <div class="absolute bottom-3 left-3 z-20 bg-theater/85 backdrop-blur-md px-3 py-1.5 rounded-lg border border-hairline text-xs font-medium text-white pointer-events-none">
-              <span id="subview-badge">01 成片主視覺 Main Visual</span>
-            </div>
-          </div>
-
-          <!-- 頁內多層視角切換列（免彈窗同區切換） -->
-          <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
-            <div id="subview-tabs" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="作品細節視角切換">
-              <button data-sub="0" data-cursor="LAYER 01" class="sub-btn active magnetic-target px-3 py-1.5 rounded-xl text-xs font-medium bg-cyanGlow text-theater font-semibold transition-all">
-                01 成片主視覺
-              </button>
-              <button data-sub="1" data-cursor="COMPARE" class="sub-btn magnetic-target px-3 py-1.5 rounded-xl text-xs font-medium bg-panelLight text-slateMuted hover:text-white border border-hairline transition-all">
-                02 結構對比拉桿
-              </button>
-              <button data-sub="2" data-cursor="BTS" class="sub-btn magnetic-target px-3 py-1.5 rounded-xl text-xs font-medium bg-panelLight text-slateMuted hover:text-white border border-hairline transition-all">
-                03 幕後花絮解析
-              </button>
-            </div>
-
-            <!-- 上／下一部連續切換控制 -->
-            <div class="flex items-center gap-2">
-              <button id="prev-work-btn" type="button" aria-label="上一件作品" data-cursor="PREV"
-                class="magnetic-target p-2.5 rounded-xl bg-panelLight hover:bg-cyanGlow hover:text-theater text-white transition-colors border border-hairline">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <button id="next-work-btn" type="button" aria-label="下一件作品" data-cursor="NEXT"
-                class="magnetic-target p-2.5 rounded-xl bg-panelLight hover:bg-cyanGlow hover:text-theater text-white transition-colors border border-hairline">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 右側／下方：結構化作品資訊與即時技術解析 -->
-        <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-panel border-t lg:border-t-0 lg:border-l border-hairline">
-          <div id="stage-info-panel" class="space-y-5 animate-stage-reveal">
-            <!-- 獎項與年份標籤 -->
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="work-award" class="px-2.5 py-1 rounded-md bg-amberGlow/15 text-amberGlow border border-amberGlow/30 font-semibold text-xs">
-                畢業製作｜2D/3D 兒童互動動畫
-              </span>
-              <span id="work-year" class="font-mono text-xs text-slateMuted">2025</span>
-            </div>
-
-            <!-- 作品標題 -->
-            <div>
-              <h2 id="work-title" class="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                《鯨魚鯨魚！帶我到夢裡》
-              </h2>
-              <p id="work-subtitle" class="text-xs sm:text-sm text-slateMuted mt-1">
-                10 分鐘無對白 2D/3D 兒童互動動畫專題
-              </p>
-            </div>
-
-            <!-- 擔任職務與使用工具 -->
-            <div class="grid grid-cols-2 gap-3 py-3.5 border-y border-hairline text-xs">
-              <div>
-                <span class="block font-mono text-[10px] text-slateMuted uppercase tracking-wider">擔任職務 Role</span>
-                <span id="work-role" class="font-semibold text-white mt-1 block">3D 分鏡、Blender 動畫、Unity 互動設計、剪輯</span>
-              </div>
-              <div>
-                <span class="block font-mono text-[10px] text-slateMuted uppercase tracking-wider">核心工具 Tools</span>
-                <span id="work-tools" class="font-semibold text-cyanGlow mt-1 block">Blender / Unity / Premiere</span>
-              </div>
-            </div>
-
-            <!-- 創作理念 -->
-            <div>
-              <h3 class="font-mono text-[10px] text-slateMuted uppercase tracking-wider mb-1.5">創作核心 Concept</h3>
-              <p id="work-desc" class="text-sm text-zinc-300 leading-relaxed">
-                以無對白敘事結合柔和低多邊形 3D 場景與 2D 角色表情，引導兒童透過觸控與視覺線索探索夢境海洋，降低語言門檻並強化情感共鳴。
-              </p>
-            </div>
-
-            <!-- 當前視角解析（隨 01/02/03 切換即時更新） -->
-            <div class="p-4 rounded-2xl bg-theater/90 border border-hairline">
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-cyanGlow mb-1">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                </svg>
-                <span id="subview-note-title">當前畫面解析：夢境海洋光影氛圍</span>
-              </div>
-              <p id="subview-note-text" class="text-xs text-slateMuted leading-relaxed">
-                運用深海藍與暖金微粒光點建立視覺對比，讓兒童觀眾在無對白情境下也能直覺跟隨鯨魚游動路徑。
-              </p>
-            </div>
-          </div>
-
-          <!-- 底部無彈窗效率提示 -->
-          <div class="pt-5 mt-5 border-t border-hairline flex items-center justify-between text-xs text-slateMuted">
-            <span>Zero-Modal 頁內即時展演架構</span>
-            <span class="font-mono text-cyanGlow font-medium">點擊即切換・零視窗中斷</span>
-          </div>
-        </div>
+    <!-- 右側資訊與頁內無縫切換面板 -->
+    <section class="info-panel">
+      <div class="project-meta">
+        <span id="projectIndex">PROJECT 01 / 06</span>
+        <span>•</span>
+        <span id="projectYear">2026</span>
       </div>
 
-      <!-- 底部：視覺縮圖引導列（支援 Dock 波浪縮放 + 智慧視覺降噪） -->
-      <div id="thumbnail-rail-wrapper" class="auto-dim-zone bg-[#0C0E16] border-t border-hairline p-4 sm:px-6">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-mono uppercase tracking-wider text-slateMuted">
-            VISUAL THUMBNAIL RAIL // 視覺縮圖導覽列（懸停啟動波浪預覽）
-          </span>
-          <span id="rail-status-hint" class="text-[11px] font-mono text-cyanGlow">
-            ACTIVE：縮圖預告引導中
-          </span>
-        </div>
+      <h1 class="project-title" id="projectTitle">《鯨魚鯨魚！帶我到夢裡》</h1>
+      <div class="project-role" id="projectRole">擔任職務：3D 動態分鏡、Blender 動畫製作、Unity 互動整合與剪輯</div>
 
-        <div id="thumbnail-rail" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          <!-- 由 JavaScript 動態渲染 6 張視覺縮圖卡片 -->
-        </div>
+      <!-- 頁內三視角無彈窗切換 -->
+      <div class="view-tabs" role="tablist">
+        <button class="view-tab active" data-view="0" type="button">01 成片主視覺</button>
+        <button class="view-tab" data-view="1" type="button">02 結構對比拉桿</button>
+        <button class="view-tab" data-view="2" type="button">03 製作花絮 BTS</button>
       </div>
-    </div>
+
+      <p class="project-desc" id="projectDesc"></p>
+
+      <div class="tools-list" id="toolsList"></div>
+
+      <div class="shortcut-hint">
+        <span><kbd>←</kbd> <kbd>→</kbd> 切換作品</span>
+        <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 切換視角</span>
+        <span>舞台停留 1.5 秒自動視覺降噪</span>
+      </div>
+    </section>
   </main>
 
-  <!-- 研究計畫書核心脈絡展示區（將《獨立遊戲展示網頁之頁內展演與縮圖引導設計研究》視覺化） -->
-  <section id="ux-study" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-hairline">
-    <div class="mb-8">
-      <span class="font-mono text-xs text-cyanGlow uppercase tracking-wider">MASTER RESEARCH PROPOSAL // 碩士研究計畫核心</span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
-        《獨立遊戲展示網頁之頁內展演與縮圖引導設計研究》
-      </h2>
-      <p class="text-sm sm:text-base text-slateMuted mt-2 max-w-3xl leading-relaxed">
-        ── 以資訊探索效率與世界觀沉浸感之權衡為例。本站即為該研究假設之互動實作原型，透過控制變因對比兩種展演架構：
+  <!-- 底部視覺縮圖引導列 -->
+  <section class="dock-section" id="dockSection">
+    <div class="dock-header">
+      <span>視覺縮圖引導列（免開關彈窗即可跨作品連續比對）</span>
+      <span id="dimHint">游標移至主舞台專注鑑賞時，縮圖列將自動降噪淡化</span>
+    </div>
+    <div class="thumb-strip" id="thumbStrip"></div>
+  </section>
+
+  <!-- 關於與聯絡資訊視窗 -->
+  <div class="about-drawer" id="aboutDrawer">
+    <div class="about-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>劉予晴 LIU, YU-CHING</h2>
+        <button class="pill-btn" id="closeAboutBtn" type="button">關閉 ✕</button>
+      </div>
+      <p>
+        國立聯合大學文化創意與數位行銷學系，跨足實拍影像導演、Blender 3D 動畫、Unity／RPG Maker MZ 互動設計與前端 UI/UX 網頁開發。高中時期取得印前製程乙級與網頁設計丙級證照，大學期間榮獲金犢獎全球銅獎、全國運動黑客松首獎等獎項。
       </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- 對照組架構 -->
-      <div class="bg-panel p-6 rounded-2xl border border-hairline">
-        <div class="flex items-center justify-between mb-4">
-          <span class="px-2.5 py-1 rounded-md bg-white/5 text-slateMuted font-mono text-xs">GROUP A // 對照組（傳統彈窗架構）</span>
-          <span class="font-mono text-xs text-slateMuted">純文字標籤 ＋ Modal</span>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2">畫面留白高，但跨項目比對易中斷</h3>
-        <p class="text-sm text-slateMuted leading-relaxed mb-4">
-          玩家欲連續比較不同角色技能或實機畫面時，必須不斷經歷「點擊卡片 → 開啟彈窗 → 檢視設定 → 關閉彈窗 → 尋找下一項」的循環，容易打斷探索節奏並產生操作疲勞。
-        </p>
-        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-slateMuted bg-theater p-3 rounded-xl border border-hairline">
-          <span>點擊卡片</span><span>→</span><span>開啟彈窗</span><span>→</span><span>關閉彈窗</span><span>→</span><span>重找下一項</span>
-        </div>
-      </div>
-
-      <!-- 實驗組架構 -->
-      <div class="bg-panel p-6 rounded-2xl border border-cyanGlow/50 shadow-lg shadow-cyanGlow/5">
-        <div class="flex items-center justify-between mb-4">
-          <span class="px-2.5 py-1 rounded-md bg-cyanGlow/15 text-cyanGlow font-mono text-xs font-semibold">GROUP B // 實驗組（本站實作架構）</span>
-          <span class="font-mono text-xs text-cyanGlow">頁內展演 ＋ 縮圖引導 ＋ 智慧降噪</span>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2">兼顧快速檢索效率與世界觀沉浸專注</h3>
-        <p class="text-sm text-slateMuted leading-relaxed mb-4">
-          透過主舞台同區更新與視覺縮圖預告大幅縮短比對路徑；同時導入「停駐自動降噪機制」，當玩家專注鑑賞單一畫面時自動弱化周邊縮圖，消除視覺雜亂干擾。
-        </p>
-        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-cyanGlow bg-cyanGlow/10 p-3 rounded-xl border border-cyanGlow/25">
-          <span>主舞台即時展演</span><span>→</span><span>縮圖預告／拖曳切換</span><span>→</span><span>停駐自動降噪沉浸</span>
-        </div>
+      <p>
+        <strong>介面架構說明：</strong>本作品集直接實作了研究計畫《獨立遊戲展示網頁之頁內展演與縮圖引導設計研究》的核心概念——以「頁內即時展演台」取代傳統反覆開關的彈跳視窗，並結合「停留自動視覺降噪」，在探索效率與視覺專注度之間取得平衡。
+      </p>
+      <div class="contact-links">
+        <a class="pill-btn active-mode" href="mailto:chingcandy24@gmail.com">✉ chingcandy24@gmail.com</a>
+        <a class="pill-btn" href="https://www.instagram.com/yc_v_24/" target="_blank" rel="noopener noreferrer">📷 Instagram @yc_v_24</a>
       </div>
     </div>
-  </section>
-
-  <!-- 跨領域背景與專業能力總覽 -->
-  <section id="about-section" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-hairline">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-      <div class="lg:col-span-4 space-y-3">
-        <span class="font-mono text-xs text-amberGlow uppercase tracking-wider">CREATOR PROFILE // 跨領域能力矩陣</span>
-        <h2 class="text-2xl font-bold text-white">視覺美學 × 互動程式 × 動態敘事</h2>
-        <p class="text-sm text-slateMuted leading-relaxed">
-          就讀國立聯合大學文化創意與數位行銷學系，高中取得印前製程乙級與網頁設計丙級雙證照。大學期間整合實拍影視、Blender 3D 動畫、Unity 互動遊戲專題與前端開發，具備從分鏡概念到可互動原型落地的完整執行力。
-        </p>
-      </div>
-
-      <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-panel p-5 rounded-2xl border border-hairline hover:border-cyanGlow/40 transition-colors">
-          <div class="font-mono text-xs text-cyanGlow mb-2">01 / 3D &amp; GAME ENGINE</div>
-          <h3 class="font-bold text-base text-white mb-2">互動遊戲與 3D 動畫</h3>
-          <ul class="text-xs text-slateMuted space-y-1.5 leading-relaxed">
-            <li>• Blender 3D 場景建置與動態分鏡預演</li>
-            <li>• Unity 互動觸發與 RPG Maker MZ 專題</li>
-            <li>• 畢業製作《鯨魚鯨魚！帶我到夢裡》</li>
-          </ul>
-        </div>
-
-        <div class="bg-panel p-5 rounded-2xl border border-hairline hover:border-amberGlow/40 transition-colors">
-          <div class="font-mono text-xs text-amberGlow mb-2">02 / FILM &amp; DIRECTING</div>
-          <h3 class="font-bold text-base text-white mb-2">影視導演與鏡頭敘事</h3>
-          <ul class="text-xs text-slateMuted space-y-1.5 leading-relaxed">
-            <li>• 2025 金犢獎全球銅獎《三輪》導演、剪輯</li>
-            <li>• 2026 金犢獎優等獎《最近的距離》副導演</li>
-            <li>• 2025 青春有影大學盃百大精選《青春巴斯塔》</li>
-          </ul>
-        </div>
-
-        <div class="bg-panel p-5 rounded-2xl border border-hairline hover:border-cyanGlow/40 transition-colors">
-          <div class="font-mono text-xs text-cyanGlow mb-2">03 / UIUX &amp; CERTIFICATES</div>
-          <h3 class="font-bold text-base text-white mb-2">介面設計與技術證照</h3>
-          <ul class="text-xs text-slateMuted space-y-1.5 leading-relaxed">
-            <li>• 印前製程乙級、網頁設計丙級技術士</li>
-            <li>• TQC+ Photoshop / Illustrator 專業認證</li>
-            <li>• HTML / CSS / JS 互動原型與可用性實驗</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 頁尾聯絡資訊 -->
-  <footer id="contact-section" class="relative z-10 bg-[#06070B] border-t border-hairline mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-      <div>
-        <div class="text-white font-bold text-lg">期待於雲科大數媒系互動媒體設計組深入研究</div>
-        <p class="text-xs sm:text-sm text-slateMuted mt-1">
-          國立聯合大學 文化創意與數位行銷學系 ｜ 報考國立雲林科技大學 數位媒體設計系碩士班
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <button id="copy-email-btn" type="button" data-cursor="COPY"
-          class="magnetic-target px-4 py-2.5 rounded-xl bg-cyanGlow text-theater text-xs sm:text-sm font-semibold hover:bg-sky-300 transition-colors">
-          複製聯絡信箱
-        </button>
-        <a href="#stage-section" data-cursor="TOP"
-          class="magnetic-target px-4 py-2.5 rounded-xl bg-panelLight text-white text-xs sm:text-sm font-medium hover:border-cyanGlow transition-colors border border-hairline">
-          回到互動展演台 ↑
-        </a>
-      </div>
-    </div>
-    <!-- 複製成功提示訊息框（取代 alert） -->
-    <div id="toast-msg" class="fixed bottom-5 left-5 z-50 hidden bg-panel text-cyanGlow text-xs font-mono px-4 py-3 rounded-xl shadow-2xl border border-cyanGlow/40">
-      ✓ 已複製聯絡信箱至剪貼簿！
-    </div>
-  </footer>
+  </div>
 
   <script>
-    // =========================================================================
-    // 作品資料庫（6 件跨領域代表作，每件皆含 3 層視角與線稿對比數據）
-    // =========================================================================
-    const worksData = [
+    const projects = [
       {
-        id: 'whale-dream',
-        category: 'interactive',
-        categoryLabel: '3D 動畫與互動系統',
-        year: '2025',
-        award: '畢業製作｜2D/3D 兒童互動動畫',
-        title: '《鯨魚鯨魚！帶我到夢裡》',
-        subtitle: '10 分鐘無對白 2D/3D 兒童互動動畫專題',
-        role: '3D 分鏡、Blender 動畫、Unity 互動設計、剪輯',
-        tools: 'Blender / Unity / Premiere Pro',
-        desc: '以無對白敘事結合柔和低多邊形 3D 場景與 2D 角色表情，引導兒童透過觸控與視覺線索探索夢境海洋，降低語言門檻並強化情感共鳴。',
-        subViews: [
+        id: "01",
+        year: "2026",
+        category: "2D/3D 互動動畫",
+        award: "畢業製作專題",
+        title: "《鯨魚鯨魚！帶我到夢裡》",
+        role: "擔任職務：3D 動態分鏡、Blender 動畫製作、Unity 互動整合與剪輯",
+        tools: ["Blender", "Unity", "Procreate", "DaVinci Resolve"],
+        views: [
           {
-            label: '01 成片主視覺 Main Visual',
-            noteTitle: '當前畫面解析：夢境海洋光影氛圍',
-            noteText: '運用深海藍與暖金微粒光點建立視覺對比，讓兒童觀眾在無對白情境下也能直覺跟隨鯨魚游動路徑。',
-            palette: ['#071926', '#0E7490', '#38BDF8'],
-            motif: 'whale'
+            label: "成片主視覺",
+            img: "./images/whale-main.jpg",
+            code: "WHALE // MAIN RENDER",
+            desc: "專為 3 至 12 歲兒童設計的 10 分鐘無對白 2D/3D 互動動畫，以鯨魚引導情緒覺察與同理心探索，結合夢境光影層次與互動觸發節奏。"
           },
           {
-            label: '02 結構對比拉桿（成片 vs. 3D 網格）',
-            noteTitle: '互動對比解析：Blender 低多邊形拓樸與運鏡',
-            noteText: '左右拖曳畫面中央拉桿，可即時檢視最終光影渲染與底層 3D 攝影機安全框及網格結構的對應關係。',
-            palette: ['#0F172A', '#1E293B', '#38BDF8'],
-            motif: 'wireframe'
+            label: "3D 網格與成片對照",
+            img: "./images/whale-wire.jpg",
+            baseImg: "./images/whale-main.jpg",
+            compare: true,
+            code: "WHALE // MESH & SHADING",
+            desc: "左右拖曳舞台中央拉桿，可即時對比 Blender 角色拓樸網格、骨架權重配置與最終柔和夢境材質渲染的視覺差異。"
           },
           {
-            label: '03 幕後花絮與 Unity 互動邏輯',
-            noteTitle: '技術拆解：低門檻視覺波紋觸發機制',
-            noteText: '在 Unity 中設計碰撞感應區，當孩童點擊畫面光點時即時觸發鯨魚躍動動畫與環境音效回饋。',
-            palette: ['#042F2E', '#115E59', '#2DD4BF'],
-            motif: 'unity'
+            label: "Unity 互動測試花絮",
+            img: "./images/whale-bts.jpg",
+            code: "WHALE // UNITY INTERACTION",
+            desc: "於 Unity 中建立多段式互動觸發節點，針對兒童直覺點擊反應與畫面視覺引導焦點進行反覆測試與動態微調。"
           }
         ]
       },
       {
-        id: 'indie-game-ui',
-        category: 'interactive',
-        categoryLabel: '3D 動畫與互動系統',
-        year: '2026',
-        award: '碩士研究原型｜互動介面實驗系統',
-        title: '《獨立遊戲展示介面 A/B 互動原型》',
-        subtitle: '頁內展演與縮圖引導之權衡研究系統',
-        role: 'UI/UX 架構設計、前端互動實作、可用性實驗',
-        tools: 'HTML5 / Tailwind CSS / JavaScript / SUS',
-        desc: '針對獨立遊戲展示網頁設計「頁內即時展演台＋視覺縮圖引導列」，實證探討資訊探索效率與遊戲世界觀沉浸感之間的設計平衡點。',
-        subViews: [
+        id: "02",
+        year: "2025",
+        category: "微電影創作",
+        award: "金犢獎 全球銅獎",
+        title: "《三輪》",
+        role: "擔任職務：導演、劇本發想與後期剪輯調光",
+        tools: ["Sony FX30", "DaVinci Resolve", "分鏡腳本"],
+        views: [
           {
-            label: '01 成片主視覺 Main Visual',
-            noteTitle: '當前畫面解析：零彈窗頁內即時展演架構',
-            noteText: '消除傳統彈跳視窗（Modal）的開關斷裂，讓玩家在單一舞台內無縫切換角色設定與實機畫面。',
-            palette: ['#090D16', '#0369A1', '#38BDF8'],
-            motif: 'ui'
+            label: "成片主視覺",
+            img: "./images/tricycle-main.jpg",
+            code: "TRICYCLE // FILM STILL",
+            desc: "榮獲 2025 時報金犢獎全球銅獎（孝道類短片）。透過三輪車的日常行進節奏與留白鏡頭語言，細膩刻畫跨世代家人之間無聲卻深厚的陪伴。"
           },
           {
-            label: '02 結構對比拉桿（視覺層 vs. 互動線框）',
-            noteTitle: '互動對比解析：縮圖導覽熱區與認知負荷配置',
-            noteText: '拖曳拉桿可檢視視覺介面與底層互動區塊（主舞台 60% / 資訊解析 40% / 縮圖引導列）的版面權重分配。',
-            palette: ['#090A0F', '#1E293B', '#F59E0B'],
-            motif: 'diagram'
+            label: "分鏡與實拍對照",
+            img: "./images/tricycle-board.jpg",
+            baseImg: "./images/tricycle-main.jpg",
+            compare: true,
+            code: "TRICYCLE // STORYBOARD",
+            desc: "左右拖曳拉桿比對前期手繪動態分鏡構圖與現場實拍景別，驗證低角度跟拍如何強化敘事張力與情緒代入。"
           },
           {
-            label: '03 幕後花絮與智慧視覺降噪',
-            noteTitle: '演算法解析：停駐 1.5 秒自動弱化周邊干擾',
-            noteText: '透過滑鼠停駐偵測計時器，在玩家深度觀賞主視覺時自動降低縮圖列對比度，兼顧效率與沉浸專注。',
-            palette: ['#09090B', '#27272A', '#38BDF8'],
-            motif: 'unity'
+            label: "現場拍攝花絮",
+            img: "./images/tricycle-bts.jpg",
+            code: "TRICYCLE // ON SET BTS",
+            desc: "外景自然光條件下的軌道移動與收音配置紀錄，在有限拍攝時程內精準掌握黃昏色溫與演員表演節奏。"
           }
         ]
       },
       {
-        id: 'three-wheels',
-        category: 'film',
-        categoryLabel: '影視導演與表演',
-        year: '2025',
-        award: '2025 金犢獎 全球銅獎',
-        title: '《三輪》',
-        subtitle: '孝親劇情微電影｜品牌情感敘事創作',
-        role: '導演、剪輯',
-        tools: 'Cinema Camera / DaVinci Resolve / Premiere',
-        desc: '透過三輪車行進的節奏隱喻世代陪伴與記憶傳承，以克制的對白與細膩的環境音場，帶領觀眾在日常細節中感受情感重量。',
-        subViews: [
+        id: "03",
+        year: "2026",
+        category: "廣告影像製作",
+        award: "金犢獎 優等獎",
+        title: "《最近的距離》",
+        role: "擔任職務：副導演、現場調度與節奏把控",
+        tools: ["Sony FX3", "現場場記調度", "燈光設計"],
+        views: [
           {
-            label: '01 成片主視覺 Main Visual',
-            noteTitle: '當前畫面解析：黃昏逆光與人物構圖',
-            noteText: '利用長焦鏡頭壓縮街道景深，將人物與三輪車置於黃金分割線，強化孤寂與溫暖並存的視覺張力。',
-            palette: ['#231409', '#9A3412', '#F59E0B'],
-            motif: 'cinema'
+            label: "成片主視覺",
+            img: "./images/distance-main.jpg",
+            code: "DISTANCE // COMMERCIAL",
+            desc: "榮獲 2026 金犢獎直播廣告類優等獎。以緊湊的螢幕視角切換與生活化互動細節，縮短品牌訊息與年輕觀眾之間的心理距離。"
           },
           {
-            label: '02 結構對比拉桿（調色成片 vs. 分鏡構圖線）',
-            noteTitle: '互動對比解析：三分法構圖與視覺引導線',
-            noteText: '拖曳拉桿對比最終電影感調色畫面與前期規劃的三分法構圖基準線、視線落點設計。',
-            palette: ['#18181B', '#3F3F46', '#F59E0B'],
-            motif: 'storyboard'
+            label: "調光前後對照",
+            img: "./images/distance-light.jpg",
+            baseImg: "./images/distance-main.jpg",
+            compare: true,
+            code: "DISTANCE // COLOR GRADE",
+            desc: "拖曳拉桿檢視 Log 原始灰片與最終商業廣告調色後的膚色還原與冷暖對比層次。"
           },
           {
-            label: '03 幕後花絮與片場實錄',
-            noteTitle: '拍攝解析：戶外自然光控制與環境收音',
-            noteText: '克服黃昏色溫快速變化，採用反光板補光與指向性收音，完整保留三輪車輪軸滾動聲響。',
-            palette: ['#1C1917', '#44403C', '#D6D3D1'],
-            motif: 'bts'
+            label: "片場調度花絮",
+            img: "./images/distance-bts.jpg",
+            code: "DISTANCE // PRODUCTION BTS",
+            desc: "協助導演規劃多機位走位與鏡位銜接表，確保多場次轉場在剪輯點上的動作連貫性。"
           }
         ]
       },
       {
-        id: 'closest-distance',
-        category: 'film',
-        categoryLabel: '影視導演與表演',
-        year: '2026',
-        award: '2026 金犢獎 優等獎',
-        title: '《最近的距離》',
-        subtitle: '直播廣告類｜多機位即時影像製作',
-        role: '副導演',
-        tools: 'Multi-Cam Live Setup / Premiere Pro',
-        desc: '在即時直播節奏中精準掌控多機位切換與產品亮點呈現，平衡商業資訊傳遞效率與戲劇化情境張力。',
-        subViews: [
+        id: "04",
+        year: "2025",
+        category: "影像表演與製作",
+        award: "青春有影 百大精選",
+        title: "《青春巴斯塔》",
+        role: "擔任職務：主要演員、角色情緒詮釋",
+        tools: ["鏡頭表演", "排練分析", "角色建立"],
+        views: [
           {
-            label: '01 成片主視覺 Main Visual',
-            noteTitle: '當前畫面解析：多機位分割與視覺焦點',
-            noteText: '透過前景人物情緒與背景產品特寫的景深切換，在短短數秒內建立觀眾對品牌訴求的記憶點。',
-            palette: ['#13112E', '#3730A3', '#818CF8'],
-            motif: 'broadcast'
+            label: "成片主視覺",
+            img: "./images/pasta-main.jpg",
+            code: "PASTA // ACTING STILL",
+            desc: "入選 2025 第十一屆青春有影大學盃百大精選獎。透過貼近日常的微表情與肢體節奏，呈現青年在夢想與現實間拉扯的真實狀態。"
           },
           {
-            label: '02 結構對比拉桿（直播畫面 vs. 機位調度圖）',
-            noteTitle: '互動對比解析：A/B/C 三機位走位與視角覆蓋',
-            noteText: '左右拖曳對比成片畫面與現場三機位鏡位覆蓋角度，檢視副導如何控制現場節奏與畫面切換點。',
-            palette: ['#0F172A', '#1E3A8A', '#38BDF8'],
-            motif: 'diagram'
+            label: "排練與正片對照",
+            img: "./images/pasta-mood.jpg",
+            baseImg: "./images/pasta-main.jpg",
+            compare: true,
+            code: "PASTA // REHEARSAL",
+            desc: "拖曳對比讀本排練時期的走位測試與正式開機後的鏡頭張力差異。"
           },
           {
-            label: '03 幕後花絮與走位排練',
-            noteTitle: '現場解析：秒級同步排練與燈光提示',
-            noteText: '開拍前進行多輪無間斷走位彩排，精準計算演員台詞與鏡頭推進的時間差。',
-            palette: ['#1F2937', '#374151', '#9CA3AF'],
-            motif: 'bts'
+            label: "劇組幕後紀錄",
+            img: "./images/pasta-bts.jpg",
+            code: "PASTA // CAST & CREW",
+            desc: "與攝影及導演團隊反覆溝通視線落點與特寫鏡頭的情緒延續。"
           }
         ]
       },
       {
-        id: 'youth-basta',
-        category: 'film',
-        categoryLabel: '影視導演與表演',
-        year: '2025',
-        award: '2025 第十一屆青春有影大學盃 百大精選獎',
-        title: '《青春巴斯塔》',
-        subtitle: '校園劇情短片｜角色詮釋與鏡頭表演',
-        role: '演員',
-        tools: 'Acting / Character Rhythm Analysis',
-        desc: '以細膩的肢體語言與微表情詮釋青年面對選擇時的迷惘與衝勁，在鏡頭前與導演團隊共同打磨角色的真實生命力。',
-        subViews: [
+        id: "05",
+        year: "2026",
+        category: "數位遊戲與介面研究",
+        award: "碩士研究計畫原型",
+        title: "《獨立遊戲展示網頁 A/B 研究原型》",
+        role: "擔任職務：互動架構設計、HTML/CSS/JS 前端實作與可用性實驗",
+        tools: ["HTML5", "CSS3", "JavaScript", "HCI / UX"],
+        views: [
           {
-            label: '01 成片主視覺 Main Visual',
-            noteTitle: '當前畫面解析：特寫鏡頭下的情緒張力',
-            noteText: '在近距離特寫鏡頭中控制眼神與呼吸節奏，讓情緒轉折自然流露而不顯誇張。',
-            palette: ['#052E22', '#047857', '#34D399'],
-            motif: 'portrait'
+            label: "頁內展演主介面",
+            img: "./images/ux-main.jpg",
+            code: "INDIE GAME // IN-PAGE STAGE",
+            desc: "針對獨立遊戲展示網頁設計之實驗原型，將傳統彈跳視窗重構為頁內即時展演台與視覺縮圖列，減少跨角色設定比對的操作斷裂。"
           },
           {
-            label: '02 結構對比拉桿（表演畫面 vs. 情緒曲線拆解）',
-            noteTitle: '互動對比解析：場次情緒張力與走位軸線',
-            noteText: '拖曳拉桿檢視特寫鏡頭與角色心理起伏節點，呈現表演者對鏡頭景別與走位軸線的理解。',
-            palette: ['#18181B', '#27272A', '#34D399'],
-            motif: 'storyboard'
+            label: "線框圖與視覺對照",
+            img: "./images/ux-wire.jpg",
+            baseImg: "./images/ux-main.jpg",
+            compare: true,
+            code: "INDIE GAME // WIREFRAME",
+            desc: "左右拖曳拉桿對照低保真資訊架構線框（Wireframe）與高沉浸感遊戲展示視覺介面之層級配置。"
           },
           {
-            label: '03 幕後花絮與讀本紀錄',
-            noteTitle: '排練解析：現場走位測試與光區配合',
-            noteText: '與攝影指導及導演反覆測試走位動線，確保情緒爆發點精準落在主光區域內。',
-            palette: ['#1E1B4B', '#312E81', '#A5B4FC'],
-            motif: 'bts'
+            label: "A/B 實驗動線分析",
+            img: "./images/ux-flow.jpg",
+            code: "INDIE GAME // A/B TELEMETRY",
+            desc: "比較「純文字＋彈窗」與「頁內展演＋縮圖引導」在檢索效率與世界觀沉浸記憶度上的權衡數據。"
           }
         ]
       },
       {
-        id: 'hakka-lantern',
-        category: 'craft',
-        categoryLabel: '工藝轉譯與品牌',
-        year: '2024',
-        award: '工藝轉譯｜傳統花燈與在地品牌角色',
-        title: '《按傻P｜苗栗客家菜包傳統花燈》',
-        subtitle: '傳統竹編鐵絲糊紙花燈與 IP 視覺轉譯',
-        role: '角色造型設計、骨架編紮、糊紙彩繪',
-        tools: '竹篾 / 鐵絲骨架 / 棉紙 / Illustrator',
-        desc: '將苗栗客家傳統美食「豬籠粄（客家菜包）」轉化為具幽默感與在地辨識度的花燈造型，結合傳統鐵絲竹編骨架與現代 IP 視覺設計。',
-        subViews: [
+        id: "06",
+        year: "2026",
+        category: "文化工藝與品牌設計",
+        award: "黑客松全國首獎 / 傳統工藝",
+        title: "《按傻P》客家菜包花燈與品牌設計",
+        role: "擔任職務：造型結構設計、鐵絲紮作糊紙工藝與視覺轉譯",
+        tools: ["Illustrator", "Photoshop", "立體結構紮作"],
+        views: [
           {
-            label: '01 成片主視覺 Main Visual',
-            noteTitle: '當前畫面解析：夜間點燈與棉紙透光肌理',
-            noteText: '利用多層棉紙疊加營造菜包外皮的溫潤透光質感，內置暖色光源突顯立體輪廓與角色神韻。',
-            palette: ['#2A1205', '#B45309', '#FBBF24'],
-            motif: 'lantern'
+            label: "作品主視覺",
+            img: "./images/lantern-main.jpg",
+            code: "HAKKA LANTERN // FINAL",
+            desc: "融合苗栗客家菜包（豬籠粄）意象與客語「按傻P（驕傲、自信）」精神，將傳統鐵絲花燈工藝轉化為具當代趣味的立體視覺作品。"
           },
           {
-            label: '02 結構對比拉桿（夜間點燈 vs. 鐵絲骨架結構）',
-            noteTitle: '互動對比解析：立體比例三視圖與內部骨架拓樸',
-            noteText: '左右拖曳拉桿，剖開外層糊紙彩繪與內部鐵絲彎折骨架結構，呈現傳統工藝的工程邏輯。',
-            palette: ['#0F172A', '#1E293B', '#FBBF24'],
-            motif: 'wireframe'
+            label: "骨架與糊紙對照",
+            img: "./images/lantern-frame.jpg",
+            baseImg: "./images/lantern-main.jpg",
+            compare: true,
+            code: "HAKKA LANTERN // STRUCTURE",
+            desc: "拖曳檢視內部鐵絲立體骨架結構與外部透光糊紙上色後的視覺層次變化。"
           },
           {
-            label: '03 幕後花絮與手工工序',
-            noteTitle: '工藝解析：骨架焊接、防鏽與逐片糊紙',
-            noteText: '從三視圖比例放樣、鐵絲彎折焊接到逐片糊紙上色，完整保留手工溫度與地方文化記憶。',
-            palette: ['#292524', '#78350F', '#FDE68A'],
-            motif: 'bts'
+            label: "工作坊製作花絮",
+            img: "./images/lantern-bts.jpg",
+            code: "HAKKA LANTERN // WORKSHOP",
+            desc: "從平面草圖放樣、鐵絲彎折焊接到逐層糊紙彩繪的手作過程紀錄。"
           }
         ]
       }
     ];
 
-    // =========================================================================
-    // 核心互動狀態與遙測數據
-    // =========================================================================
-    let currentCategory = 'all';
-    let filteredWorks = [...worksData];
-    let currentWorkIndex = 0;
-    let currentSubViewIndex = 0;
-    let autoDimEnabled = true;
-    let hoverStageTimer = null;
-    let totalSwitches = 0;
-    let compareSliderPercent = 50;
+    let currentProject = 0;
+    let currentView = 0;
+    let switchCounter = 0;
+    let savedClickCounter = 0;
+    let smartDimEnabled = true;
+    let dimTimer = null;
 
-    // DOM 參照
-    const stageTiltContainer = document.getElementById('stage-tilt-container');
-    const stageGlare = document.getElementById('stage-glare');
-    const stageMediaZone = document.getElementById('stage-media-zone');
-    const stageCanvasWrapper = document.getElementById('stage-canvas-wrapper');
-    const stageVisualRender = document.getElementById('stage-visual-render');
-    const beforeAfterContainer = document.getElementById('before-after-container');
-    const baBeforeLayer = document.getElementById('ba-before-layer');
-    const baAfterLayer = document.getElementById('ba-after-layer');
-    const compareHandleLine = document.getElementById('compare-handle-line');
+    const stageCard = document.getElementById("stageCard");
+    const stageMedia = document.getElementById("stageMedia");
+    const compareHandle = document.getElementById("compareHandle");
+    const dockSection = document.getElementById("dockSection");
+    const thumbStrip = document.getElementById("thumbStrip");
+    const hudStatus = document.getElementById("hudStatus");
+    const telemetryHud = document.getElementById("telemetryHud");
+    const cursor = document.getElementById("cursor");
 
-    const stageCounter = document.getElementById('stage-counter');
-    const subviewBadge = document.getElementById('subview-badge');
-    const immersiveStatusPill = document.getElementById('immersive-status-pill');
-    const workAward = document.getElementById('work-award');
-    const workYear = document.getElementById('work-year');
-    const workTitle = document.getElementById('work-title');
-    const workSubtitle = document.getElementById('work-subtitle');
-    const workRole = document.getElementById('work-role');
-    const workTools = document.getElementById('work-tools');
-    const workDesc = document.getElementById('work-desc');
-    const subviewNoteTitle = document.getElementById('subview-note-title');
-    const subviewNoteText = document.getElementById('subview-note-text');
-    const thumbnailRail = document.getElementById('thumbnail-rail');
-    const stageInfoPanel = document.getElementById('stage-info-panel');
-
-    // HUD 元素
-    const hudModeLabel = document.getElementById('hud-mode-label');
-    const hudStatusDot = document.getElementById('hud-status-dot');
-    const hudSwitchCount = document.getElementById('hud-switch-count');
-    const hudSavedClicks = document.getElementById('hud-saved-clicks');
-
-    // =========================================================================
-    // 1. 自訂雙層磁吸跟隨游標系統（Interactive Cursor & Magnetic Pull）
-    // =========================================================================
-    const cursorDot = document.getElementById('cursor-dot');
-    const cursorRing = document.getElementById('cursor-ring');
-    const cursorLabel = document.getElementById('cursor-label');
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let ringX = mouseX;
-    let ringY = mouseY;
-
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursorDot.style.left = `${mouseX}px`;
-      cursorDot.style.top = `${mouseY}px`;
-    });
-
-    function animateCursorRing() {
-      ringX += (mouseX - ringX) * 0.22;
-      ringY += (mouseY - ringY) * 0.22;
-      cursorRing.style.left = `${ringX}px`;
-      cursorRing.style.top = `${ringY}px`;
-      requestAnimationFrame(animateCursorRing);
-    }
-    requestAnimationFrame(animateCursorRing);
-
-    // 動態委派懸停與磁吸效果
-    document.addEventListener('mouseover', (e) => {
-      const target = e.target.closest('[data-cursor]');
-      if (target) {
-        cursorRing.classList.add('cursor-hover');
-        cursorLabel.textContent = target.getAttribute('data-cursor');
-      }
-    });
-
-    document.addEventListener('mouseout', (e) => {
-      const target = e.target.closest('[data-cursor]');
-      if (target) {
-        cursorRing.classList.remove('cursor-hover');
-      }
-    });
-
-    // 磁吸按鈕微位移
-    document.addEventListener('mousemove', (e) => {
-      const mag = e.target.closest('.magnetic-target');
-      if (mag) {
-        const rect = mag.getBoundingClientRect();
-        const offsetX = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
-        const offsetY = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
-        mag.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
-      }
-    });
-
-    document.addEventListener('mouseout', (e) => {
-      const mag = e.target.closest('.magnetic-target');
-      if (mag) {
-        mag.style.transform = 'translate(0px, 0px)';
-      }
-    });
-
-    // =========================================================================
-    // 2. 主舞台 3D 視差傾斜（3D Tilt Parallax）與動態光澤反射
-    // =========================================================================
-    stageTiltContainer.addEventListener('mousemove', (e) => {
-      const rect = stageTiltContainer.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      // 細膩克制的 3D 傾斜角度（最大 2.2 度，維持高級閱讀質感）
-      const rotateX = ((y - centerY) / centerY) * -2.2;
-      const rotateY = ((x - centerX) / centerX) * 2.2;
-
-      stageTiltContainer.style.transform = `perspective(1400px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-      stageGlare.style.setProperty('--glare-x', `${(x / rect.width) * 100}%`);
-      stageGlare.style.setProperty('--glare-y', `${(y / rect.height) * 100}%`);
-      stageGlare.style.opacity = '1';
-    });
-
-    stageTiltContainer.addEventListener('mouseleave', () => {
-      stageTiltContainer.style.transform = 'perspective(1400px) rotateX(0deg) rotateY(0deg)';
-      stageGlare.style.opacity = '0';
-    });
-
-    // =========================================================================
-    // 3. 智慧動態視覺降噪演算法（Smart Auto-Dimming）
-    // 游標停留在主展演視覺區超過 1.5 秒，自動降噪弱化周邊縮圖，驗證沉浸專注假設
-    // =========================================================================
-    function setImmersiveDimmed(active) {
-      if (active && autoDimEnabled) {
-        document.body.classList.add('immersive-dimmed');
-        immersiveStatusPill.textContent = '● 沉浸降噪模式啟動中（周邊已弱化）';
-        immersiveStatusPill.className = 'text-[11px] text-amberGlow font-semibold';
-        hudModeLabel.textContent = '沉浸降噪模式';
-        hudModeLabel.className = 'font-mono text-[11px] px-2 py-0.5 rounded bg-amberGlow/20 text-amberGlow font-medium';
-        hudStatusDot.className = 'w-2 h-2 rounded-full bg-amberGlow animate-ping';
-      } else {
-        document.body.classList.remove('immersive-dimmed');
-        immersiveStatusPill.textContent = autoDimEnabled ? '停駐 1.5s 自動進入沉浸模式' : '智慧降噪已關閉（全覽模式）';
-        immersiveStatusPill.className = 'text-[11px] text-slateMuted';
-        hudModeLabel.textContent = '探索導覽中';
-        hudModeLabel.className = 'font-mono text-[11px] px-2 py-0.5 rounded bg-cyanGlow/15 text-cyanGlow font-medium';
-        hudStatusDot.className = 'w-2 h-2 rounded-full bg-cyanGlow';
-      }
-    }
-
-    stageMediaZone.addEventListener('mouseenter', () => {
-      if (!autoDimEnabled) return;
-      clearTimeout(hoverStageTimer);
-      hoverStageTimer = setTimeout(() => {
-        setImmersiveDimmed(true);
-      }, 1500);
-    });
-
-    stageMediaZone.addEventListener('mouseleave', () => {
-      clearTimeout(hoverStageTimer);
-      setImmersiveDimmed(false);
-    });
-
-    // 手動開關智慧視覺降噪
-    const autoDimToggle = document.getElementById('auto-dim-toggle');
-    const autoDimKnob = document.getElementById('auto-dim-knob');
-    const autoDimIndicator = document.getElementById('auto-dim-indicator');
-    const railStatusHint = document.getElementById('rail-status-hint');
-
-    autoDimToggle.addEventListener('click', () => {
-      autoDimEnabled = !autoDimEnabled;
-      autoDimToggle.setAttribute('aria-checked', String(autoDimEnabled));
-
-      if (autoDimEnabled) {
-        autoDimToggle.classList.replace('bg-hairline', 'bg-cyanGlow');
-        autoDimKnob.classList.replace('translate-x-0', 'translate-x-5');
-        autoDimIndicator.classList.replace('bg-slateMuted', 'bg-cyanGlow');
-        railStatusHint.textContent = 'ACTIVE：停駐主舞台 1.5s 自動降噪';
-      } else {
-        autoDimToggle.classList.replace('bg-cyanGlow', 'bg-hairline');
-        autoDimKnob.classList.replace('translate-x-5', 'translate-x-0');
-        autoDimIndicator.classList.replace('bg-cyanGlow', 'bg-slateMuted');
-        railStatusHint.textContent = 'LOCKED：全覽縮圖常駐顯示';
-        setImmersiveDimmed(false);
-      }
-    });
-
-    // =========================================================================
-    // 4. 互動式 Before/After 線稿對比拉桿（於 02 視角啟用）
-    // =========================================================================
-    function updateCompareSlider(clientX) {
-      const rect = stageCanvasWrapper.getBoundingClientRect();
-      const relX = Math.max(0, Math.min(clientX - rect.left, rect.width));
-      compareSliderPercent = (relX / rect.width) * 100;
-      baBeforeLayer.style.clipPath = `inset(0 ${100 - compareSliderPercent}% 0 0)`;
-      compareHandleLine.style.left = `${compareSliderPercent}%`;
-    }
-
-    stageCanvasWrapper.addEventListener('mousemove', (e) => {
-      if (currentSubViewIndex === 1) {
-        updateCompareSlider(e.clientX);
-      }
-    });
-
-    stageCanvasWrapper.addEventListener('touchmove', (e) => {
-      if (currentSubViewIndex === 1 && e.touches.length > 0) {
-        updateCompareSlider(e.touches[0].clientX);
-      }
-    }, { passive: true });
-
-    // =========================================================================
-    // 5. 滑鼠拖曳／手勢滑動切換作品（Drag / Swipe Gesture）
-    // =========================================================================
-    let dragStartX = 0;
-    let isDraggingStage = false;
-
-    stageCanvasWrapper.addEventListener('mousedown', (e) => {
-      if (currentSubViewIndex === 1) return; // 02 對比模式保留給拉桿
-      isDraggingStage = true;
-      dragStartX = e.clientX;
-    });
-
-    window.addEventListener('mouseup', (e) => {
-      if (!isDraggingStage) return;
-      isDraggingStage = false;
-      const diffX = e.clientX - dragStartX;
-      if (Math.abs(diffX) > 55) {
-        if (diffX < 0) goNextWork();
-        else goPrevWork();
-      }
-    });
-
-    // =========================================================================
-    // 6. 藝術化 SVG 視覺生成器（支援成片渲染與線稿拓樸雙模式）
-    // =========================================================================
-    function generateArtSVG(work, subView, isWireframe = false, isThumb = false) {
-      const [c1, c2, c3] = subView.palette;
-      const motif = subView.motif;
-      const uid = `${work.id}-${motif}-${isWireframe ? 'w' : 'f'}-${isThumb ? 't' : 'm'}-${Math.random().toString(36).slice(2, 6)}`;
-
-      const bgFill = isWireframe ? '#080B12' : `url(#bg-${uid})`;
-      const strokeColor = isWireframe ? '#38BDF8' : c3;
-
-      let motifGraphics = '';
-      if (motif === 'whale') {
-        motifGraphics = isWireframe
-          ? `
-            <g stroke="#38BDF8" stroke-width="1.5" fill="none" opacity="0.85">
-              <path d="M160,260 Q340,120 560,230 Q630,265 690,200 Q670,275 610,295 Q420,350 160,260 Z"/>
-              <line x1="220" y1="220" x2="260" y2="295" stroke-dasharray="4 4"/>
-              <line x1="340" y1="185" x2="360" y2="315" stroke-dasharray="4 4"/>
-              <line x1="460" y1="205" x2="470" y2="305" stroke-dasharray="4 4"/>
-              <circle cx="620" cy="140" r="110" stroke-dasharray="6 6"/>
-            </g>
-          `
-          : `
-            <circle cx="620" cy="140" r="115" fill="${c3}" opacity="0.22" />
-            <path d="M160,260 Q340,120 560,230 Q630,265 690,200 Q670,275 610,295 Q420,350 160,260 Z" fill="${c3}" opacity="0.88"/>
-            <circle cx="240" cy="245" r="6" fill="${c1}"/>
-            <circle cx="510" cy="120" r="4" fill="#fff" opacity="0.8"/>
-            <circle cx="560" cy="95" r="6" fill="#fff" opacity="0.55"/>
-          `;
-      } else if (motif === 'wireframe' || motif === 'lantern') {
-        motifGraphics = isWireframe
-          ? `
-            <g stroke="#FBBF24" stroke-width="1.5" fill="none" opacity="0.85">
-              <ellipse cx="400" cy="230" rx="175" ry="125" stroke-dasharray="5 5"/>
-              <path d="M250,240 C250,145 550,145 550,240 C550,315 250,315 250,240 Z"/>
-              <line x1="400" y1="80" x2="400" y2="380" stroke-dasharray="4 4"/>
-              <line x1="180" y1="230" x2="620" y2="230" stroke-dasharray="4 4"/>
-            </g>
-          `
-          : `
-            <ellipse cx="400" cy="230" rx="175" ry="125" fill="${c3}" opacity="0.25"/>
-            <path d="M250,240 C250,145 550,145 550,240 C550,315 250,315 250,240 Z" fill="${c3}" opacity="0.9"/>
-            <path d="M295,185 Q400,155 505,185" stroke="${c1}" stroke-width="4" fill="none" opacity="0.5"/>
-            <circle cx="400" cy="235" r="38" fill="#fff" opacity="0.5"/>
-          `;
-      } else if (motif === 'cinema' || motif === 'portrait' || motif === 'storyboard') {
-        motifGraphics = isWireframe
-          ? `
-            <g stroke="#F59E0B" stroke-width="1.2" fill="none" opacity="0.85">
-              <rect x="120" y="70" width="560" height="310"/>
-              <line x1="306" y1="70" x2="306" y2="380"/>
-              <line x1="493" y1="70" x2="493" y2="380"/>
-              <line x1="120" y1="173" x2="680" y2="173"/>
-              <line x1="120" y1="276" x2="680" y2="276"/>
-              <circle cx="306" cy="225" r="56" stroke-dasharray="5 5"/>
-            </g>
-          `
-          : `
-            <circle cx="540" cy="160" r="150" fill="${c3}" opacity="0.26"/>
-            <rect x="120" y="70" width="560" height="310" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
-            <circle cx="306" cy="225" r="56" fill="${c3}" opacity="0.85"/>
-          `;
-      } else {
-        motifGraphics = isWireframe
-          ? `
-            <g stroke="#38BDF8" stroke-width="1.5" fill="none" opacity="0.85">
-              <rect x="130" y="75" width="540" height="220" rx="14" stroke-dasharray="6 4"/>
-              <rect x="130" y="315" width="120" height="60" rx="8"/>
-              <rect x="270" y="315" width="120" height="60" rx="8"/>
-              <rect x="410" y="315" width="120" height="60" rx="8"/>
-              <rect x="550" y="315" width="120" height="60" rx="8"/>
-              <line x1="130" y1="185" x2="670" y2="185" stroke-opacity="0.4"/>
-            </g>
-          `
-          : `
-            <rect x="130" y="75" width="540" height="220" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="${strokeColor}" stroke-width="1.5"/>
-            <rect x="130" y="315" width="120" height="60" rx="8" fill="${c3}" opacity="0.88"/>
-            <rect x="270" y="315" width="120" height="60" rx="8" fill="#ffffff" opacity="0.18"/>
-            <rect x="410" y="315" width="120" height="60" rx="8" fill="#ffffff" opacity="0.18"/>
-            <rect x="550" y="315" width="120" height="60" rx="8" fill="#ffffff" opacity="0.18"/>
-            <circle cx="400" cy="185" r="48" fill="${c3}" opacity="0.4"/>
-          `;
-      }
-
-      // 線稿模式疊加工程網格背景
-      const gridOverlay = isWireframe
-        ? `<pattern id="grid-${uid}" width="25" height="25" patternUnits="userSpaceOnUse">
-             <path d="M 25 0 L 0 0 0 25" fill="none" stroke="rgba(56,189,248,0.12)" stroke-width="1"/>
-           </pattern>
-           <rect width="800" height="450" fill="url(#grid-${uid})" />`
-        : '';
-
+    function buildFallbackHTML(code, title, subtitle) {
       return `
-        <svg viewBox="0 0 800 450" class="w-full h-full object-cover block" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="${c1}" />
-              <stop offset="55%" stop-color="${c2}" />
-              <stop offset="100%" stop-color="${c1}" />
-            </linearGradient>
-          </defs>
-          <rect width="800" height="450" fill="${bgFill}" />
-          ${gridOverlay}
-          ${motifGraphics}
-        </svg>
+        <div class="stage-fallback">
+          <div class="fallback-grid"></div>
+          <div style="font-size:11px; color:#5ed3f3; letter-spacing:0.12em; font-weight:700; z-index:2;">${code}</div>
+          <div style="z-index:2;">
+            <div style="font-size:22px; font-weight:700; color:#f3f5f8; margin-bottom:6px;">${title}</div>
+            <div style="font-size:12px; color:#98a2b3;">${subtitle}（將真實截圖放入 ./images/ 即可自動顯示）</div>
+          </div>
+          <div style="font-size:10px; color:#667085; z-index:2;">IN-PAGE STAGE PREVIEW · NO MODAL INTERRUPTION</div>
+        </div>
       `;
     }
 
-    // =========================================================================
-    // 7. 渲染主展演台、Before/After 拉桿與遙測數據
-    // =========================================================================
-    function updateTelemetry() {
-      hudSwitchCount.textContent = `${totalSwitches} 次`;
-      // 每次頁內切換相較傳統 Modal（開啟+關閉+重選），平均省去 2 個額外點擊步驟
-      hudSavedClicks.textContent = `${totalSwitches * 2} 步`;
-    }
+    function renderStage() {
+      const p = projects[currentProject];
+      const v = p.views[currentView];
 
-    function renderStage(countAsInteraction = false) {
-      const work = filteredWorks[currentWorkIndex];
-      if (!work) return;
+      document.getElementById("projectIndex").textContent = `PROJECT ${p.id} / 0${projects.length}`;
+      document.getElementById("projectYear").textContent = p.year;
+      document.getElementById("stageCategory").textContent = p.category;
+      document.getElementById("stageAward").textContent = p.award;
+      document.getElementById("projectTitle").textContent = p.title;
+      document.getElementById("projectRole").textContent = p.role;
+      document.getElementById("projectDesc").textContent = v.desc;
 
-      if (countAsInteraction) {
-        totalSwitches += 1;
-        updateTelemetry();
-      }
+      const toolsList = document.getElementById("toolsList");
+      toolsList.innerHTML = p.tools.map(t => `<span class="tool-tag">${t}</span>`).join("");
 
-      const subView = work.subViews[currentSubViewIndex] || work.subViews[0];
-
-      // 觸發遮罩揭示轉場動畫
-      stageVisualRender.classList.remove('animate-stage-reveal');
-      stageInfoPanel.classList.remove('animate-stage-reveal');
-      void stageVisualRender.offsetWidth;
-      stageVisualRender.classList.add('animate-stage-reveal');
-      stageInfoPanel.classList.add('animate-stage-reveal');
-
-      // 判斷是否啟用 02 互動對比拉桿模式
-      if (currentSubViewIndex === 1) {
-        stageVisualRender.classList.add('hidden');
-        beforeAfterContainer.classList.remove('hidden');
-        baBeforeLayer.innerHTML = generateArtSVG(work, work.subViews[0], false, false);
-        baAfterLayer.innerHTML = generateArtSVG(work, subView, true, false);
-        compareSliderPercent = 50;
-        baBeforeLayer.style.clipPath = 'inset(0 50% 0 0)';
-        compareHandleLine.style.left = '50%';
-      } else {
-        beforeAfterContainer.classList.add('hidden');
-        stageVisualRender.classList.remove('hidden');
-        stageVisualRender.innerHTML = generateArtSVG(work, subView, false, false);
-      }
-
-      // 更新文字資訊
-      stageCounter.textContent = `STAGE ${String(currentWorkIndex + 1).padStart(2, '0')} / ${String(filteredWorks.length).padStart(2, '0')}`;
-      subviewBadge.textContent = subView.label;
-
-      workAward.textContent = work.award;
-      workYear.textContent = work.year;
-      workTitle.textContent = work.title;
-      workSubtitle.textContent = work.subtitle;
-      workRole.textContent = work.role;
-      workTools.textContent = work.tools;
-      workDesc.textContent = work.desc;
-
-      subviewNoteTitle.textContent = subView.noteTitle;
-      subviewNoteText.textContent = subView.noteText;
-
-      // 更新子視角按鈕樣式
-      const shortLabels = ['01 成片主視覺', '02 結構對比拉桿', '03 幕後花絮解析'];
-      document.querySelectorAll('.sub-btn').forEach((btn, idx) => {
-        btn.textContent = shortLabels[idx];
-        if (idx === currentSubViewIndex) {
-          btn.className = 'sub-btn active magnetic-target px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyanGlow text-theater transition-all shadow-md shadow-cyanGlow/20';
-        } else {
-          btn.className = 'sub-btn magnetic-target px-3 py-1.5 rounded-xl text-xs font-medium bg-panelLight text-slateMuted hover:text-white border border-hairline transition-all';
-        }
+      document.querySelectorAll(".view-tab").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === currentView);
       });
 
-      renderThumbnailRail();
-    }
-
-    // =========================================================================
-    // 8. 渲染底部視覺縮圖列 + Dock 波浪式縮放回饋
-    // =========================================================================
-    function renderThumbnailRail() {
-      thumbnailRail.innerHTML = '';
-
-      filteredWorks.forEach((item, index) => {
-        const isActive = index === currentWorkIndex;
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.setAttribute('data-cursor', isActive ? 'ACTIVE' : 'SWITCH');
-        card.setAttribute('aria-label', `切換至作品：${item.title}`);
-
-        card.className = `thumb-dock-item group text-left rounded-2xl overflow-hidden border transition-all focus:outline-none ${
-          isActive
-            ? 'border-cyanGlow ring-2 ring-cyanGlow/30 bg-panelLight shadow-lg shadow-cyanGlow/10'
-            : 'border-hairline bg-panel hover:border-cyanGlow/60'
-        }`;
-
-        card.innerHTML = `
-          <div class="aspect-video w-full overflow-hidden bg-theater relative">
-            ${generateArtSVG(item, item.subViews[0], false, true)}
-            ${
-              isActive
-                ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-cyanGlow text-theater font-mono text-[10px] font-bold">STAGE</span>'
-                : ''
-            }
-          </div>
-          <div class="p-2.5">
-            <div class="font-mono text-[10px] text-slateMuted truncate">${item.year} · ${item.categoryLabel}</div>
-            <div class="text-xs font-bold text-white truncate mt-0.5 group-hover:text-cyanGlow transition-colors">${item.title}</div>
+      if (v.compare) {
+        stageMedia.innerHTML = `
+          <img src="${v.baseImg}" alt="${p.title}" onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · BASE', p.title, '成片底圖').replace(/"/g, '&quot;')}\`" />
+          <div class="compare-overlay visible" id="compareOverlay">
+            <img src="${v.img}" alt="${p.title} 對照" style="width:${stageCard.offsetWidth}px; max-width:none; height:100%; object-fit:cover;"
+                 onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · STRUCTURE', p.title, '線稿與結構圖層').replace(/"/g, '&quot;')}\`" />
           </div>
         `;
+        compareHandle.classList.add("visible");
+        compareHandle.style.left = "50%";
+      } else {
+        compareHandle.classList.remove("visible");
+        stageMedia.innerHTML = `
+          <img src="${v.img}" alt="${p.title}" onerror="this.outerHTML=\`${buildFallbackHTML(v.code, p.title, v.label).replace(/"/g, '&quot;')}\`" />
+        `;
+      }
 
-        card.addEventListener('click', () => {
-          if (currentWorkIndex !== index) {
-            currentWorkIndex = index;
-            currentSubViewIndex = 0;
-            renderStage(true);
+      document.querySelectorAll(".thumb-card").forEach((card, idx) => {
+        card.classList.toggle("active", idx === currentProject);
+      });
+    }
+
+    function renderThumbs() {
+      thumbStrip.innerHTML = projects.map((p, idx) => `
+        <div class="thumb-card ${idx === 0 ? 'active' : ''}" data-idx="${idx}">
+          <div class="thumb-preview">
+            <img src="${p.views[0].img}" alt="${p.title}" onerror="this.outerHTML='<div class=\\'thumb-mini-placeholder\\'>${p.id} · ${p.category.slice(0,4)}</div>'" />
+          </div>
+          <div class="thumb-title">${p.title}</div>
+          <div class="thumb-cat">${p.award}</div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".thumb-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.idx);
+          if (idx !== currentProject) {
+            currentProject = idx;
+            currentView = 0;
+            recordSwitch(2);
+            renderStage();
           }
         });
-
-        thumbnailRail.appendChild(card);
       });
     }
 
-    // 底部縮圖列 Dock 波浪放大物理效果（桌機滑鼠移動時鄰近卡片微幅浮起）
-    thumbnailRail.addEventListener('mousemove', (e) => {
-      const cards = thumbnailRail.querySelectorAll('.thumb-dock-item');
-      cards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        const cardCenterX = rect.left + rect.width / 2;
-        const distance = Math.abs(e.clientX - cardCenterX);
-        const maxDist = 220;
-        if (distance < maxDist) {
-          const factor = 1 - distance / maxDist;
-          const scale = 1 + factor * 0.055;
-          const translateY = -factor * 5;
-          card.style.transform = `translateY(${translateY}px) scale(${scale})`;
-        } else {
-          card.style.transform = 'translateY(0px) scale(1)';
+    function recordSwitch(savedSteps) {
+      switchCounter += 1;
+      savedClickCounter += savedSteps;
+      document.getElementById("switchCount").textContent = switchCounter;
+      document.getElementById("savedClicks").textContent = savedClickCounter;
+    }
+
+    // 視角切換
+    document.querySelectorAll(".view-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const viewIdx = Number(btn.dataset.view);
+        if (viewIdx !== currentView) {
+          currentView = viewIdx;
+          recordSwitch(1);
+          renderStage();
         }
       });
     });
 
-    thumbnailRail.addEventListener('mouseleave', () => {
-      const cards = thumbnailRail.querySelectorAll('.thumb-dock-item');
-      cards.forEach((card) => {
-        card.style.transform = 'translateY(0px) scale(1)';
-      });
+    // 上／下一件切換
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      currentProject = (currentProject - 1 + projects.length) % projects.length;
+      currentView = 0;
+      recordSwitch(2);
+      renderStage();
     });
 
-    // =========================================================================
-    // 9. 分類篩選、按鈕切換、鍵盤快捷鍵與 HUD 收合控制
-    // =========================================================================
-    document.querySelectorAll('.cat-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        currentCategory = btn.dataset.cat;
-
-        document.querySelectorAll('.cat-btn').forEach((b) => {
-          b.className = 'cat-btn magnetic-target px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-panel text-slateMuted border border-hairline hover:border-cyanGlow/60 hover:text-white transition-all';
-        });
-        btn.className = 'cat-btn active magnetic-target px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyanGlow text-theater transition-all';
-
-        filteredWorks =
-          currentCategory === 'all'
-            ? [...worksData]
-            : worksData.filter((w) => w.category === currentCategory);
-
-        currentWorkIndex = 0;
-        currentSubViewIndex = 0;
-        renderStage(true);
-      });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      currentProject = (currentProject + 1) % projects.length;
+      currentView = 0;
+      recordSwitch(2);
+      renderStage();
     });
 
-    document.querySelectorAll('.sub-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextSub = Number(btn.dataset.sub);
-        if (currentSubViewIndex !== nextSub) {
-          currentSubViewIndex = nextSub;
-          renderStage(true);
-        }
-      });
+    // 3D 視差傾斜 ＋ 對比拉桿互動 ＋ 1.5 秒智慧視覺降噪
+    stageCard.addEventListener("mousemove", (e) => {
+      const rect = stageCard.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const pctX = x / rect.width;
+      const pctY = y / rect.height;
+
+      const rotateY = (pctX - 0.5) * 7;
+      const rotateX = (0.5 - pctY) * 7;
+      stageCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+
+      const overlay = document.getElementById("compareOverlay");
+      if (overlay) {
+        const clamped = Math.max(5, Math.min(95, pctX * 100));
+        overlay.style.width = `${clamped}%`;
+        compareHandle.style.left = `${clamped}%`;
+      }
+
+      if (smartDimEnabled && !dockSection.classList.contains("auto-dimmed")) {
+        clearTimeout(dimTimer);
+        dimTimer = setTimeout(() => {
+          dockSection.classList.add("auto-dimmed");
+          hudStatus.textContent = "狀態：沉浸鑑賞降噪中";
+          telemetryHud.classList.add("dimmed-state");
+        }, 1500);
+      }
     });
 
-    function goPrevWork() {
-      currentWorkIndex = (currentWorkIndex - 1 + filteredWorks.length) % filteredWorks.length;
-      currentSubViewIndex = 0;
-      renderStage(true);
-    }
-
-    function goNextWork() {
-      currentWorkIndex = (currentWorkIndex + 1) % filteredWorks.length;
-      currentSubViewIndex = 0;
-      renderStage(true);
-    }
-
-    document.getElementById('prev-work-btn').addEventListener('click', goPrevWork);
-    document.getElementById('next-work-btn').addEventListener('click', goNextWork);
-
-    // 鍵盤左右鍵與數字 1 / 2 / 3 快捷鍵
-    document.addEventListener('keydown', (e) => {
-      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-      if (e.key === 'ArrowLeft') goPrevWork();
-      if (e.key === 'ArrowRight') goNextWork();
-      if (e.key === '1') { currentSubViewIndex = 0; renderStage(true); }
-      if (e.key === '2') { currentSubViewIndex = 1; renderStage(true); }
-      if (e.key === '3') { currentSubViewIndex = 2; renderStage(true); }
+    stageCard.addEventListener("mouseleave", () => {
+      stageCard.style.transform = "rotateX(0deg) rotateY(0deg)";
+      clearTimeout(dimTimer);
+      dockSection.classList.remove("auto-dimmed");
+      hudStatus.textContent = "狀態：探索導覽中";
+      telemetryHud.classList.remove("dimmed-state");
     });
 
-    // HUD 收合控制
-    const toggleHudBtn = document.getElementById('toggle-hud-btn');
-    const hudBody = document.getElementById('hud-body');
-    let isHudCollapsed = false;
-
-    toggleHudBtn.addEventListener('click', () => {
-      isHudCollapsed = !isHudCollapsed;
-      hudBody.classList.toggle('hidden', isHudCollapsed);
-      toggleHudBtn.textContent = isHudCollapsed ? '+' : '—';
+    // 手動切換智慧視覺降噪開關
+    const smartDimBtn = document.getElementById("smartDimBtn");
+    smartDimBtn.addEventListener("click", () => {
+      smartDimEnabled = !smartDimEnabled;
+      smartDimBtn.textContent = smartDimEnabled ? "視覺降噪：自動" : "視覺降噪：關閉";
+      smartDimBtn.classList.toggle("active-mode", smartDimEnabled);
+      if (!smartDimEnabled) {
+        clearTimeout(dimTimer);
+        dockSection.classList.remove("auto-dimmed");
+        hudStatus.textContent = "狀態：全亮探索模式";
+        telemetryHud.classList.remove("dimmed-state");
+      }
     });
 
-    // 複製聯絡信箱（相容 iFrame 安全限制）
-    document.getElementById('copy-email-btn').addEventListener('click', () => {
-      const tempInput = document.createElement('input');
-      tempInput.value = 'creator.interactive.lab@example.com';
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-
-      const toast = document.getElementById('toast-msg');
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 2600);
+    // 鍵盤快捷鍵
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") document.getElementById("prevBtn").click();
+      if (e.key === "ArrowRight") document.getElementById("nextBtn").click();
+      if (e.key === "1") document.querySelector('.view-tab[data-view="0"]').click();
+      if (e.key === "2") document.querySelector('.view-tab[data-view="1"]').click();
+      if (e.key === "3") document.querySelector('.view-tab[data-view="2"]').click();
     });
 
-    // 初始化
-    window.addEventListener('DOMContentLoaded', () => {
-      renderStage(false);
+    // 觸控與滑鼠左右滑動切換
+    let dragStartX = 0;
+    stageCard.addEventListener("pointerdown", (e) => {
+      dragStartX = e.clientX;
     });
+    stageCard.addEventListener("pointerup", (e) => {
+      const diff = e.clientX - dragStartX;
+      if (Math.abs(diff) > 65 && !projects[currentProject].views[currentView].compare) {
+        if (diff > 0) document.getElementById("prevBtn").click();
+        else document.getElementById("nextBtn").click();
+      }
+    });
+
+    // 關於視窗開關
+    const aboutDrawer = document.getElementById("aboutDrawer");
+    document.getElementById("openAboutBtn").addEventListener("click", () => aboutDrawer.classList.add("open"));
+    document.getElementById("closeAboutBtn").addEventListener("click", () => aboutDrawer.classList.remove("open"));
+    aboutDrawer.addEventListener("click", (e) => {
+      if (e.target === aboutDrawer) aboutDrawer.classList.remove("open");
+    });
+
+    // 自訂磁吸游標
+    document.addEventListener("mousemove", (e) => {
+      cursor.style.left = `${e.clientX}px`;
+      cursor.style.top = `${e.clientY}px`;
+    });
+
+    document.addEventListener("mouseover", (e) => {
+      if (e.target.closest("button, a, .thumb-card")) {
+        cursor.classList.add("active");
+        cursor.textContent = "SELECT";
+      } else if (e.target.closest("#stageCard")) {
+        cursor.classList.add("active");
+        cursor.textContent = projects[currentProject].views[currentView].compare ? "DRAG" : "FOCUS";
+      } else {
+        cursor.classList.remove("active");
+        cursor.textContent = "";
+      }
+    });
+
+    renderThumbs();
+    renderStage();
   </script>
 </body>
 </html>
