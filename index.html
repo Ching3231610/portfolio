@@ -16,7 +16,6 @@
       --text-muted: #667085;
       --accent-cyan: #5ed3f3;
       --accent-amber: #f59e0b;
-      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,8 +29,8 @@
       display: flex;
       flex-direction: column;
       background-image:
-        radial-gradient(circle at 18% 15%, rgba(94, 211, 243, 0.06), transparent 38%),
-        radial-gradient(circle at 82% 85%, rgba(245, 158, 11, 0.04), transparent 42%);
+        radial-gradient(circle at 18% 15%, rgba(94, 211, 243, 0.05), transparent 38%),
+        radial-gradient(circle at 82% 85%, rgba(245, 158, 11, 0.03), transparent 42%);
     }
 
     header {
@@ -40,8 +39,7 @@
       align-items: center;
       padding: 16px 32px;
       border-bottom: 1px solid var(--border-subtle);
-      backdrop-filter: blur(12px);
-      background: rgba(10, 11, 14, 0.78);
+      background: rgba(10, 11, 14, 0.92);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -82,7 +80,7 @@
       border-radius: 999px;
       font-size: 12px;
       cursor: pointer;
-      transition: all 0.25s var(--transition-smooth);
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -141,7 +139,6 @@
     }
 
     .stage-wrapper {
-      perspective: 1200px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -155,9 +152,8 @@
       overflow: hidden;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      box-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.75);
-      transform-style: preserve-3d;
-      transition: transform 0.18s ease-out, border-color 0.3s ease;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.2s ease;
       user-select: none;
     }
 
@@ -224,7 +220,7 @@
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
     }
 
     .photo-pill-btn:hover {
@@ -250,6 +246,7 @@
       overflow: hidden;
       border-right: 2px solid var(--accent-cyan);
       display: none;
+      will-change: width;
     }
 
     .compare-overlay.visible { display: block; }
@@ -269,9 +266,10 @@
       display: none;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 20px rgba(94, 211, 243, 0.65);
+      box-shadow: 0 0 14px rgba(94, 211, 243, 0.55);
       pointer-events: none;
       z-index: 15;
+      will-change: left;
     }
 
     .compare-handle.visible { display: flex; }
@@ -289,8 +287,7 @@
     }
 
     .badge {
-      background: rgba(10, 11, 14, 0.72);
-      backdrop-filter: blur(8px);
+      background: rgba(10, 11, 14, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.12);
       padding: 5px 11px;
       border-radius: 999px;
@@ -310,15 +307,15 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: rgba(10, 11, 14, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(10, 11, 14, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: var(--text-primary);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 20;
-      transition: all 0.2s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .stage-nav-btn:hover {
@@ -376,7 +373,7 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .view-tab:hover { color: var(--text-primary); }
@@ -384,7 +381,6 @@
     .view-tab.active {
       background: var(--bg-elevated);
       color: var(--accent-cyan);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
     .project-desc {
@@ -440,17 +436,15 @@
       width: 100%;
       margin: 0 auto;
       padding: 10px 32px 26px;
-      transition: opacity 0.45s var(--transition-smooth), filter 0.45s var(--transition-smooth);
+      transition: opacity 0.3s ease;
     }
 
     .dock-section.auto-dimmed {
-      opacity: 0.26;
-      filter: grayscale(85%);
+      opacity: 0.32;
     }
 
     .dock-section:hover {
       opacity: 1 !important;
-      filter: grayscale(0%) !important;
     }
 
     .dock-header {
@@ -464,7 +458,7 @@
 
     .thumb-strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
 
@@ -478,14 +472,14 @@
       border-radius: 12px;
       padding: 8px;
       cursor: pointer;
-      transition: transform 0.25s var(--transition-smooth), border-color 0.25s ease, background 0.25s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
     .thumb-card:hover {
-      transform: translateY(-4px) scale(1.01);
+      transform: translateY(-2px);
       border-color: rgba(94, 211, 243, 0.5);
       background: var(--bg-elevated);
     }
@@ -493,7 +487,6 @@
     .thumb-card.active {
       border-color: var(--accent-cyan);
       background: rgba(94, 211, 243, 0.08);
-      transform: translateY(-3px);
     }
 
     .thumb-preview {
@@ -544,8 +537,7 @@
     .about-drawer {
       position: fixed;
       inset: 0;
-      background: rgba(5, 7, 10, 0.78);
-      backdrop-filter: blur(8px);
+      background: rgba(5, 7, 10, 0.84);
       z-index: 500;
       display: none;
       align-items: center;
@@ -565,7 +557,7 @@
       display: flex;
       flex-direction: column;
       gap: 15px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
     }
 
     .about-box h2 { font-size: 20px; }
@@ -608,7 +600,6 @@
     </div>
 
     <div class="header-controls">
-      <a class="pill-btn" href="./ab-test.html">A/B 實驗原型</a>
       <button class="pill-btn active-mode" id="smartDimBtn" type="button">視覺降噪：自動</button>
       <button class="pill-btn" id="openAboutBtn" type="button">關於、證照與聯絡</button>
     </div>
@@ -637,7 +628,7 @@
 
     <section class="info-panel">
       <div class="project-meta">
-        <span id="projectIndex">PROJECT 01 / 07</span>
+        <span id="projectIndex">PROJECT 01 / 06</span>
         <span>•</span>
         <span id="projectYear">2025</span>
       </div>
@@ -699,7 +690,6 @@
       <div class="contact-links">
         <a class="pill-btn active-mode" href="mailto:chingcandy24@gmail.com">✉ chingcandy24@gmail.com</a>
         <a class="pill-btn" href="https://www.instagram.com/yc_v_24/" target="_blank" rel="noopener noreferrer">📷 Instagram @yc_v_24</a>
-        <a class="pill-btn" href="./ab-test.html">🧪 開啟 A/B 實驗原型</a>
       </div>
     </div>
   </div>
@@ -934,48 +924,6 @@
             desc: "第一次正式接觸微電影拍攝並擔任攝影職務，從鏡位選擇、景別安排到現場光線捕捉，累積首次劇組協作與現場掌鏡經驗，開啟後來跨足獲獎短片、商業廣告與 2D/3D 動畫的創作歷程。"
           }
         ]
-      },
-      {
-        id: "07",
-        year: "2026",
-        isAward: false,
-        category: "互動介面研究原型",
-        award: "碩士研究計畫原型",
-        title: "《獨立遊戲展示網頁 A/B 研究原型》",
-        role: "擔任職務：互動架構設計、HTML/CSS/JS 前端實作",
-        link: "./ab-test.html",
-        linkLabel: "🧪 開啟 A/B 實驗互動原型 ↗",
-        tools: ["HTML5", "CSS3", "JavaScript", "UI/UX 測試"],
-        views: [
-          {
-            label: "頁內展演設計研究",
-            code: "INDIE GAME // IN-PAGE STAGE",
-            gallery: [
-              { label: "原型畫面 01", img: "./images/ux-1.jpg" },
-              { label: "原型畫面 02", img: "./images/ux-2.jpg" }
-            ],
-            desc: "比較「純文字＋彈跳視窗」與「頁內即時展演台＋縮圖導覽」在找資料速度與畫面記憶度上的差異，探索效率與視覺專注度的平衡。"
-          },
-          {
-            label: "線框圖與視覺對照",
-            compare: true,
-            code: "INDIE GAME // WIREFRAME",
-            gallery: [
-              { label: "視覺介面", img: "./images/ux-1.jpg" },
-              { label: "線框結構", img: "./images/ux-wire.jpg" }
-            ],
-            desc: "左右拖曳拉桿對照資訊架構線框（Wireframe）與實際展示視覺介面的版面配置。"
-          },
-          {
-            label: "A/B 實驗測試方式",
-            code: "INDIE GAME // A/B METHOD",
-            gallery: [
-              { label: "測試指標", img: "./images/ux-flow.jpg" },
-              { label: "對照介面", img: "./images/ux-2.jpg" }
-            ],
-            desc: "固定相同作品素材與文字字數，透過快找任務與看圖記憶測驗，記錄完成秒數、點擊次數與答對題數。"
-          }
-        ]
       }
     ];
 
@@ -984,6 +932,9 @@
     let currentPhoto = 0;
     let smartDimEnabled = true;
     let dimTimer = null;
+    let rafPending = false;
+    let latestMouseX = 0;
+    const preloadedSet = new Set();
 
     const stageCard = document.getElementById("stageCard");
     const stageMedia = document.getElementById("stageMedia");
@@ -992,6 +943,28 @@
     const thumbStrip = document.getElementById("thumbStrip");
     const photoPills = document.getElementById("photoPills");
     const photoCounter = document.getElementById("photoCounter");
+
+    function preloadImages(urls) {
+      urls.forEach(url => {
+        if (!url || preloadedSet.has(url)) return;
+        preloadedSet.add(url);
+        const img = new Image();
+        img.decoding = "async";
+        img.src = url;
+      });
+    }
+
+    function preloadProjectAssets(projectIdx) {
+      const p = projects[projectIdx];
+      if (!p) return;
+      const urls = [];
+      p.views.forEach(v => (v.gallery || []).forEach(g => urls.push(g.img)));
+      const nextP = projects[(projectIdx + 1) % projects.length];
+      if (nextP?.views?.[0]?.gallery?.[0]?.img) {
+        urls.push(nextP.views[0].gallery[0].img);
+      }
+      preloadImages(urls);
+    }
 
     function buildFallbackHTML(code, title, subtitle) {
       return `
@@ -1038,7 +1011,6 @@
       document.getElementById("projectRole").textContent = p.role;
       document.getElementById("projectDesc").textContent = v.desc;
 
-      // 自動依照每個作品有幾個分頁顯示按鈕（支援 1、2 或 3 個分頁）
       document.querySelectorAll(".view-tab").forEach((btn, idx) => {
         if (p.views[idx]) {
           btn.style.display = "block";
@@ -1054,7 +1026,7 @@
 
       const actionRow = document.getElementById("actionRow");
       if (p.link) {
-        actionRow.innerHTML = `<a class="pill-btn cta-watch" href="${p.link}" target="${p.link.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer">${p.linkLabel || '開啟作品連結 ↗'}</a>`;
+        actionRow.innerHTML = `<a class="pill-btn cta-watch" href="${p.link}" target="_blank" rel="noopener noreferrer">${p.linkLabel || '開啟作品連結 ↗'}</a>`;
       } else {
         actionRow.innerHTML = `<span class="pill-btn cta-pending">${p.linkLabel || '尚未上傳'}</span>`;
       }
@@ -1065,9 +1037,9 @@
         const basePhoto = gallery[0];
         const overlayPhoto = gallery[currentPhoto === 0 ? 1 : currentPhoto];
         stageMedia.innerHTML = `
-          <img src="${basePhoto.img}" alt="${p.title}" onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + basePhoto.label, p.title, basePhoto.label).replace(/"/g, '&quot;')}\`" />
+          <img src="${basePhoto.img}" alt="${p.title}" decoding="async" onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + basePhoto.label, p.title, basePhoto.label).replace(/"/g, '&quot;')}\`" />
           <div class="compare-overlay visible" id="compareOverlay">
-            <img src="${overlayPhoto.img}" alt="${p.title} 對照" style="width:${stageCard.offsetWidth}px; max-width:none; height:100%; object-fit:cover;"
+            <img src="${overlayPhoto.img}" alt="${p.title} 對照" decoding="async" style="width:${stageCard.offsetWidth}px; max-width:none; height:100%; object-fit:cover;"
                  onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + overlayPhoto.label, p.title, overlayPhoto.label).replace(/"/g, '&quot;')}\`" />
           </div>
         `;
@@ -1076,13 +1048,15 @@
       } else {
         compareHandle.classList.remove("visible");
         stageMedia.innerHTML = `
-          <img src="${activePhoto.img}" alt="${p.title}" onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + activePhoto.label, p.title, activePhoto.label).replace(/"/g, '&quot;')}\`" />
+          <img src="${activePhoto.img}" alt="${p.title}" decoding="async" onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + activePhoto.label, p.title, activePhoto.label).replace(/"/g, '&quot;')}\`" />
         `;
       }
 
       document.querySelectorAll(".thumb-card").forEach((card, idx) => {
         card.classList.toggle("active", idx === currentProject);
       });
+
+      preloadProjectAssets(currentProject);
     }
 
     function renderThumbs() {
@@ -1091,7 +1065,7 @@
         return `
           <div class="thumb-card ${idx === 0 ? 'active' : ''}" data-idx="${idx}">
             <div class="thumb-preview">
-              <img src="${firstImg}" alt="${p.title}" onerror="this.outerHTML='<div class=\\'thumb-mini-placeholder\\'>${p.id} · ${p.category.slice(0,4)}</div>'" />
+              <img src="${firstImg}" alt="${p.title}" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=\\'thumb-mini-placeholder\\'>${p.id} · ${p.category.slice(0,4)}</div>'" />
             </div>
             <div class="thumb-title">${p.title}</div>
             <div class="thumb-cat ${p.isAward ? '' : 'regular'}">${p.isAward ? '🏆 ' + p.award : p.award}</div>
@@ -1134,30 +1108,30 @@
       renderStage();
     });
 
-    stageCard.addEventListener("mousemove", (e) => {
-      const rect = stageCard.getBoundingClientRect();
-      const pctX = (e.clientX - rect.left) / rect.width;
-      const pctY = (e.clientY - rect.top) / rect.height;
-
-      const rotateY = (pctX - 0.5) * 6;
-      const rotateX = (0.5 - pctY) * 6;
-      stageCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-
-      const overlay = document.getElementById("compareOverlay");
-      if (overlay) {
-        const clamped = Math.max(5, Math.min(95, pctX * 100));
-        overlay.style.width = `${clamped}%`;
-        compareHandle.style.left = `${clamped}%`;
-      }
-
+    stageCard.addEventListener("mouseenter", () => {
       if (smartDimEnabled && !dockSection.classList.contains("auto-dimmed")) {
         clearTimeout(dimTimer);
         dimTimer = setTimeout(() => dockSection.classList.add("auto-dimmed"), 1500);
       }
     });
 
+    stageCard.addEventListener("mousemove", (e) => {
+      const overlay = document.getElementById("compareOverlay");
+      if (!overlay) return;
+      latestMouseX = e.clientX;
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        const rect = stageCard.getBoundingClientRect();
+        const pctX = ((latestMouseX - rect.left) / rect.width) * 100;
+        const clamped = Math.max(5, Math.min(95, pctX));
+        overlay.style.width = `${clamped}%`;
+        compareHandle.style.left = `${clamped}%`;
+      });
+    });
+
     stageCard.addEventListener("mouseleave", () => {
-      stageCard.style.transform = "rotateX(0deg) rotateY(0deg)";
       clearTimeout(dimTimer);
       dockSection.classList.remove("auto-dimmed");
     });
@@ -1176,9 +1150,9 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "ArrowLeft") document.getElementById("prevBtn").click();
       if (e.key === "ArrowRight") document.getElementById("nextBtn").click();
-      if (e.key === "1") document.querySelector('.view-tab[data-view="0"]').click();
-      if (e.key === "2") document.querySelector('.view-tab[data-view="1"]').click();
-      if (e.key === "3") document.querySelector('.view-tab[data-view="2"]').click();
+      if (e.key === "1") document.querySelector('.view-tab[data-view="0"]')?.click();
+      if (e.key === "2") document.querySelector('.view-tab[data-view="1"]')?.click();
+      if (e.key === "3") document.querySelector('.view-tab[data-view="2"]')?.click();
     });
 
     const aboutDrawer = document.getElementById("aboutDrawer");
