@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>獨立遊戲展示網頁 A/B 實驗原型｜劉予晴 LIU, YU-CHING</title>
+  <title>互動展示 A/B 實驗原型（含作品連結）｜劉予晴 LIU, YU-CHING</title>
   <style>
     :root {
       --bg-base: #0b0d12;
@@ -28,7 +28,6 @@
       flex-direction: column;
     }
 
-    /* 頂部實驗控制台 */
     .lab-bar {
       background: #10141c;
       border-bottom: 1px solid var(--border);
@@ -70,6 +69,10 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.2s ease;
     }
 
@@ -87,6 +90,17 @@
       color: var(--accent-b);
     }
 
+    .btn-link {
+      background: rgba(94, 211, 243, 0.12);
+      border-color: rgba(94, 211, 243, 0.45);
+      color: var(--accent-b);
+    }
+
+    .btn-link:hover {
+      background: var(--accent-b);
+      color: #05070a;
+    }
+
     .metrics-box {
       display: flex;
       gap: 14px;
@@ -99,7 +113,6 @@
 
     .metrics-box strong { color: var(--accent-b); }
 
-    /* 任務提示條 */
     .task-banner {
       max-width: 1180px;
       width: 100%;
@@ -123,7 +136,6 @@
 
     .task-card.group-a-theme { border-left-color: var(--accent-a); }
 
-    /* 主容器 */
     .container {
       max-width: 1180px;
       width: 100%;
@@ -132,7 +144,6 @@
       flex: 1;
     }
 
-    /* Group A：純文字標籤 + 卡片網格 */
     .text-filter-bar {
       display: flex;
       gap: 8px;
@@ -179,9 +190,10 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
     }
 
-    /* Group A 彈跳視窗（Modal） */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -208,7 +220,6 @@
       gap: 14px;
     }
 
-    /* Group B：頁內即時展演台 + 縮圖引導列 */
     .stage-layout {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -309,97 +320,94 @@
 </head>
 <body>
 
-  <!-- 實驗控制台 -->
   <header class="lab-bar">
     <div>
-      <div class="lab-title">獨立遊戲展示網頁 A/B 實驗原型（In-page Stage vs. Modal）</div>
-      <div class="lab-sub">研究計畫實驗展示｜研究者：劉予晴 LIU, YU-CHING</div>
+      <div class="lab-title">作品展演 A/B 實驗原型（含作品連結）</div>
+      <div class="lab-sub">研究者：劉予晴 LIU, YU-CHING｜<a href="./index.html" style="color:#5ed3f3; text-decoration:none;">← 回作品集首頁 index.html</a></div>
     </div>
 
     <div class="group-switch">
       <button class="btn active-a" id="btnGroupA" type="button">對照組 A：純文字＋彈窗</button>
       <button class="btn" id="btnGroupB" type="button">實驗組 B：頁內展演＋縮圖</button>
-      <button class="btn" id="btnReset" type="button">重置計時與紀錄</button>
+      <button class="btn" id="btnReset" type="button">重置計時</button>
     </div>
 
     <div class="metrics-box">
-      <span>目前組別：<strong id="curGroupLabel">Group A</strong></span>
+      <span>組別：<strong id="curGroupLabel">Group A</strong></span>
       <span>耗時：<strong id="timerSec">0.0</strong> s</span>
-      <span>點擊數：<strong id="clickCount">0</strong></span>
+      <span>點擊：<strong id="clickCount">0</strong></span>
     </div>
   </header>
 
-  <!-- 模擬受測任務列 -->
   <div class="task-banner">
     <div class="task-card group-a-theme" id="taskCard">
       <div>
-        <strong>模擬測試任務：</strong>請連續檢視至少 3 個遊戲設定項目，找出屬性為「<strong>夢境共鳴</strong>」且支援「<strong>雙人合作</strong>」的角色／關卡設定。
+        <strong>測試情境：</strong>連續瀏覽至少 3 件作品並比較製作角色與獎項資訊，感受「彈窗開關」與「頁內縮圖切換」的差異（每項皆可點擊外部連結查看作品）。
       </div>
-      <button class="btn" id="btnCompleteTask" type="button">完成任務並記錄成績</button>
+      <button class="btn" id="btnCompleteTask" type="button">記錄本組測試成績</button>
     </div>
   </div>
 
   <main class="container">
-    <!-- ==================== 對照組 A ==================== -->
+    <!-- 對照組 A -->
     <section id="viewGroupA">
       <div class="text-filter-bar" id="filterBarA">
-        <button class="btn active-a" data-filter="ALL" type="button">全部項目（純文字）</button>
-        <button class="btn" data-filter="角色設定" type="button">角色設定</button>
-        <button class="btn" data-filter="關卡世界" type="button">關卡世界</button>
-        <button class="btn" data-filter="核心機制" type="button">核心機制</button>
+        <button class="btn active-a" data-filter="ALL" type="button">全部作品（純文字）</button>
+        <button class="btn" data-filter="互動動畫" type="button">互動動畫</button>
+        <button class="btn" data-filter="影視創作" type="button">影視創作</button>
+        <button class="btn" data-filter="工藝與介面" type="button">工藝與介面</button>
       </div>
 
       <div class="card-grid" id="cardGridA"></div>
     </section>
 
-    <!-- ==================== 實驗組 B ==================== -->
+    <!-- 實驗組 B -->
     <section id="viewGroupB" class="hidden">
       <div class="stage-layout">
         <div class="inpage-stage" id="inpageStage">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span class="tag-pill" id="stageCatB">角色設定</span>
+            <span class="tag-pill" id="stageCatB">互動動畫</span>
             <div style="display:flex; gap:8px;">
-              <button class="btn" id="prevB" type="button">‹ 上一項</button>
-              <button class="btn" id="nextB" type="button">下一項 ›</button>
+              <button class="btn" id="prevB" type="button">‹ 上一件</button>
+              <button class="btn" id="nextB" type="button">下一件 ›</button>
             </div>
           </div>
           <div id="stageArtB"></div>
         </div>
 
         <div class="inpage-detail">
-          <div style="font-size:11px; color:#5ed3f3; font-weight:700;" id="stageCodeB">ITEM 01 / 06</div>
+          <div style="font-size:11px; color:#5ed3f3; font-weight:700;" id="stageCodeB">WORK 01 / 06</div>
           <h2 style="font-size:22px;" id="stageTitleB"></h2>
+          <div style="font-size:12px; color:#fcd34d;" id="stageRoleB"></div>
           <p style="font-size:13.5px; line-height:1.7; color:#d0d5dd;" id="stageDescB"></p>
-          <div style="font-size:12px; color:#98a2b3;" id="stageSpecB"></div>
+          <div style="padding-top:6px; display:flex; gap:10px; flex-wrap:wrap;" id="stageLinkBoxB"></div>
         </div>
       </div>
 
-      <!-- 視覺縮圖引導列 -->
       <div class="thumb-bar" id="thumbBarB"></div>
     </section>
 
-    <!-- 實驗數據紀錄表 -->
     <section class="log-panel">
-      <strong>A/B 測試紀錄表（可於口試或實驗時現場展示）</strong>
+      <strong>A/B 測試紀錄表</strong>
       <table>
         <thead>
           <tr>
             <th>組別模式</th>
             <th>完成時間（秒）</th>
             <th>總點擊次數</th>
-            <th>操作體驗觀察</th>
+            <th>動線說明</th>
           </tr>
         </thead>
         <tbody id="logTbody">
           <tr>
-            <td colspan="4" style="color:#667085;">尚未記錄資料 — 切換項目後點擊「完成任務並記錄成績」即可產生一筆實驗紀錄。</td>
+            <td colspan="4" style="color:#667085;">尚未記錄資料 — 切換作品後點擊「記錄本組測試成績」。</td>
           </tr>
         </tbody>
       </table>
     </section>
   </main>
 
-  <!-- Group A 彈跳視窗（Modal） -->
+  <!-- Group A 彈跳視窗 -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -408,66 +416,86 @@
       </div>
       <div id="modalArt"></div>
       <h3 style="font-size:20px;" id="modalTitle"></h3>
+      <div style="font-size:12px; color:#fcd34d;" id="modalRole"></div>
       <p style="font-size:13.5px; line-height:1.7; color:#d0d5dd;" id="modalDesc"></p>
-      <div style="font-size:12px; color:#fcd34d;" id="modalSpec"></div>
+      <div style="padding-top:4px;" id="modalLinkBox"></div>
     </div>
   </div>
 
   <script>
-    const items = [
+    // 你可以把 link 替換成實際的 YouTube / Google Drive / Behance 作品連結
+    const works = [
       {
         id: "01",
-        cat: "角色設定",
-        title: "深海引夢鯨・諾亞",
+        cat: "互動動畫",
+        title: "《鯨魚鯨魚！帶我到夢裡》",
+        role: "職務：3D 動態分鏡、Blender 動畫、Unity 互動與剪輯｜畢業製作專題",
         color: "linear-gradient(135deg, #13293d, #0d1622)",
         accent: "#5ed3f3",
-        spec: "屬性：夢境共鳴｜遊玩模式：單人／雙人合作",
-        desc: "引導迷失情緒碎片的巨型夢境鯨魚，能透過低頻聲波開啟光影通道，讓雙人玩家分工照亮隱藏路徑。"
+        img: "./images/whale-main.jpg",
+        link: "https://www.instagram.com/yc_v_24/",
+        linkText: "前往 IG @yc_v_24 查看作品動態 ↗",
+        desc: "10 分鐘 16:9 無對白 2D/3D 互動動畫（3～12 歲），引導兒童情緒覺察與同理心，並規劃延伸實體繪本。"
       },
       {
         id: "02",
-        cat: "關卡世界",
-        title: "潮汐記憶迴廊",
-        color: "linear-gradient(135deg, #1e293b, #111827)",
-        accent: "#93c5fd",
-        spec: "屬性：潮汐回溯｜遊玩模式：單人探索",
-        desc: "隨水位漲落變化的浮空石階遺跡，水退時顯露舊日雕刻線索，考驗玩家對場景細節的觀察與記憶。"
+        cat: "影視創作",
+        title: "《三輪》",
+        role: "職務：導演、剪輯｜2025 金犢獎 全球銅獎",
+        color: "linear-gradient(135deg, #2a1f14, #14110f)",
+        accent: "#f59e0b",
+        img: "./images/tricycle-main.jpg",
+        link: "https://www.instagram.com/yc_v_24/",
+        linkText: "前往 IG @yc_v_24 查看短片資訊 ↗",
+        desc: "2025 時報金犢獎孝道類短片全球銅獎作品，以三輪車意象與影像節奏呈現跨代陪伴情感。"
       },
       {
         id: "03",
-        cat: "核心機制",
-        title: "雙重光影共鳴",
-        color: "linear-gradient(135deg, #2a1f14, #14110f)",
-        accent: "#f59e0b",
-        spec: "屬性：夢境共鳴｜遊玩模式：雙人合作",
-        desc: "兩名玩家分別操控暖光與冷影光源，交會重疊時可解鎖原本無法觸及的記憶碎片與隱藏機關。"
+        cat: "影視創作",
+        title: "《最近的距離》",
+        role: "職務：副導演｜2026 金犢獎 優等獎",
+        color: "linear-gradient(135deg, #172a26, #0d1715)",
+        accent: "#6ee7b7",
+        img: "./images/distance-main.jpg",
+        link: "https://www.instagram.com/yc_v_24/",
+        linkText: "前往 IG @yc_v_24 查看廣告作品 ↗",
+        desc: "2026 金犢獎直播廣告類優等獎作品，負責現場拍攝調度與鏡頭節奏執行。"
       },
       {
         id: "04",
-        cat: "角色設定",
-        title: "紙船守望者・阿清",
-        color: "linear-gradient(135deg, #172a26, #0d1715)",
-        accent: "#6ee7b7",
-        spec: "屬性：風向牽引｜遊玩模式：單人／雙人合作",
-        desc: "負責摺疊與放行紙船的守望者，能改變局部微風方向，協助夥伴將信標送往高處平台。"
+        cat: "影視創作",
+        title: "《青春巴斯塔》",
+        role: "職務：主要演員｜2025 青春有影大學盃 百大精選",
+        color: "linear-gradient(135deg, #2d1b2e, #150e17)",
+        accent: "#f472b6",
+        img: "./images/pasta-main.jpg",
+        link: "https://www.instagram.com/yc_v_24/",
+        linkText: "前往 IG @yc_v_24 查看演出紀錄 ↗",
+        desc: "入選 2025 第十一屆青春有影大學盃百大精選獎，參與鏡頭表演與角色情緒塑造。"
       },
       {
         id: "05",
-        cat: "關卡世界",
-        title: "黃昏燈塔群島",
-        color: "linear-gradient(135deg, #2d1b2e, #150e17)",
-        accent: "#f472b6",
-        spec: "屬性：光束折射｜遊玩模式：雙人合作",
-        desc: "由多座旋轉燈塔組成的群島場景，需透過鏡面角度校準將光束接力傳遞至終點祭壇。"
+        cat: "工藝與介面",
+        title: "《按傻P》客家菜包花燈與品牌設計",
+        role: "職務：造型結構、鐵絲花燈紮作｜黑客松全國首獎 / 傳統工藝",
+        color: "linear-gradient(135deg, #1d2438, #0f131f)",
+        accent: "#a5b4fc",
+        img: "./images/lantern-main.jpg",
+        link: "https://www.instagram.com/yc_v_24/",
+        linkText: "前往 IG @yc_v_24 查看花燈實作 ↗",
+        desc: "以苗栗客家菜包與客語「按傻P」為靈感，結合傳統鐵絲骨架與糊紙工藝進行當代造型轉譯。"
       },
       {
         id: "06",
-        cat: "核心機制",
-        title: "情緒碎片拼圖",
-        color: "linear-gradient(135deg, #1d2438, #0f131f)",
-        accent: "#a5b4fc",
-        spec: "屬性：記憶拼合｜遊玩模式：單人探索",
-        desc: "將散落於場景中的記憶片段重新組合，拼合完成後會觸發一段無對白動態分鏡回顧。"
+        cat: "工藝與介面",
+        title: "個人跨領域互動作品集首頁",
+        role: "職務：UI/UX 架構與 HTML/CSS/JS 前端開發",
+        color: "linear-gradient(135deg, #162232, #0c121b)",
+        accent: "#38bdf8",
+        img: "./images/ux-main.jpg",
+        link: "./index.html",
+        linkText: "開啟互動作品集首頁（index.html） ↗",
+        desc: "整合 3D 視差舞台、1.5 秒自動視覺降噪與結構對比拉桿，展示多媒體作品與互動介面設計。"
       }
     ];
 
@@ -489,43 +517,49 @@
     }, 100);
 
     document.addEventListener("click", (e) => {
-      if (e.target.closest("button, .game-card, .thumb-item")) {
+      if (e.target.closest("button, a, .game-card, .thumb-item")) {
         clicks += 1;
         clickEl.textContent = clicks;
       }
     });
 
-    function renderArtBox(item, heightClass = "") {
+    function buildMediaHTML(w) {
       return `
-        <div class="art-box ${heightClass}" style="background:${item.color};">
-          <div style="color:${item.accent};">STAGE // ${item.id} · ${item.cat}</div>
-          <div style="font-size:17px; color:#f3f5f8;">${item.title}</div>
-          <div style="color:#98a2b3; font-size:10px;">INDIE GAME SHOWCASE PROTOTYPE</div>
+        <div class="art-box" style="background:${w.color};">
+          <img src="${w.img}" alt="${w.title}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.88;" onerror="this.style.display='none'" />
+          <div style="position:relative; z-index:2; color:${w.accent}; background:rgba(10,11,14,0.65); padding:3px 8px; border-radius:6px; align-self:flex-start;">
+            WORK // ${w.id} · ${w.cat}
+          </div>
+          <div style="position:relative; z-index:2; font-size:16px; color:#f3f5f8; background:rgba(10,11,14,0.72); padding:6px 10px; border-radius:8px;">
+            ${w.title}
+          </div>
         </div>
       `;
     }
 
-    // 渲染 Group A
     function renderGroupA() {
       const grid = document.getElementById("cardGridA");
-      const list = filterA === "ALL" ? items : items.filter(i => i.cat === filterA);
-      grid.innerHTML = list.map(item => `
-        <div class="game-card" data-id="${item.id}">
-          ${renderArtBox(item)}
-          <div style="font-weight:700; font-size:15px;">${item.title}</div>
-          <div style="font-size:12px; color:#98a2b3;">${item.spec}</div>
-          <div style="font-size:11px; color:#fcd34d;">點擊開啟彈跳視窗（Modal）檢視 ↗</div>
+      const list = filterA === "ALL" ? works : works.filter(i => i.cat === filterA);
+      grid.innerHTML = list.map(w => `
+        <div class="game-card" data-id="${w.id}">
+          ${buildMediaHTML(w)}
+          <div style="font-weight:700; font-size:15px;">${w.title}</div>
+          <div style="font-size:12px; color:#98a2b3;">${w.role}</div>
+          <div style="font-size:11px; color:#fcd34d;">點擊開啟彈跳視窗（Modal）檢視與連結 ↗</div>
         </div>
       `).join("");
 
       grid.querySelectorAll(".game-card").forEach(card => {
         card.addEventListener("click", () => {
-          const item = items.find(i => i.id === card.dataset.id);
-          document.getElementById("modalCat").textContent = item.cat;
-          document.getElementById("modalArt").innerHTML = renderArtBox(item);
-          document.getElementById("modalTitle").textContent = item.title;
-          document.getElementById("modalDesc").textContent = item.desc;
-          document.getElementById("modalSpec").textContent = item.spec;
+          const w = works.find(i => i.id === card.dataset.id);
+          document.getElementById("modalCat").textContent = w.cat;
+          document.getElementById("modalArt").innerHTML = buildMediaHTML(w);
+          document.getElementById("modalTitle").textContent = w.title;
+          document.getElementById("modalRole").textContent = w.role;
+          document.getElementById("modalDesc").textContent = w.desc;
+          document.getElementById("modalLinkBox").innerHTML = `
+            <a class="btn btn-link" href="${w.link}" target="${w.link.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer">${w.linkText}</a>
+          `;
           document.getElementById("modalBackdrop").classList.add("open");
         });
       });
@@ -544,23 +578,26 @@
       document.getElementById("modalBackdrop").classList.remove("open");
     });
 
-    // 渲染 Group B
     function renderGroupB() {
-      const item = items[indexB];
-      document.getElementById("stageCodeB").textContent = `ITEM ${item.id} / 0${items.length}`;
-      document.getElementById("stageCatB").textContent = item.cat;
-      document.getElementById("stageArtB").innerHTML = renderArtBox(item);
-      document.getElementById("stageTitleB").textContent = item.title;
-      document.getElementById("stageDescB").textContent = item.desc;
-      document.getElementById("stageSpecB").textContent = item.spec;
+      const w = works[indexB];
+      document.getElementById("stageCodeB").textContent = `WORK ${w.id} / 0${works.length}`;
+      document.getElementById("stageCatB").textContent = w.cat;
+      document.getElementById("stageArtB").innerHTML = buildMediaHTML(w);
+      document.getElementById("stageTitleB").textContent = w.title;
+      document.getElementById("stageRoleB").textContent = w.role;
+      document.getElementById("stageDescB").textContent = w.desc;
+      document.getElementById("stageLinkBoxB").innerHTML = `
+        <a class="btn btn-link" href="${w.link}" target="${w.link.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer">${w.linkText}</a>
+      `;
 
       const thumbBar = document.getElementById("thumbBarB");
-      thumbBar.innerHTML = items.map((it, idx) => `
+      thumbBar.innerHTML = works.map((item, idx) => `
         <div class="thumb-item ${idx === indexB ? 'active' : ''}" data-idx="${idx}">
-          <div style="aspect-ratio:16/9; border-radius:6px; background:${it.color}; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:${it.accent}; margin-bottom:5px;">
-            ${it.id} · ${it.cat.slice(0,2)}
+          <div style="aspect-ratio:16/9; border-radius:6px; background:${item.color}; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:${item.accent}; margin-bottom:5px; overflow:hidden; position:relative;">
+            <img src="${item.img}" alt="${item.title}" style="width:100%; height:100%; object-fit:cover;" onerror="this.remove()" />
+            <span style="position:relative;">${item.id}</span>
           </div>
-          <div style="font-size:11px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${it.title}</div>
+          <div style="font-size:11px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.title}</div>
         </div>
       `).join("");
 
@@ -573,16 +610,15 @@
     }
 
     document.getElementById("prevB").addEventListener("click", () => {
-      indexB = (indexB - 1 + items.length) % items.length;
+      indexB = (indexB - 1 + works.length) % works.length;
       renderGroupB();
     });
 
     document.getElementById("nextB").addEventListener("click", () => {
-      indexB = (indexB + 1) % items.length;
+      indexB = (indexB + 1) % works.length;
       renderGroupB();
     });
 
-    // 停留 1.5 秒降噪提示
     const inpageStage = document.getElementById("inpageStage");
     const thumbBarB = document.getElementById("thumbBarB");
     inpageStage.addEventListener("mousemove", () => {
@@ -594,7 +630,6 @@
       thumbBarB.classList.remove("dimmed");
     });
 
-    // 組別切換
     function switchGroup(grp) {
       currentGroup = grp;
       document.getElementById("curGroupLabel").textContent = grp === "A" ? "Group A（彈窗）" : "Group B（頁內）";
@@ -621,8 +656,8 @@
         hasLogged = true;
       }
       const note = currentGroup === "A"
-        ? "需反覆開關 Modal 視窗比對多項設定"
-        : "頁內同區切換＋縮圖預覽，動線連續不中斷";
+        ? "需開關彈窗檢視細節與連結"
+        : "頁內直接切換＋縮圖預覽，並可一鍵開啟作品連結";
       const row = document.createElement("tr");
       row.innerHTML = `
         <td>${currentGroup === "A" ? "對照組 A（彈窗＋純文字）" : "實驗組 B（頁內展演＋縮圖）"}</td>
