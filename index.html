@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>劉予晴 LIU, YU-CHING｜互動與多媒體作品集</title>
+  <title>劉予晴 LIU, YU-CHING｜跨領域影視與互動多媒體作品集</title>
   <style>
     :root {
       --bg-base: #0a0b0e;
@@ -112,6 +112,13 @@
     .pill-btn.cta-watch:hover {
       background: var(--accent-cyan);
       color: #05070a;
+    }
+
+    .pill-btn.cta-pending {
+      border-color: rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      cursor: default;
+      padding: 9px 16px;
     }
 
     main {
@@ -274,7 +281,7 @@
     .info-panel {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .project-meta {
@@ -288,7 +295,7 @@
     }
 
     .project-title {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 700;
       line-height: 1.25;
     }
@@ -329,10 +336,10 @@
     }
 
     .project-desc {
-      font-size: 14px;
+      font-size: 13.8px;
       line-height: 1.75;
       color: #d0d5dd;
-      min-height: 105px;
+      min-height: 112px;
     }
 
     .tools-list {
@@ -405,12 +412,12 @@
 
     .thumb-strip {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
     }
 
     @media (max-width: 900px) {
-      .thumb-strip { grid-template-columns: repeat(3, 1fr); }
+      .thumb-strip { grid-template-columns: repeat(2, 1fr); }
     }
 
     .thumb-card {
@@ -426,7 +433,7 @@
     }
 
     .thumb-card:hover {
-      transform: translateY(-5px) scale(1.02);
+      transform: translateY(-4px) scale(1.01);
       border-color: rgba(94, 211, 243, 0.5);
       background: var(--bg-elevated);
     }
@@ -434,7 +441,7 @@
     .thumb-card.active {
       border-color: var(--accent-cyan);
       background: rgba(94, 211, 243, 0.08);
-      transform: translateY(-4px);
+      transform: translateY(-3px);
     }
 
     .thumb-preview {
@@ -496,12 +503,12 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-active);
       border-radius: 18px;
-      max-width: 620px;
+      max-width: 640px;
       width: 100%;
       padding: 28px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
     }
 
@@ -511,6 +518,21 @@
       font-size: 13.5px;
       line-height: 1.75;
       color: #d0d5dd;
+    }
+
+    .cert-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cert-badge {
+      font-size: 11.5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
     }
 
     .contact-links {
@@ -526,13 +548,13 @@
   <header>
     <div class="brand">
       <div class="brand-name">劉予晴 LIU, YU-CHING</div>
-      <div class="brand-sub">INTERACTIVE MEDIA · 2D/3D ANIMATION · FILMMAKING · UI/UX</div>
+      <div class="brand-sub">INTERACTIVE MEDIA · 2D/3D ANIMATION · FILMMAKING · VISUAL DESIGN</div>
     </div>
 
     <div class="header-controls">
       <a class="pill-btn" href="./ab-test.html">A/B 實驗原型</a>
       <button class="pill-btn active-mode" id="smartDimBtn" type="button">視覺降噪：自動</button>
-      <button class="pill-btn" id="openAboutBtn" type="button">關於與聯絡</button>
+      <button class="pill-btn" id="openAboutBtn" type="button">關於、證照與聯絡</button>
     </div>
   </header>
 
@@ -554,18 +576,18 @@
 
     <section class="info-panel">
       <div class="project-meta">
-        <span id="projectIndex">PROJECT 01 / 06</span>
+        <span id="projectIndex">PROJECT 01 / 08</span>
         <span>•</span>
         <span id="projectYear">2026</span>
       </div>
 
       <h1 class="project-title" id="projectTitle">《鯨魚鯨魚！帶我到夢裡》</h1>
-      <div class="project-role" id="projectRole">Whale, Whale! Take Me to My Dreams!｜兒童心理議題 2D/3D 動畫專題</div>
+      <div class="project-role" id="projectRole">Whale, Whale! Take Me to My Dreams!｜兒童心理困境與夢境敘事專題</div>
 
       <div class="view-tabs" role="tablist">
-        <button class="view-tab active" data-view="0" type="button">01 故事摘要與核心</button>
-        <button class="view-tab" data-view="1" type="button">02 2D/3D 結構對照</button>
-        <button class="view-tab" data-view="2" type="button">03 製作工具與前測</button>
+        <button class="view-tab active" data-view="0" type="button" id="tab0">01 故事與核心</button>
+        <button class="view-tab" data-view="1" type="button" id="tab1">02 視覺對照拉桿</button>
+        <button class="view-tab" data-view="2" type="button" id="tab2">03 製作與創作脈絡</button>
       </div>
 
       <p class="project-desc" id="projectDesc"></p>
@@ -584,7 +606,7 @@
 
   <section class="dock-section" id="dockSection">
     <div class="dock-header">
-      <span>視覺縮圖導覽列（免開關彈窗即可切換作品）</span>
+      <span>視覺縮圖導覽列（免開關彈窗即可切換 8 件跨領域作品）</span>
       <span>游標移入主舞台專注觀看時，縮圖列自動淡化</span>
     </div>
     <div class="thumb-strip" id="thumbStrip"></div>
@@ -597,8 +619,16 @@
         <button class="pill-btn" id="closeAboutBtn" type="button">關閉 ✕</button>
       </div>
       <p>
-        國立聯合大學文化創意與數位行銷學系，跨足實拍影像導演、2D/3D 動畫製作（Procreate、Procreate Dreams、Blender、DaVinci Resolve）、互動設計與前端 UI/UX 網頁開發。高中時期取得印前製程乙級與網頁設計丙級證照，大學期間榮獲金犢獎全球銅獎、全國運動黑客松首獎等獎項。
+        國立聯合大學文化創意與數位行銷學系，橫跨實拍影視導演、攝影、剪輯調色、美術設計、2D/3D 動畫（Procreate、Procreate Dreams、Blender、DaVinci Resolve）、品牌吉祥物企劃與互動網頁設計。
       </p>
+      <div>
+        <div style="font-size:12px; color:#98a2b3; margin-bottom:8px;">技術士專業證照：</div>
+        <div class="cert-badges">
+          <span class="cert-badge">🏅 印前製程 乙級技術士</span>
+          <span class="cert-badge">🏅 印前製程 丙級技術士</span>
+          <span class="cert-badge">🏅 網頁設計 丙級技術士</span>
+        </div>
+      </div>
       <p>
         <strong>網頁介面設計說明：</strong>本作品集採用「頁內即時展演＋底部縮圖導覽」，減少反覆開關彈跳視窗的操作打斷，並加入停留自動淡化縮圖的視覺降噪設計，兼顧找資料效率與視覺專注度。
       </p>
@@ -651,115 +681,214 @@
         category: "微電影創作",
         award: "金犢獎 全球銅獎",
         title: "《三輪》",
-        role: "擔任職務：導演、劇本發想與後期剪輯調光",
-        link: "https://www.instagram.com/yc_v_24/",
-        linkLabel: "查看《三輪》作品動態 ↗",
-        tools: ["Sony FX30", "DaVinci Resolve", "分鏡腳本"],
+        role: "擔任職務：導演、攝影、剪輯、調色",
+        link: "https://drive.google.com/file/d/1I7akf2uFyNBE7LXLDcJO3HpRamhgrB5j/view?usp=sharing",
+        linkLabel: "▶ 觀看《三輪》完整影片 ↗",
+        tools: ["LOG 格式拍攝", "DaVinci Resolve 懷舊調色", "四個三拍節奏剪輯"],
         views: [
           {
-            label: "成片主視覺",
+            label: "創作緣起與核心",
             img: "./images/tricycle-main.jpg",
             code: "TRICYCLE // FILM STILL",
-            desc: "榮獲 2025 時報金犢獎全球銅獎（孝道類短片）。透過三輪車的日常行進節奏與留白鏡頭語言，細膩刻畫跨世代家人之間無聲卻深厚的陪伴。"
+            desc: "隨著年紀漸長，我們在追求目標時無形中疏遠了對父母的關心。《三輪》以三輪車模型為情感載體，喚起與父親的童年回憶，踏上尋找過往記憶的旅程，重新連結深藏心底的親情。"
           },
           {
-            label: "分鏡與實拍對照",
+            label: "LOG 原片與懷舊調色對照",
             img: "./images/tricycle-board.jpg",
             baseImg: "./images/tricycle-main.jpg",
             compare: true,
-            code: "TRICYCLE // STORYBOARD",
-            desc: "左右拖曳拉桿比對前期手繪分鏡構圖與現場實拍景別，驗證低角度跟拍如何強化敘事張力。"
+            code: "TRICYCLE // LOG & COLOR",
+            desc: "左右拖曳拉桿比對 LOG 原始灰片與後製懷舊色調、照片褪色視覺設計的差異，感受膠片般的記憶質感。"
           },
           {
-            label: "現場拍攝花絮",
+            label: "音樂節拍與剪輯美學",
             img: "./images/tricycle-bts.jpg",
-            code: "TRICYCLE // ON SET BTS",
-            desc: "外景自然光條件下的軌道移動與收音配置紀錄，掌握黃昏色溫與演員表演節奏。"
+            code: "TRICYCLE // RHYTHM EDIT",
+            desc: "畫面精準對上音樂「四個三拍」節奏的拍點，讓鏡頭切換與旋律形成呼應，象徵記憶的流逝與情感的珍貴，引發觀眾深層共鳴。"
           }
         ]
       },
       {
         id: "03",
         year: "2026",
-        category: "廣告影像製作",
-        award: "金犢獎 優等獎",
+        category: "商業廣告製作",
+        award: "2026 金犢獎 優勝",
         title: "《最近的距離》",
-        role: "擔任職務：副導演、現場調度與節奏把控",
-        link: "https://www.instagram.com/yc_v_24/",
-        linkLabel: "查看《最近的距離》作品動態 ↗",
-        tools: ["Sony FX3", "現場場記調度", "燈光設計"],
+        role: "擔任職務：副導演、攝影",
+        link: "https://drive.google.com/file/d/1XMrhWdDy4dLxJLVjqpPZUIoYE9F_uikP/view?usp=drive_link",
+        linkLabel: "▶ 觀看《最近的距離》完整影片 ↗",
+        tools: ["副導演現場調度", "廣告攝影", "節奏反轉敘事"],
         views: [
           {
-            label: "成片主視覺",
+            label: "廣告創意與反轉",
             img: "./images/distance-main.jpg",
             code: "DISTANCE // COMMERCIAL",
-            desc: "榮獲 2026 金犢獎直播廣告類優等獎。以緊湊的螢幕視角切換與生活化互動細節，縮短品牌與觀眾的心理距離。"
+            desc: "劇情以青年男女的曖昧氛圍開場，緊接著進入柔道競技的戲劇性反轉，尋找陌生男女第一次面對面接觸、15 公分距離內最合理的情境。"
           },
           {
-            label: "調光前後對照",
+            label: "曖昧構圖與競技張力對照",
             img: "./images/distance-light.jpg",
             baseImg: "./images/distance-main.jpg",
             compare: true,
-            code: "DISTANCE // COLOR GRADE",
-            desc: "拖曳拉桿檢視原始灰片與最終商業廣告調色後的膚色還原與冷暖對比層次。"
+            code: "DISTANCE // CONTRAST",
+            desc: "拖曳拉桿對比柔美曖昧景別與柔道近身對峙的動態攝影張力。"
           },
           {
-            label: "片場調度花絮",
+            label: "品牌核心連結",
             img: "./images/distance-bts.jpg",
-            code: "DISTANCE // PRODUCTION BTS",
-            desc: "協助導演規劃多機位走位與鏡位銜接表，確保轉場動作連貫。"
+            code: "DISTANCE // BRAND MESSAGE",
+            desc: "在 15 公分的物理接觸之外，進一步點出透過映客直播找到同頻共振的 Ta，體現美好就在身邊的品牌精神。"
           }
         ]
       },
       {
         id: "04",
         year: "2025",
-        category: "影像表演與製作",
-        award: "青春有影 百大精選",
-        title: "《青春巴斯塔》",
-        role: "擔任職務：主要演員、角色情緒詮釋",
-        link: "https://www.instagram.com/yc_v_24/",
-        linkLabel: "查看《青春巴斯塔》演出紀錄 ↗",
-        tools: ["鏡頭表演", "排練分析", "角色建立"],
+        category: "品牌微電影美術",
+        award: "麥味登微電影創作",
+        title: "《心的開始》",
+        role: "擔任職務：美術設計",
+        link: "https://drive.google.com/file/d/1bBbcpflmVPygPDDbdkdTk8lnnEd4WMnF/view?usp=drive_link",
+        linkLabel: "▶ 觀看《心的開始》完整影片 ↗",
+        tools: ["空間美術陳設", "多視角視覺氛圍", "真實故事改編"],
         views: [
           {
-            label: "成片主視覺",
-            img: "./images/pasta-main.jpg",
-            code: "PASTA // ACTING STILL",
-            desc: "入選 2025 第十一屆青春有影大學盃百大精選獎。透過貼近日常的微表情與肢體節奏，呈現青年在夢想與現實間拉扯的真實狀態。"
+            label: "創作理念與劇情",
+            img: "./images/heart-main.jpg",
+            code: "MY WARM DAY // ART DIRECTION",
+            desc: "真實故事改編，敘述一段在麥味登開始的溫暖故事。以電影劇情方式呈現多視角開展，帶出有限空間內蘊含的無限情感樣態，呼應 My Warm Day 主題。"
           },
           {
-            label: "排練與正片對照",
-            img: "./images/pasta-mood.jpg",
-            baseImg: "./images/pasta-main.jpg",
+            label: "空間陳設前後對照",
+            img: "./images/heart-set.jpg",
+            baseImg: "./images/heart-main.jpg",
             compare: true,
-            code: "PASTA // REHEARSAL",
-            desc: "拖曳對比讀本排練時期的走位測試與正式開機後的鏡頭張力差異。"
+            code: "MY WARM DAY // SET DESIGN",
+            desc: "拖曳對照日常早餐店場景與配合角色內在轉變調整後的美術陳設與光影氛圍。"
           },
           {
-            label: "劇組幕後紀錄",
-            img: "./images/pasta-bts.jpg",
-            code: "PASTA // CAST & CREW",
-            desc: "與攝影及導演團隊反覆溝通視線落點與特寫鏡頭的情緒延續。"
+            label: "主角內在轉變與視覺",
+            img: "./images/heart-bts.jpg",
+            code: "MY WARM DAY // VISUAL STORY",
+            desc: "透過道具細節與空間色調層次，襯托主角自我解鎖的內在轉變過程。"
           }
         ]
       },
       {
         id: "05",
-        year: "2026",
-        category: "獨立遊戲展示研究",
-        award: "碩士研究計畫原型",
-        title: "《獨立遊戲展示網頁 A/B 研究原型》",
-        role: "擔任職務：互動架構設計、HTML/CSS/JS 前端實作與可用性測試",
-        link: "./ab-test.html",
-        linkLabel: "🧪 開啟 A/B 實驗互動原型 ↗",
-        tools: ["HTML5", "CSS3", "JavaScript", "UI/UX"],
+        year: "2025",
+        category: "影像表演與製作",
+        award: "青春有影 百大精選獎",
+        title: "《青春巴斯塔》",
+        role: "擔任職務：主要演員",
+        link: "",
+        linkLabel: "⏳ 影片整理上傳中，敬請期待",
+        tools: ["鏡頭表演", "攝影走位理解", "情緒張力詮釋"],
         views: [
           {
-            label: "頁內展演主介面",
+            label: "跨領域表演思考",
+            img: "./images/pasta-main.jpg",
+            code: "PASTA // ACTING STILL",
+            desc: "表演不僅是情緒的釋放，更是對鏡頭語言的精準配合。參與本片時，我運用自身幕後的攝影底蘊去理解攝影機的走位與景別，使表演能更貼合畫面的張力需求。"
+          },
+          {
+            label: "排練走位與鏡頭景別對照",
+            img: "./images/pasta-mood.jpg",
+            baseImg: "./images/pasta-main.jpg",
+            compare: true,
+            code: "PASTA // CAMERA & ACTING",
+            desc: "拖曳對照現場排練走位與實際攝影機景別構圖下的演員肢體與視線配合。"
+          },
+          {
+            label: "從幕後到幕前的創作意義",
+            img: "./images/pasta-bts.jpg",
+            code: "PASTA // REFLECTION",
+            desc: "從幕後走到幕前並獲得百大精選獎肯定，讓我更懂情緒的表達；未來在執導拍片時，也能夠更好地幫助演員進入正確的情緒狀態。"
+          }
+        ]
+      },
+      {
+        id: "06",
+        year: "2024",
+        category: "品牌吉祥物與企劃",
+        award: "2024 夯運動黑客松 全國首獎",
+        title: "高雄運動城市品牌與吉祥物設計",
+        role: "擔任職務：企劃構想、吉祥物與周邊／標準字設計",
+        link: "https://www.instagram.com/yc_v_24/",
+        linkLabel: "前往 IG @yc_v_24 查看設計紀錄 ↗",
+        tools: ["角色 IP 設計", "標準字設計", "周邊商品規劃", "情景劇提案"],
+        views: [
+          {
+            label: "企劃構想與角色設計",
+            img: "./images/hackathon-main.jpg",
+            code: "HACKATHON // 1ST PLACE",
+            desc: "針對高雄運動城市品牌主題，設計兼具高雄在地連結與台灣特色的原創吉祥物、標準字與周邊商品，整合團隊企劃架構並於決賽奪得全國首獎。"
+          },
+          {
+            label: "草圖構想到完稿對照",
+            img: "./images/hackathon-sketch.jpg",
+            baseImg: "./images/hackathon-main.jpg",
+            compare: true,
+            code: "HACKATHON // IP DESIGN",
+            desc: "拖曳檢視吉祥物角色造型草圖、標準字結構與最終完整色彩應用設計。"
+          },
+          {
+            label: "情景劇簡報與團隊協作",
+            img: "./images/hackathon-bts.jpg",
+            code: "HACKATHON // PITCH SHOW",
+            desc: "為展現運動主題的活力，簡報提案特別融入情景劇演繹，在老師與組員的腦力激盪下展現鮮明特色並獲得評審肯定。"
+          }
+        ]
+      },
+      {
+        id: "07",
+        year: "2023",
+        category: "微電影攝影起點",
+        award: "2023 大和影展 入選作品",
+        title: "《希望的種子》",
+        role: "擔任職務：攝影",
+        link: "https://www.instagram.com/yc_v_24/",
+        linkLabel: "前往 IG @yc_v_24 查看紀錄 ↗",
+        tools: ["實拍掌鏡", "基礎構圖與光影", "微電影製作"],
+        views: [
+          {
+            label: "創作起點與攝影實踐",
+            img: "./images/seed-main.jpg",
+            code: "SEED // CINEMATOGRAPHY",
+            desc: "第一次正式接觸微電影拍攝並擔任攝影職務，從鏡位選擇、景別安排到現場光線捕捉，奠定後續影像創作與導演思維的重要基礎。"
+          },
+          {
+            label: "分鏡構圖與實拍畫面對照",
+            img: "./images/seed-board.jpg",
+            baseImg: "./images/seed-main.jpg",
+            compare: true,
+            code: "SEED // FRAMING",
+            desc: "拖曳比對拍攝前規劃的取景構圖與實際現場拍攝畫面。"
+          },
+          {
+            label: "拍攝現場紀錄",
+            img: "./images/seed-bts.jpg",
+            code: "SEED // ON SET",
+            desc: "累積首次劇組協作與現場掌鏡經驗，開啟跨足劇情短片、商業廣告與 2D/3D 動畫的創作歷程。"
+          }
+        ]
+      },
+      {
+        id: "08",
+        year: "2026",
+        category: "互動介面研究原型",
+        award: "碩士研究計畫原型",
+        title: "《獨立遊戲展示網頁 A/B 研究原型》",
+        role: "擔任職務：互動架構設計、HTML/CSS/JS 前端實作",
+        link: "./ab-test.html",
+        linkLabel: "🧪 開啟 A/B 實驗互動原型 ↗",
+        tools: ["HTML5", "CSS3", "JavaScript", "UI/UX 測試"],
+        views: [
+          {
+            label: "頁內展演設計研究",
             img: "./images/ux-main.jpg",
             code: "INDIE GAME // IN-PAGE STAGE",
-            desc: "針對獨立遊戲展示網頁設計之實驗原型，比較「純文字＋彈跳視窗」與「頁內即時展演台＋縮圖導覽」在搜尋速度與畫面記憶度上的差異。"
+            desc: "比較「純文字＋彈跳視窗」與「頁內即時展演台＋縮圖導覽」在找資料速度與畫面記憶度上的差異，探索效率與視覺專注度的平衡。"
           },
           {
             label: "線框圖與視覺對照",
@@ -770,43 +899,10 @@
             desc: "左右拖曳拉桿對照資訊架構線框（Wireframe）與實際展示視覺介面的版面配置。"
           },
           {
-            label: "A/B 實驗測試方法",
+            label: "A/B 實驗測試方式",
             img: "./images/ux-flow.jpg",
             code: "INDIE GAME // A/B METHOD",
-            desc: "控制相同的遊戲素材與文字字數，透過快找任務與看圖記憶測驗，記錄完成秒數、點擊次數與答對題數。"
-          }
-        ]
-      },
-      {
-        id: "06",
-        year: "2026",
-        category: "文化工藝與品牌設計",
-        award: "黑客松全國首獎 / 傳統工藝",
-        title: "《按傻P》客家菜包花燈與品牌設計",
-        role: "擔任職務：造型結構設計、鐵絲紮作糊紙工藝與視覺轉譯",
-        link: "https://www.instagram.com/yc_v_24/",
-        linkLabel: "查看《按傻P》作品動態 ↗",
-        tools: ["Illustrator", "Photoshop", "立體結構紮作"],
-        views: [
-          {
-            label: "作品主視覺",
-            img: "./images/lantern-main.jpg",
-            code: "HAKKA LANTERN // FINAL",
-            desc: "融合苗栗客家菜包（豬籠粄）意象與客語「按傻P（驕傲、自信）」精神，將傳統鐵絲花燈工藝轉化為具當代趣味的立體視覺作品。"
-          },
-          {
-            label: "骨架與糊紙對照",
-            img: "./images/lantern-frame.jpg",
-            baseImg: "./images/lantern-main.jpg",
-            compare: true,
-            code: "HAKKA LANTERN // STRUCTURE",
-            desc: "拖曳檢視內部鐵絲立體骨架結構與外部透光糊紙上色後的視覺層次變化。"
-          },
-          {
-            label: "工作坊製作花絮",
-            img: "./images/lantern-bts.jpg",
-            code: "HAKKA LANTERN // WORKSHOP",
-            desc: "從平面草圖放樣、鐵絲彎折焊接到逐層糊紙彩繪的手作過程紀錄。"
+            desc: "固定相同作品素材與文字字數，透過快找任務與看圖記憶測驗，記錄完成秒數、點擊次數與答對題數。"
           }
         ]
       }
@@ -829,8 +925,8 @@
           <div class="fallback-grid"></div>
           <div style="font-size:11px; color:#5ed3f3; letter-spacing:0.12em; font-weight:700; z-index:2;">${code}</div>
           <div style="z-index:2;">
-            <div style="font-size:22px; font-weight:700; color:#f3f5f8; margin-bottom:6px;">${title}</div>
-            <div style="font-size:12px; color:#98a2b3;">${subtitle}（將作品圖片放入 ./images/ 資料夾即可自動顯示）</div>
+            <div style="font-size:21px; font-weight:700; color:#f3f5f8; margin-bottom:6px;">${title}</div>
+            <div style="font-size:12px; color:#98a2b3;">${subtitle}（將作品劇照放入 ./images/ 資料夾即可自動顯示）</div>
           </div>
           <div style="font-size:10px; color:#667085; z-index:2;">IN-PAGE STAGE PREVIEW</div>
         </div>
@@ -849,13 +945,20 @@
       document.getElementById("projectRole").textContent = p.role;
       document.getElementById("projectDesc").textContent = v.desc;
 
+      // 動態更新分頁按鈕文字
+      document.getElementById("tab0").textContent = `01 ${p.views[0].label}`;
+      document.getElementById("tab1").textContent = `02 視覺對照拉桿`;
+      document.getElementById("tab2").textContent = `03 ${p.views[2].label}`;
+
       const toolsList = document.getElementById("toolsList");
       toolsList.innerHTML = p.tools.map(t => `<span class="tool-tag">${t}</span>`).join("");
 
       const actionRow = document.getElementById("actionRow");
-      actionRow.innerHTML = p.link
-        ? `<a class="pill-btn cta-watch" href="${p.link}" target="${p.link.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer">${p.linkLabel || '開啟作品連結 ↗'}</a>`
-        : "";
+      if (p.link) {
+        actionRow.innerHTML = `<a class="pill-btn cta-watch" href="${p.link}" target="${p.link.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer">${p.linkLabel || '開啟作品連結 ↗'}</a>`;
+      } else {
+        actionRow.innerHTML = `<span class="pill-btn cta-pending">${p.linkLabel || '尚未上傳'}</span>`;
+      }
 
       document.querySelectorAll(".view-tab").forEach((btn, idx) => {
         btn.classList.toggle("active", idx === currentView);
@@ -866,7 +969,7 @@
           <img src="${v.baseImg}" alt="${p.title}" onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · BASE', p.title, '成片底圖').replace(/"/g, '&quot;')}\`" />
           <div class="compare-overlay visible" id="compareOverlay">
             <img src="${v.img}" alt="${p.title} 對照" style="width:${stageCard.offsetWidth}px; max-width:none; height:100%; object-fit:cover;"
-                 onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · STRUCTURE', p.title, '對照圖層').replace(/"/g, '&quot;')}\`" />
+                 onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · COMPARE', p.title, '對照圖層').replace(/"/g, '&quot;')}\`" />
           </div>
         `;
         compareHandle.classList.add("visible");
