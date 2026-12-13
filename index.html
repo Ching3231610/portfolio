@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>劉予晴 LIU, YU-CHING｜跨領域互動與多媒體作品集</title>
+  <title>劉予晴 LIU, YU-CHING｜互動與多媒體作品集</title>
   <style>
     :root {
       --bg-base: #0a0b0e;
@@ -16,15 +16,10 @@
       --text-muted: #667085;
       --accent-cyan: #5ed3f3;
       --accent-amber: #f59e0b;
-      --stage-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.75);
       --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-base);
@@ -37,39 +32,6 @@
       background-image:
         radial-gradient(circle at 18% 15%, rgba(94, 211, 243, 0.06), transparent 38%),
         radial-gradient(circle at 82% 85%, rgba(245, 158, 11, 0.04), transparent 42%);
-    }
-
-    .custom-cursor {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 34px;
-      height: 34px;
-      border: 1.5px solid rgba(94, 211, 243, 0.6);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: width 0.25s var(--transition-smooth), height 0.25s var(--transition-smooth),
-                  background-color 0.25s ease, border-color 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--bg-base);
-    }
-
-    .custom-cursor.active {
-      width: 64px;
-      height: 64px;
-      background-color: rgba(94, 211, 243, 0.92);
-      border-color: transparent;
-    }
-
-    @media (hover: none) and (pointer: coarse) {
-      .custom-cursor { display: none; }
     }
 
     header {
@@ -97,7 +59,6 @@
       font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.04em;
-      color: var(--text-primary);
     }
 
     .brand-sub {
@@ -140,29 +101,17 @@
       background: rgba(94, 211, 243, 0.1);
     }
 
-    .telemetry-hud {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(28, 33, 43, 0.75);
-      border: 1px solid var(--border-subtle);
-      font-size: 11px;
-      color: var(--text-secondary);
+    .pill-btn.cta-watch {
+      border-color: var(--accent-cyan);
+      background: rgba(94, 211, 243, 0.14);
+      color: var(--accent-cyan);
+      font-weight: 600;
+      padding: 9px 16px;
     }
 
-    .telemetry-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
+    .pill-btn.cta-watch:hover {
       background: var(--accent-cyan);
-      box-shadow: 0 0 8px var(--accent-cyan);
-    }
-
-    .telemetry-hud.dimmed-state .telemetry-dot {
-      background: var(--accent-amber);
-      box-shadow: 0 0 8px var(--accent-amber);
+      color: #05070a;
     }
 
     main {
@@ -184,9 +133,7 @@
       }
     }
 
-    .stage-wrapper {
-      perspective: 1200px;
-    }
+    .stage-wrapper { perspective: 1200px; }
 
     .stage-card {
       position: relative;
@@ -196,15 +143,13 @@
       overflow: hidden;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      box-shadow: var(--stage-shadow);
+      box-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.75);
       transform-style: preserve-3d;
       transition: transform 0.18s ease-out, border-color 0.3s ease;
       user-select: none;
     }
 
-    .stage-card:hover {
-      border-color: var(--border-active);
-    }
+    .stage-card:hover { border-color: var(--border-active); }
 
     .stage-media {
       width: 100%;
@@ -248,9 +193,7 @@
       display: none;
     }
 
-    .compare-overlay.visible {
-      display: block;
-    }
+    .compare-overlay.visible { display: block; }
 
     .compare-handle {
       position: absolute;
@@ -272,9 +215,7 @@
       z-index: 15;
     }
 
-    .compare-handle.visible {
-      display: flex;
-    }
+    .compare-handle.visible { display: flex; }
 
     .stage-badge-bar {
       position: absolute;
@@ -333,7 +274,7 @@
     .info-panel {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .project-meta {
@@ -347,10 +288,9 @@
     }
 
     .project-title {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       line-height: 1.25;
-      color: var(--text-primary);
     }
 
     .project-role {
@@ -380,9 +320,7 @@
       transition: all 0.22s ease;
     }
 
-    .view-tab:hover {
-      color: var(--text-primary);
-    }
+    .view-tab:hover { color: var(--text-primary); }
 
     .view-tab.active {
       background: var(--bg-elevated);
@@ -394,7 +332,7 @@
       font-size: 14px;
       line-height: 1.75;
       color: #d0d5dd;
-      min-height: 98px;
+      min-height: 105px;
     }
 
     .tools-list {
@@ -412,13 +350,20 @@
       color: var(--text-secondary);
     }
 
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
     .shortcut-hint {
       font-size: 11px;
       color: var(--text-muted);
       display: flex;
       gap: 14px;
       flex-wrap: wrap;
-      padding-top: 4px;
     }
 
     kbd {
@@ -465,9 +410,7 @@
     }
 
     @media (max-width: 900px) {
-      .thumb-strip {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .thumb-strip { grid-template-columns: repeat(3, 1fr); }
     }
 
     .thumb-card {
@@ -547,9 +490,7 @@
       padding: 20px;
     }
 
-    .about-drawer.open {
-      display: flex;
-    }
+    .about-drawer.open { display: flex; }
 
     .about-box {
       background: var(--bg-surface);
@@ -564,10 +505,7 @@
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
     }
 
-    .about-box h2 {
-      font-size: 20px;
-      color: var(--text-primary);
-    }
+    .about-box h2 { font-size: 20px; }
 
     .about-box p {
       font-size: 13.5px;
@@ -585,33 +523,16 @@
 </head>
 <body>
 
-  <div class="custom-cursor" id="cursor">VIEW</div>
-
   <header>
     <div class="brand">
       <div class="brand-name">劉予晴 LIU, YU-CHING</div>
-      <div class="brand-sub">INTERACTIVE MEDIA · 3D ANIMATION · FILMMAKING · UI/UX</div>
+      <div class="brand-sub">INTERACTIVE MEDIA · 2D/3D ANIMATION · FILMMAKING · UI/UX</div>
     </div>
 
     <div class="header-controls">
-      <div class="telemetry-hud" id="telemetryHud" title="即時互動架構監測：無彈窗切換與視覺降噪狀態">
-        <span class="telemetry-dot"></span>
-        <span id="hudStatus">狀態：探索導覽中</span>
-        <span>｜</span>
-        <span>免彈窗切換：<strong id="switchCount" style="color:#f3f5f8;">0</strong> 次</span>
-        <span>｜</span>
-        <span>已省點擊：<strong id="savedClicks" style="color:#5ed3f3;">0</strong> 步</span>
-      </div>
-
       <a class="pill-btn" href="./ab-test.html">A/B 實驗原型</a>
-
-      <button class="pill-btn active-mode" id="smartDimBtn" type="button">
-        視覺降噪：自動
-      </button>
-
-      <button class="pill-btn" id="openAboutBtn" type="button">
-        關於與聯絡
-      </button>
+      <button class="pill-btn active-mode" id="smartDimBtn" type="button">視覺降噪：自動</button>
+      <button class="pill-btn" id="openAboutBtn" type="button">關於與聯絡</button>
     </div>
   </header>
 
@@ -619,15 +540,14 @@
     <div class="stage-wrapper">
       <div class="stage-card" id="stageCard">
         <div class="stage-badge-bar">
-          <span class="badge" id="stageCategory">2D/3D 互動動畫</span>
-          <span class="badge badge-award" id="stageAward">畢業製作專題</span>
+          <span class="badge" id="stageCategory">2D/3D 混合動畫</span>
+          <span class="badge badge-award" id="stageAward">16:9 ｜ 約 5.5 分鐘</span>
         </div>
 
         <button class="stage-nav-btn stage-prev" id="prevBtn" type="button" aria-label="上一件作品">‹</button>
         <button class="stage-nav-btn stage-next" id="nextBtn" type="button" aria-label="下一件作品">›</button>
 
         <div class="stage-media" id="stageMedia"></div>
-
         <div class="compare-handle" id="compareHandle">⇄</div>
       </div>
     </div>
@@ -640,30 +560,32 @@
       </div>
 
       <h1 class="project-title" id="projectTitle">《鯨魚鯨魚！帶我到夢裡》</h1>
-      <div class="project-role" id="projectRole">擔任職務：3D 動態分鏡、Blender 動畫製作、Unity 互動整合與剪輯</div>
+      <div class="project-role" id="projectRole">Whale, Whale! Take Me to My Dreams!｜兒童心理議題 2D/3D 動畫專題</div>
 
       <div class="view-tabs" role="tablist">
-        <button class="view-tab active" data-view="0" type="button">01 成片主視覺</button>
-        <button class="view-tab" data-view="1" type="button">02 結構對比拉桿</button>
-        <button class="view-tab" data-view="2" type="button">03 製作花絮 BTS</button>
+        <button class="view-tab active" data-view="0" type="button">01 故事摘要與核心</button>
+        <button class="view-tab" data-view="1" type="button">02 2D/3D 結構對照</button>
+        <button class="view-tab" data-view="2" type="button">03 製作工具與前測</button>
       </div>
 
       <p class="project-desc" id="projectDesc"></p>
 
       <div class="tools-list" id="toolsList"></div>
 
+      <div class="action-row" id="actionRow"></div>
+
       <div class="shortcut-hint">
         <span><kbd>←</kbd> <kbd>→</kbd> 切換作品</span>
-        <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 切換視角</span>
-        <span>舞台停留 1.5 秒自動視覺降噪</span>
+        <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 頁內切換分頁</span>
+        <span>停留舞台 1.5 秒自動降低下方縮圖干擾</span>
       </div>
     </section>
   </main>
 
   <section class="dock-section" id="dockSection">
     <div class="dock-header">
-      <span>視覺縮圖引導列（免開關彈窗即可跨作品連續比對）</span>
-      <span id="dimHint">游標移至主舞台專注鑑賞時，縮圖列將自動降噪淡化</span>
+      <span>視覺縮圖導覽列（免開關彈窗即可切換作品）</span>
+      <span>游標移入主舞台專注觀看時，縮圖列自動淡化</span>
     </div>
     <div class="thumb-strip" id="thumbStrip"></div>
   </section>
@@ -675,10 +597,10 @@
         <button class="pill-btn" id="closeAboutBtn" type="button">關閉 ✕</button>
       </div>
       <p>
-        國立聯合大學文化創意與數位行銷學系，跨足實拍影像導演、Blender 3D 動畫、Unity／RPG Maker MZ 互動設計與前端 UI/UX 網頁開發。高中時期取得印前製程乙級與網頁設計丙級證照，大學期間榮獲金犢獎全球銅獎、全國運動黑客松首獎等獎項。
+        國立聯合大學文化創意與數位行銷學系，跨足實拍影像導演、2D/3D 動畫製作（Procreate、Procreate Dreams、Blender、DaVinci Resolve）、互動設計與前端 UI/UX 網頁開發。高中時期取得印前製程乙級與網頁設計丙級證照，大學期間榮獲金犢獎全球銅獎、全國運動黑客松首獎等獎項。
       </p>
       <p>
-        <strong>介面架構說明：</strong>本作品集直接實作了研究計畫《獨立遊戲展示網頁之頁內展演與縮圖引導設計研究》的核心概念——以「頁內即時展演台」取代傳統反覆開關的彈跳視窗，並結合「停留自動視覺降噪」，在探索效率與視覺專注度之間取得平衡。
+        <strong>網頁介面設計說明：</strong>本作品集採用「頁內即時展演＋底部縮圖導覽」，減少反覆開關彈跳視窗的操作打斷，並加入停留自動淡化縮圖的視覺降噪設計，兼顧找資料效率與視覺專注度。
       </p>
       <div class="contact-links">
         <a class="pill-btn active-mode" href="mailto:chingcandy24@gmail.com">✉ chingcandy24@gmail.com</a>
@@ -693,31 +615,33 @@
       {
         id: "01",
         year: "2026",
-        category: "2D/3D 互動動畫",
-        award: "畢業製作專題",
+        category: "2D/3D 混合動畫",
+        award: "16:9 ｜ 約 5.5 分鐘",
         title: "《鯨魚鯨魚！帶我到夢裡》",
-        role: "擔任職務：3D 動態分鏡、Blender 動畫製作、Unity 互動整合與剪輯",
-        tools: ["Blender", "Unity", "Procreate", "DaVinci Resolve"],
+        role: "Whale, Whale! Take Me to My Dreams!｜兒童心理困境與夢境敘事專題",
+        link: "https://drive.google.com/file/d/1d_6M9ohQRzr4yd8mMA1oGAdUfX_z7yeY/view?usp=sharing",
+        linkLabel: "▶ 觀看《鯨魚鯨魚！帶我到夢裡》完整影片 ↗",
+        tools: ["Procreate", "Procreate Dreams", "Blender", "DaVinci Resolve", "Adobe Firefly"],
         views: [
           {
-            label: "成片主視覺",
+            label: "故事摘要與核心",
             img: "./images/whale-main.jpg",
-            code: "WHALE // MAIN RENDER",
-            desc: "專為 3 至 12 歲兒童設計的 10 分鐘無對白 2D/3D 互動動畫，以鯨魚引導情緒覺察與同理心探索，結合夢境光影層次與互動觸發節奏。"
+            code: "WHALE // STORY & THEME",
+            desc: "以兒童心理困境為核心，探討同儕交際與家庭期望壓力。透過藍鯨的夢境旅程具象化恐懼、愧疚與誤解，結合 2D 與 3D 動畫切換描繪現實與夢境，引導家長與教師理解孩子不易表達的情感。"
           },
           {
-            label: "3D 網格與成片對照",
+            label: "2D 手繪與 3D 場景對照",
             img: "./images/whale-wire.jpg",
             baseImg: "./images/whale-main.jpg",
             compare: true,
-            code: "WHALE // MESH & SHADING",
-            desc: "左右拖曳舞台中央拉桿，可即時對比 Blender 角色拓樸網格、骨架權重配置與最終柔和夢境材質渲染的視覺差異。"
+            code: "WHALE // 2D & 3D BLEND",
+            desc: "左右拖曳舞台中央拉桿，對照 Procreate / Procreate Dreams 的 2D 角色表現與 Blender 3D 空間光影渲染，呈現現實與夢境之間的風格轉換。"
           },
           {
-            label: "Unity 互動測試花絮",
+            label: "製作管線與受眾追蹤調查",
             img: "./images/whale-bts.jpg",
-            code: "WHALE // UNITY INTERACTION",
-            desc: "於 Unity 中建立多段式互動觸發節點，針對兒童直覺點擊反應與畫面視覺引導焦點進行反覆測試與動態微調。"
+            code: "WHALE // PIPELINE & RESEARCH",
+            desc: "整合 Procreate、Blender、DaVinci Resolve 調色封裝與 Adobe Firefly 提案視覺；前期針對 2 位國小生與 3 位中學生進行角色設計、片名接受度與風格偏好追蹤調查，確立創作方向。"
           }
         ]
       },
@@ -728,6 +652,8 @@
         award: "金犢獎 全球銅獎",
         title: "《三輪》",
         role: "擔任職務：導演、劇本發想與後期剪輯調光",
+        link: "https://www.instagram.com/yc_v_24/",
+        linkLabel: "查看《三輪》作品動態 ↗",
         tools: ["Sony FX30", "DaVinci Resolve", "分鏡腳本"],
         views: [
           {
@@ -742,13 +668,13 @@
             baseImg: "./images/tricycle-main.jpg",
             compare: true,
             code: "TRICYCLE // STORYBOARD",
-            desc: "左右拖曳拉桿比對前期手繪動態分鏡構圖與現場實拍景別，驗證低角度跟拍如何強化敘事張力與情緒代入。"
+            desc: "左右拖曳拉桿比對前期手繪分鏡構圖與現場實拍景別，驗證低角度跟拍如何強化敘事張力。"
           },
           {
             label: "現場拍攝花絮",
             img: "./images/tricycle-bts.jpg",
             code: "TRICYCLE // ON SET BTS",
-            desc: "外景自然光條件下的軌道移動與收音配置紀錄，在有限拍攝時程內精準掌握黃昏色溫與演員表演節奏。"
+            desc: "外景自然光條件下的軌道移動與收音配置紀錄，掌握黃昏色溫與演員表演節奏。"
           }
         ]
       },
@@ -759,13 +685,15 @@
         award: "金犢獎 優等獎",
         title: "《最近的距離》",
         role: "擔任職務：副導演、現場調度與節奏把控",
+        link: "https://www.instagram.com/yc_v_24/",
+        linkLabel: "查看《最近的距離》作品動態 ↗",
         tools: ["Sony FX3", "現場場記調度", "燈光設計"],
         views: [
           {
             label: "成片主視覺",
             img: "./images/distance-main.jpg",
             code: "DISTANCE // COMMERCIAL",
-            desc: "榮獲 2026 金犢獎直播廣告類優等獎。以緊湊的螢幕視角切換與生活化互動細節，縮短品牌訊息與年輕觀眾之間的心理距離。"
+            desc: "榮獲 2026 金犢獎直播廣告類優等獎。以緊湊的螢幕視角切換與生活化互動細節，縮短品牌與觀眾的心理距離。"
           },
           {
             label: "調光前後對照",
@@ -773,13 +701,13 @@
             baseImg: "./images/distance-main.jpg",
             compare: true,
             code: "DISTANCE // COLOR GRADE",
-            desc: "拖曳拉桿檢視 Log 原始灰片與最終商業廣告調色後的膚色還原與冷暖對比層次。"
+            desc: "拖曳拉桿檢視原始灰片與最終商業廣告調色後的膚色還原與冷暖對比層次。"
           },
           {
             label: "片場調度花絮",
             img: "./images/distance-bts.jpg",
             code: "DISTANCE // PRODUCTION BTS",
-            desc: "協助導演規劃多機位走位與鏡位銜接表，確保多場次轉場在剪輯點上的動作連貫性。"
+            desc: "協助導演規劃多機位走位與鏡位銜接表，確保轉場動作連貫。"
           }
         ]
       },
@@ -790,6 +718,8 @@
         award: "青春有影 百大精選",
         title: "《青春巴斯塔》",
         role: "擔任職務：主要演員、角色情緒詮釋",
+        link: "https://www.instagram.com/yc_v_24/",
+        linkLabel: "查看《青春巴斯塔》演出紀錄 ↗",
         tools: ["鏡頭表演", "排練分析", "角色建立"],
         views: [
           {
@@ -820,14 +750,16 @@
         category: "獨立遊戲展示研究",
         award: "碩士研究計畫原型",
         title: "《獨立遊戲展示網頁 A/B 研究原型》",
-        role: "擔任職務：互動架構設計、HTML/CSS/JS 前端實作與可用性實驗",
-        tools: ["HTML5", "CSS3", "JavaScript", "HCI / UX"],
+        role: "擔任職務：互動架構設計、HTML/CSS/JS 前端實作與可用性測試",
+        link: "./ab-test.html",
+        linkLabel: "🧪 開啟 A/B 實驗互動原型 ↗",
+        tools: ["HTML5", "CSS3", "JavaScript", "UI/UX"],
         views: [
           {
             label: "頁內展演主介面",
             img: "./images/ux-main.jpg",
             code: "INDIE GAME // IN-PAGE STAGE",
-            desc: "針對獨立遊戲展示網頁設計之實驗原型，將傳統彈跳視窗重構為頁內即時展演台與視覺縮圖列，減少跨項目比對的操作斷裂。"
+            desc: "針對獨立遊戲展示網頁設計之實驗原型，比較「純文字＋彈跳視窗」與「頁內即時展演台＋縮圖導覽」在搜尋速度與畫面記憶度上的差異。"
           },
           {
             label: "線框圖與視覺對照",
@@ -835,13 +767,13 @@
             baseImg: "./images/ux-main.jpg",
             compare: true,
             code: "INDIE GAME // WIREFRAME",
-            desc: "左右拖曳拉桿對照低保真資訊架構線框（Wireframe）與高沉浸感展示視覺介面之層級配置。"
+            desc: "左右拖曳拉桿對照資訊架構線框（Wireframe）與實際展示視覺介面的版面配置。"
           },
           {
-            label: "A/B 實驗動線分析",
+            label: "A/B 實驗測試方法",
             img: "./images/ux-flow.jpg",
-            code: "INDIE GAME // A/B TELEMETRY",
-            desc: "比較「純文字＋彈窗」與「頁內展演＋縮圖引導」在檢索效率與沉浸專注度上的權衡數據。"
+            code: "INDIE GAME // A/B METHOD",
+            desc: "控制相同的遊戲素材與文字字數，透過快找任務與看圖記憶測驗，記錄完成秒數、點擊次數與答對題數。"
           }
         ]
       },
@@ -852,6 +784,8 @@
         award: "黑客松全國首獎 / 傳統工藝",
         title: "《按傻P》客家菜包花燈與品牌設計",
         role: "擔任職務：造型結構設計、鐵絲紮作糊紙工藝與視覺轉譯",
+        link: "https://www.instagram.com/yc_v_24/",
+        linkLabel: "查看《按傻P》作品動態 ↗",
         tools: ["Illustrator", "Photoshop", "立體結構紮作"],
         views: [
           {
@@ -880,8 +814,6 @@
 
     let currentProject = 0;
     let currentView = 0;
-    let switchCounter = 0;
-    let savedClickCounter = 0;
     let smartDimEnabled = true;
     let dimTimer = null;
 
@@ -890,9 +822,6 @@
     const compareHandle = document.getElementById("compareHandle");
     const dockSection = document.getElementById("dockSection");
     const thumbStrip = document.getElementById("thumbStrip");
-    const hudStatus = document.getElementById("hudStatus");
-    const telemetryHud = document.getElementById("telemetryHud");
-    const cursor = document.getElementById("cursor");
 
     function buildFallbackHTML(code, title, subtitle) {
       return `
@@ -901,9 +830,9 @@
           <div style="font-size:11px; color:#5ed3f3; letter-spacing:0.12em; font-weight:700; z-index:2;">${code}</div>
           <div style="z-index:2;">
             <div style="font-size:22px; font-weight:700; color:#f3f5f8; margin-bottom:6px;">${title}</div>
-            <div style="font-size:12px; color:#98a2b3;">${subtitle}（將真實截圖放入 ./images/ 即可自動顯示）</div>
+            <div style="font-size:12px; color:#98a2b3;">${subtitle}（將作品圖片放入 ./images/ 資料夾即可自動顯示）</div>
           </div>
-          <div style="font-size:10px; color:#667085; z-index:2;">IN-PAGE STAGE PREVIEW · NO MODAL INTERRUPTION</div>
+          <div style="font-size:10px; color:#667085; z-index:2;">IN-PAGE STAGE PREVIEW</div>
         </div>
       `;
     }
@@ -923,6 +852,11 @@
       const toolsList = document.getElementById("toolsList");
       toolsList.innerHTML = p.tools.map(t => `<span class="tool-tag">${t}</span>`).join("");
 
+      const actionRow = document.getElementById("actionRow");
+      actionRow.innerHTML = p.link
+        ? `<a class="pill-btn cta-watch" href="${p.link}" target="${p.link.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer">${p.linkLabel || '開啟作品連結 ↗'}</a>`
+        : "";
+
       document.querySelectorAll(".view-tab").forEach((btn, idx) => {
         btn.classList.toggle("active", idx === currentView);
       });
@@ -932,7 +866,7 @@
           <img src="${v.baseImg}" alt="${p.title}" onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · BASE', p.title, '成片底圖').replace(/"/g, '&quot;')}\`" />
           <div class="compare-overlay visible" id="compareOverlay">
             <img src="${v.img}" alt="${p.title} 對照" style="width:${stageCard.offsetWidth}px; max-width:none; height:100%; object-fit:cover;"
-                 onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · STRUCTURE', p.title, '線稿與結構圖層').replace(/"/g, '&quot;')}\`" />
+                 onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · STRUCTURE', p.title, '對照圖層').replace(/"/g, '&quot;')}\`" />
           </div>
         `;
         compareHandle.classList.add("visible");
@@ -966,54 +900,38 @@
           if (idx !== currentProject) {
             currentProject = idx;
             currentView = 0;
-            recordSwitch(2);
             renderStage();
           }
         });
       });
     }
 
-    function recordSwitch(savedSteps) {
-      switchCounter += 1;
-      savedClickCounter += savedSteps;
-      document.getElementById("switchCount").textContent = switchCounter;
-      document.getElementById("savedClicks").textContent = savedClickCounter;
-    }
-
     document.querySelectorAll(".view-tab").forEach(btn => {
       btn.addEventListener("click", () => {
-        const viewIdx = Number(btn.dataset.view);
-        if (viewIdx !== currentView) {
-          currentView = viewIdx;
-          recordSwitch(1);
-          renderStage();
-        }
+        currentView = Number(btn.dataset.view);
+        renderStage();
       });
     });
 
     document.getElementById("prevBtn").addEventListener("click", () => {
       currentProject = (currentProject - 1 + projects.length) % projects.length;
       currentView = 0;
-      recordSwitch(2);
       renderStage();
     });
 
     document.getElementById("nextBtn").addEventListener("click", () => {
       currentProject = (currentProject + 1) % projects.length;
       currentView = 0;
-      recordSwitch(2);
       renderStage();
     });
 
     stageCard.addEventListener("mousemove", (e) => {
       const rect = stageCard.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const pctX = x / rect.width;
-      const pctY = y / rect.height;
+      const pctX = (e.clientX - rect.left) / rect.width;
+      const pctY = (e.clientY - rect.top) / rect.height;
 
-      const rotateY = (pctX - 0.5) * 7;
-      const rotateX = (0.5 - pctY) * 7;
+      const rotateY = (pctX - 0.5) * 6;
+      const rotateX = (0.5 - pctY) * 6;
       stageCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
 
       const overlay = document.getElementById("compareOverlay");
@@ -1025,11 +943,7 @@
 
       if (smartDimEnabled && !dockSection.classList.contains("auto-dimmed")) {
         clearTimeout(dimTimer);
-        dimTimer = setTimeout(() => {
-          dockSection.classList.add("auto-dimmed");
-          hudStatus.textContent = "狀態：沉浸鑑賞降噪中";
-          telemetryHud.classList.add("dimmed-state");
-        }, 1500);
+        dimTimer = setTimeout(() => dockSection.classList.add("auto-dimmed"), 1500);
       }
     });
 
@@ -1037,8 +951,6 @@
       stageCard.style.transform = "rotateX(0deg) rotateY(0deg)";
       clearTimeout(dimTimer);
       dockSection.classList.remove("auto-dimmed");
-      hudStatus.textContent = "狀態：探索導覽中";
-      telemetryHud.classList.remove("dimmed-state");
     });
 
     const smartDimBtn = document.getElementById("smartDimBtn");
@@ -1049,8 +961,6 @@
       if (!smartDimEnabled) {
         clearTimeout(dimTimer);
         dockSection.classList.remove("auto-dimmed");
-        hudStatus.textContent = "狀態：全亮探索模式";
-        telemetryHud.classList.remove("dimmed-state");
       }
     });
 
@@ -1062,41 +972,11 @@
       if (e.key === "3") document.querySelector('.view-tab[data-view="2"]').click();
     });
 
-    let dragStartX = 0;
-    stageCard.addEventListener("pointerdown", (e) => {
-      dragStartX = e.clientX;
-    });
-    stageCard.addEventListener("pointerup", (e) => {
-      const diff = e.clientX - dragStartX;
-      if (Math.abs(diff) > 65 && !projects[currentProject].views[currentView].compare) {
-        if (diff > 0) document.getElementById("prevBtn").click();
-        else document.getElementById("nextBtn").click();
-      }
-    });
-
     const aboutDrawer = document.getElementById("aboutDrawer");
     document.getElementById("openAboutBtn").addEventListener("click", () => aboutDrawer.classList.add("open"));
     document.getElementById("closeAboutBtn").addEventListener("click", () => aboutDrawer.classList.remove("open"));
     aboutDrawer.addEventListener("click", (e) => {
       if (e.target === aboutDrawer) aboutDrawer.classList.remove("open");
-    });
-
-    document.addEventListener("mousemove", (e) => {
-      cursor.style.left = `${e.clientX}px`;
-      cursor.style.top = `${e.clientY}px`;
-    });
-
-    document.addEventListener("mouseover", (e) => {
-      if (e.target.closest("button, a, .thumb-card")) {
-        cursor.classList.add("active");
-        cursor.textContent = "SELECT";
-      } else if (e.target.closest("#stageCard")) {
-        cursor.classList.add("active");
-        cursor.textContent = projects[currentProject].views[currentView].compare ? "DRAG" : "FOCUS";
-      } else {
-        cursor.classList.remove("active");
-        cursor.textContent = "";
-      }
     });
 
     renderThumbs();
