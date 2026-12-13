@@ -6,39 +6,54 @@
   <title>CHING PORTFOLIO｜影視製作・2D/3D 動畫・UI/UX 設計</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261213-2" />
   <style>
+    .serif-title { font-family: 'Noto Serif TC', 'Noto Sans TC', serif; letter-spacing: 0.02em; }
     .hero-box {
-      background: linear-gradient(135deg, #2B7A9B 0%, #4895B5 58%, #F2A65A 100%);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #1B5E7A 0%, #2B7E9F 48%, #E69A52 100%);
       color: #FFFFFF;
-      border-radius: var(--radius-lg);
-      padding: 40px;
-      box-shadow: 0 20px 44px rgba(30, 45, 61, 0.14);
-      margin-bottom: 32px;
+      border-radius: var(--radius-xl);
+      padding: 48px 44px;
+      box-shadow: 0 24px 54px rgba(26, 43, 60, 0.16);
+      margin-bottom: 36px;
     }
-    .hero-badge { display: inline-block; background: rgba(255, 255, 255, 0.22); padding: 4px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px; }
-    .hero-box h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.3; margin-bottom: 10px; }
-    .hero-box p { font-size: 0.98rem; color: rgba(255, 255, 255, 0.94); max-width: 720px; margin-bottom: 22px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn-light { background: #FFFFFF; color: var(--text-primary); text-decoration: none; font-weight: 700; padding: 11px 22px; border-radius: 999px; font-size: 0.92rem; }
-    .lens-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-    .about-grid { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; }
-    .avatar-box { width: 100%; aspect-ratio: 3 / 4; border-radius: var(--radius-md); background: linear-gradient(135deg, #D8ECF4 0%, #FCEAD6 100%); display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: var(--accent-blue); font-weight: 700; overflow: hidden; position: relative; }
+    .hero-box::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      right: -70px;
+      top: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge { display: inline-block; background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(6px); padding: 5px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 14px; }
+    .hero-box h1 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.28; margin-bottom: 12px; max-width: 720px; }
+    .hero-box p { font-size: 1rem; color: rgba(255, 255, 255, 0.92); max-width: 680px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn-light { background: #FFFFFF; color: var(--text-primary); text-decoration: none; font-weight: 700; padding: 12px 24px; border-radius: 999px; font-size: 0.92rem; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: transform 0.2s ease; }
+    .btn-light:hover { transform: translateY(-2px); }
+    .lens-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .about-grid { display: grid; grid-template-columns: 230px 1fr; gap: 36px; align-items: center; }
+    .avatar-box { width: 100%; aspect-ratio: 3 / 4; border-radius: var(--radius-lg); background: linear-gradient(145deg, #DCEEF6 0%, #FCEAD6 100%); border: 4px solid #FFFFFF; box-shadow: 0 12px 28px rgba(37, 115, 148, 0.14); display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: var(--accent-blue); font-weight: 700; overflow: hidden; position: relative; }
     .avatar-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
-    .flow-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 14px 0; }
-    .flow-node { background: #F4F9FC; border: 1px solid var(--border-light); border-radius: 12px; padding: 14px; }
-    .flow-node span { font-size: 0.76rem; font-weight: 700; color: var(--accent-blue); display: block; margin-bottom: 4px; }
+    .flow-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0; }
+    .flow-node { background: #FFFFFF; border: 1px solid var(--border-subtle); border-top: 3px solid var(--accent-blue); border-radius: var(--radius-md); padding: 16px; }
+    .flow-node span { font-size: 0.75rem; font-weight: 700; color: var(--accent-blue); letter-spacing: 0.06em; display: block; margin-bottom: 4px; }
     .ba-switch { display: flex; gap: 10px; margin-bottom: 14px; }
-    .ba-box { background: #F8FBFD; border: 1px solid var(--border-light); border-left: 4px solid var(--accent-blue); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    .ba-box { background: #F7FBFE; border: 1px solid var(--border-subtle); border-left: 4px solid var(--accent-blue); border-radius: var(--radius-md); padding: 20px 22px; margin-bottom: 22px; transition: all 0.25s ease; }
     .ba-box.after-mode { border-left-color: var(--accent-orange); background: #FFFDF8; }
-    .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-    .metric-item { background: #FEF8F1; border: 1px solid rgba(242, 166, 90, 0.35); border-radius: 12px; padding: 16px; }
-    .metric-num { font-size: 1.3rem; font-weight: 700; color: #C87424; }
+    .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .metric-item { background: linear-gradient(145deg, #FFFFFF 0%, #FEF8F1 100%); border: 1px solid rgba(235, 154, 75, 0.32); border-radius: var(--radius-md); padding: 18px; }
+    .metric-num { font-size: 1.4rem; font-weight: 700; color: #C67324; margin-bottom: 2px; }
     .portal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-    .portal-card { text-decoration: none; color: inherit; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-card); transition: transform 0.2s; }
-    .portal-card:hover { transform: translateY(-4px); }
-    @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } .avatar-box { max-width: 200px; margin: 0 auto; } .hero-box { padding: 26px 22px; } }
+    .portal-card { text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 32px; box-shadow: var(--shadow-soft); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .portal-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } .avatar-box { max-width: 210px; margin: 0 auto; } .hero-box { padding: 32px 24px; border-radius: var(--radius-lg); } }
   </style>
 </head>
 <body>
@@ -58,17 +73,17 @@
 
   <main class="container">
     <section class="hero-box">
-      <span class="hero-badge" id="heroBadge">INTERACTIVE PORTFOLIO・跨領域創作與互動設計</span>
-      <h1 id="heroTitle">用影像說故事，用互動延伸體驗</h1>
+      <span class="hero-badge">VISUAL STORYTELLING × INTERACTIVE DESIGN</span>
+      <h1 class="serif-title" id="heroTitle">用影像說故事，用互動延伸體驗</h1>
       <p id="heroSub">涵蓋 2D/3D 動畫、實拍影視與 UI/UX 設計。無對白敘事希望讓不同語言背景的觀眾都能看懂，並透過互動設計讓觀影與瀏覽更有層次。</p>
       <div class="hero-actions">
-        <a href="works.html" class="btn-light" id="goWorksBtn">進入精選作品展演台 →</a>
-        <a href="skills.html" class="btn-ghost" style="background: rgba(255,255,255,0.18); color: #fff; border-color: rgba(255,255,255,0.4);" id="goSkillsBtn">查看核心專長與獲獎</a>
+        <a href="works.html" class="btn-light">進入精選作品展演台 →</a>
+        <a href="skills.html" class="btn-ghost" style="background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.36);">查看核心專長與獲獎</a>
       </div>
     </section>
 
     <section class="panel" id="about">
-      <span class="eyebrow">PERSPECTIVE LENS｜依你想看的面向切換</span>
+      <span class="eyebrow">PERSPECTIVE LENS</span>
       <div class="lens-bar">
         <button type="button" class="btn-ghost active" data-lens="all">全部視角</button>
         <button type="button" class="btn-ghost" data-lens="film">影視與 2D/3D 動畫</button>
@@ -80,22 +95,22 @@
           <span>上傳 images/me.jpg<br>顯示個人照片</span>
         </div>
         <div>
-          <h2 id="lensHeading" style="font-size: 1.5rem; margin-bottom: 10px;">跨媒材敘事：從分鏡、鏡頭節奏到互動體驗</h2>
+          <h2 class="serif-title" id="lensHeading" style="font-size: 1.55rem; margin-bottom: 12px;">跨媒材敘事：從分鏡、鏡頭節奏到互動體驗</h2>
           <p id="lensDesc" style="color: var(--text-secondary);">結合文化創意與數位行銷背景，在實拍短片、Blender 3D 與 2D 動畫、以及 UI/UX 互動設計之間串聯製作流程，讓觀眾在畫面節奏與操作互動中獲得清楚且有溫度的體驗。</p>
         </div>
       </div>
     </section>
 
     <section class="panel" id="ux-process">
-      <span class="eyebrow">UX FLOW &amp; BEFORE / AFTER｜架構動線與迭代對比</span>
-      <h2 style="font-size: 1.45rem; margin-bottom: 6px;">問題、方法、流程圖與改版對比</h2>
+      <span class="eyebrow">UX FLOW &amp; BEFORE / AFTER</span>
+      <h2 class="serif-title" style="font-size: 1.5rem; margin-bottom: 8px;">問題、方法、流程圖與改版對比</h2>
       <p style="color: var(--text-secondary); margin-bottom: 18px;">兒童動畫採用無對白設計，是希望讓各國觀眾都能憑藉畫面與情緒看懂故事；但觀影後孩童常對細節好奇、家長缺少共讀切入點，而單頁式作品集在手機或跨作品看花絮時也容易長捲動與反覆開關彈窗。</p>
 
       <div class="flow-row">
-        <div class="flow-node"><span>STEP 1・入口</span><strong>首頁視角與導覽</strong><p>1 次點擊切換作品或專長頁。</p></div>
-        <div class="flow-node"><span>STEP 2・展演</span><strong>大版面主舞台</strong><p>免開關彈窗，直接切換作品與花絮。</p></div>
-        <div class="flow-node"><span>STEP 3・思考</span><strong>成品／設計雙模式</strong><p>檢視問題、方法與改版對比。</p></div>
-        <div class="flow-node"><span>STEP 4・延伸</span><strong>原型與親子共讀</strong><p>串接互動原型、圖鑑與導讀。</p></div>
+        <div class="flow-node"><span>STEP 01・入口</span><strong>首頁視角與導覽</strong><p style="font-size:0.88rem; color:var(--text-secondary);">1 次點擊切換作品或專長頁。</p></div>
+        <div class="flow-node"><span>STEP 02・展演</span><strong>大版面主舞台</strong><p style="font-size:0.88rem; color:var(--text-secondary);">免開關彈窗，直接切換作品與花絮。</p></div>
+        <div class="flow-node"><span>STEP 03・思考</span><strong>成品／設計雙模式</strong><p style="font-size:0.88rem; color:var(--text-secondary);">檢視問題、方法與改版對比。</p></div>
+        <div class="flow-node"><span>STEP 04・延伸</span><strong>原型與親子共讀</strong><p style="font-size:0.88rem; color:var(--text-secondary);">串接互動原型、圖鑑與導讀。</p></div>
       </div>
       <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 20px;"><strong>Sitemap：</strong>首頁（index.html）→ 精選作品展演台（works.html）＆ 核心專長與獲獎（skills.html）。</p>
 
@@ -109,21 +124,21 @@
       </div>
 
       <div class="metrics-row">
-        <div class="metric-item"><div class="metric-num">-50% 以上</div><strong>切換步驟減少</strong><p>看 3 部作品多圖由約 9 次開關彈窗降為 3～4 次切換。</p></div>
-        <div class="metric-item"><div class="metric-num">1 步直達</div><strong>分頁到達路徑</strong><p>進入網站後 1 次點擊即可前往作品或專長分頁。</p></div>
-        <div class="metric-item"><div class="metric-num">2 輪測試</div><strong>試用回饋微調</strong><p>依試用回饋移除下方選單外框並強化圖片載入。</p></div>
+        <div class="metric-item"><div class="metric-num">-50% 以上</div><strong style="display:block; margin-bottom:4px;">切換步驟減少</strong><p style="font-size:0.86rem; color:var(--text-secondary);">看 3 部作品多圖由約 9 次開關彈窗降為 3～4 次切換。</p></div>
+        <div class="metric-item"><div class="metric-num">1 步直達</div><strong style="display:block; margin-bottom:4px;">分頁到達路徑</strong><p style="font-size:0.86rem; color:var(--text-secondary);">進入網站後 1 次點擊即可前往作品或專長分頁。</p></div>
+        <div class="metric-item"><div class="metric-num">2 輪測試</div><strong style="display:block; margin-bottom:4px;">試用回饋微調</strong><p style="font-size:0.86rem; color:var(--text-secondary);">依試用回饋移除下方選單外框並強化圖片載入。</p></div>
       </div>
     </section>
 
     <section class="portal-grid">
       <a href="works.html" class="portal-card">
         <span class="eyebrow">WORKS STAGE</span>
-        <h3 style="font-size: 1.3rem; margin-bottom: 8px;">精選作品展演台</h3>
+        <h3 class="serif-title" style="font-size: 1.35rem; margin-bottom: 8px;">精選作品展演台 →</h3>
         <p style="color: var(--text-secondary); font-size: 0.92rem;">大版面瀏覽 2D+3D 動畫、UI/UX 網頁、金犢獎作品、微電影與花燈，並切換查看設計思考。</p>
       </a>
       <a href="skills.html" class="portal-card">
         <span class="eyebrow">SKILLS &amp; AWARDS</span>
-        <h3 style="font-size: 1.3rem; margin-bottom: 8px;">核心專長與獲獎經歷</h3>
+        <h3 class="serif-title" style="font-size: 1.35rem; margin-bottom: 8px;">核心專長與獲獎經歷 →</h3>
         <p style="color: var(--text-secondary); font-size: 0.92rem;">查看影視調光、Blender 與 2D 動畫、UI/UX 設計專長、競賽獎項與技術士證照。</p>
       </a>
     </section>
