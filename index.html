@@ -482,6 +482,10 @@
 
     .thumb-cat {
       font-size: 10px;
+      color: #fcd34d;
+    }
+
+    .thumb-cat.regular {
       color: var(--text-secondary);
     }
 
@@ -562,8 +566,8 @@
     <div class="stage-wrapper">
       <div class="stage-card" id="stageCard">
         <div class="stage-badge-bar">
-          <span class="badge" id="stageCategory">2D/3D 混合動畫</span>
-          <span class="badge badge-award" id="stageAward">16:9 ｜ 約 5.5 分鐘</span>
+          <span class="badge" id="stageCategory">微電影創作</span>
+          <span class="badge badge-award" id="stageAward">2025 金犢獎 全球銅獎</span>
         </div>
 
         <button class="stage-nav-btn stage-prev" id="prevBtn" type="button" aria-label="上一件作品">‹</button>
@@ -578,11 +582,11 @@
       <div class="project-meta">
         <span id="projectIndex">PROJECT 01 / 08</span>
         <span>•</span>
-        <span id="projectYear">2026</span>
+        <span id="projectYear">2025</span>
       </div>
 
-      <h1 class="project-title" id="projectTitle">《鯨魚鯨魚！帶我到夢裡》</h1>
-      <div class="project-role" id="projectRole">Whale, Whale! Take Me to My Dreams!｜兒童心理困境與夢境敘事專題</div>
+      <h1 class="project-title" id="projectTitle">《三輪》</h1>
+      <div class="project-role" id="projectRole">擔任職務：導演、攝影、剪輯、調色</div>
 
       <div class="view-tabs" role="tablist">
         <button class="view-tab active" data-view="0" type="button" id="tab0">01 故事與核心</button>
@@ -606,7 +610,7 @@
 
   <section class="dock-section" id="dockSection">
     <div class="dock-header">
-      <span>視覺縮圖導覽列（免開關彈窗即可切換 8 件跨領域作品）</span>
+      <span>視覺縮圖導覽列（獲獎代表作優先排列，免開關彈窗即可連續檢視）</span>
       <span>游標移入主舞台專注觀看時，縮圖列自動淡化</span>
     </div>
     <div class="thumb-strip" id="thumbStrip"></div>
@@ -644,7 +648,144 @@
     const projects = [
       {
         id: "01",
+        year: "2025",
+        isAward: true,
+        category: "微電影創作",
+        award: "2025 金犢獎 全球銅獎",
+        title: "《三輪》",
+        role: "擔任職務：導演、攝影、剪輯、調色",
+        link: "https://drive.google.com/file/d/1I7akf2uFyNBE7LXLDcJO3HpRamhgrB5j/view?usp=sharing",
+        linkLabel: "▶ 觀看《三輪》完整影片 ↗",
+        tools: ["LOG 格式拍攝", "懷舊色調與照片褪色設計", "四個三拍節奏剪輯", "DaVinci Resolve"],
+        views: [
+          {
+            label: "創作緣起與核心",
+            img: "./images/tricycle-main.jpg",
+            code: "TRICYCLE // GLOBAL BRONZE AWARD",
+            desc: "隨著年紀漸長，我們逐漸追求自己的目標，卻也在無形中疏遠了對父母的關心。每當看見街上親子間的互動，總讓我想起童年與父母相處的時光。《三輪》以三輪車模型為情感載體，喚起與父親的回憶，也促使我踏上尋找過往記憶的旅程，重新連結這段深藏心底的親情。"
+          },
+          {
+            label: "LOG 原片與懷舊調色對照",
+            img: "./images/tricycle-board.jpg",
+            baseImg: "./images/tricycle-main.jpg",
+            compare: true,
+            code: "TRICYCLE // LOG & COLOR",
+            desc: "左右拖曳拉桿比對 LOG 原始灰片與後製懷舊色調、照片褪色的視覺設計，感受膠片電影感與記憶溫度。"
+          },
+          {
+            label: "畫面美學與三拍節奏",
+            img: "./images/tricycle-bts.jpg",
+            code: "TRICYCLE // RHYTHM & AESTHETICS",
+            desc: "採用 LOG 格式拍攝並融入懷舊褪色質感；畫面精準對上音樂「四個三拍」節奏的拍點，讓鏡頭切換與旋律做出節奏律動，象徵記憶的流逝與情感的珍貴，引發觀眾深層共鳴。"
+          }
+        ]
+      },
+      {
+        id: "02",
         year: "2026",
+        isAward: true,
+        category: "商業廣告製作",
+        award: "2026 金犢獎 優勝",
+        title: "《最近的距離》",
+        role: "擔任職務：副導演、攝影",
+        link: "https://drive.google.com/file/d/1XMrhWdDy4dLxJLVjqpPZUIoYE9F_uikP/view?usp=drive_link",
+        linkLabel: "▶ 觀看《最近的距離》完整影片 ↗",
+        tools: ["副導演現場調度", "廣告攝影", "反轉敘事結構"],
+        views: [
+          {
+            label: "創作理念與反轉結構",
+            img: "./images/distance-main.jpg",
+            code: "DISTANCE // 2026 WINNER",
+            desc: "本件廣告以「最近的距離」作為發想。劇情以青年男女的曖昧開場，緊接著進入柔道競技的反轉，意在尋找陌生男女第一次面對面接觸、15 公分距離內的最合理情境。"
+          },
+          {
+            label: "曖昧構圖與競技張力對照",
+            img: "./images/distance-light.jpg",
+            baseImg: "./images/distance-main.jpg",
+            compare: true,
+            code: "DISTANCE // CONTRAST",
+            desc: "拖曳拉桿對比柔美曖昧景別與柔道近身對峙的動態攝影張力。"
+          },
+          {
+            label: "品牌精神與情感連結",
+            img: "./images/distance-bts.jpg",
+            code: "DISTANCE // BRAND MESSAGE",
+            desc: "除了 15 公分的近距離對峙之外，點出還有比這更靠近的可能——透過映客直播找到同頻共振的 Ta，體現美好就在身邊。"
+          }
+        ]
+      },
+      {
+        id: "03",
+        year: "2024",
+        isAward: true,
+        category: "品牌吉祥物與企劃",
+        award: "2024 夯運動黑客松 全國首獎",
+        title: "高雄運動城市品牌與吉祥物設計",
+        role: "擔任職務：企劃構想、角色以及周邊設計",
+        link: "https://www.instagram.com/yc_v_24/",
+        linkLabel: "前往 IG @yc_v_24 查看設計紀錄 ↗",
+        tools: ["吉祥物角色設計", "標準字設計", "周邊商品規劃", "情景劇簡報提案"],
+        views: [
+          {
+            label: "企劃構想與在地連結",
+            img: "./images/hackathon-main.jpg",
+            code: "HACKATHON // NATIONAL 1ST PLACE",
+            desc: "針對主題城市品牌，希望吉祥物能夠與高雄有更多的連結，並與台灣特色相關，因此自行設計了原創吉祥物與標準字（由我負責吉祥物設計），在老師與同學的建議協作下奪得全國首獎。"
+          },
+          {
+            label: "草圖構想到完稿對照",
+            img: "./images/hackathon-sketch.jpg",
+            baseImg: "./images/hackathon-main.jpg",
+            compare: true,
+            code: "HACKATHON // IP DESIGN",
+            desc: "拖曳檢視吉祥物角色造型草圖、標準字結構與最終完整色彩應用設計。"
+          },
+          {
+            label: "情景劇提案與團隊學習",
+            img: "./images/hackathon-bts.jpg",
+            code: "HACKATHON // PITCH & TEAMWORK",
+            desc: "簡報提案時為了展現運動的活力，特別融入情景劇演繹，展現團隊鮮明特色；過程中也向組員學習企劃撰寫與跨領域合作經驗。"
+          }
+        ]
+      },
+      {
+        id: "04",
+        year: "2025",
+        isAward: true,
+        category: "影像表演與製作",
+        award: "2025 青春有影 百大精選獎",
+        title: "《青春巴斯塔》",
+        role: "擔任職務：主要演員",
+        link: "",
+        linkLabel: "⏳ 作品連結還沒上傳，敬請期待",
+        tools: ["鏡頭表演", "攝影機走位與景別理解", "情緒張力詮釋"],
+        views: [
+          {
+            label: "跨領域的表演思考",
+            img: "./images/pasta-main.jpg",
+            code: "PASTA // TOP 100 SELECTION",
+            desc: "表演不僅是情緒的釋放，更是對鏡頭語言的精準配合。參與本片的過程中，我運用自身幕後的攝影底蘊，去理解攝影機的走位與景別，使我的表演能更貼合畫面的張力需求。"
+          },
+          {
+            label: "排練走位與鏡頭景別對照",
+            img: "./images/pasta-mood.jpg",
+            baseImg: "./images/pasta-main.jpg",
+            compare: true,
+            code: "PASTA // CAMERA & ACTING",
+            desc: "拖曳對照現場排練走位與實際攝影機景別構圖下的演員肢體與視線配合。"
+          },
+          {
+            label: "從幕後到幕前的創作意義",
+            img: "./images/pasta-bts.jpg",
+            code: "PASTA // CREATIVE MEANING",
+            desc: "從幕後走到幕前並獲得肯定，讓我更懂情緒的表達；未來在執導拍片時，我也能夠更好地幫助演員進入正確的情緒狀態。"
+          }
+        ]
+      },
+      {
+        id: "05",
+        year: "2026",
+        isAward: false,
         category: "2D/3D 混合動畫",
         award: "16:9 ｜ 約 5.5 分鐘",
         title: "《鯨魚鯨魚！帶我到夢裡》",
@@ -676,87 +817,22 @@
         ]
       },
       {
-        id: "02",
+        id: "06",
         year: "2025",
-        category: "微電影創作",
-        award: "金犢獎 全球銅獎",
-        title: "《三輪》",
-        role: "擔任職務：導演、攝影、剪輯、調色",
-        link: "https://drive.google.com/file/d/1I7akf2uFyNBE7LXLDcJO3HpRamhgrB5j/view?usp=sharing",
-        linkLabel: "▶ 觀看《三輪》完整影片 ↗",
-        tools: ["LOG 格式拍攝", "DaVinci Resolve 懷舊調色", "四個三拍節奏剪輯"],
-        views: [
-          {
-            label: "創作緣起與核心",
-            img: "./images/tricycle-main.jpg",
-            code: "TRICYCLE // FILM STILL",
-            desc: "隨著年紀漸長，我們在追求目標時無形中疏遠了對父母的關心。《三輪》以三輪車模型為情感載體，喚起與父親的童年回憶，踏上尋找過往記憶的旅程，重新連結深藏心底的親情。"
-          },
-          {
-            label: "LOG 原片與懷舊調色對照",
-            img: "./images/tricycle-board.jpg",
-            baseImg: "./images/tricycle-main.jpg",
-            compare: true,
-            code: "TRICYCLE // LOG & COLOR",
-            desc: "左右拖曳拉桿比對 LOG 原始灰片與後製懷舊色調、照片褪色視覺設計的差異，感受膠片般的記憶質感。"
-          },
-          {
-            label: "音樂節拍與剪輯美學",
-            img: "./images/tricycle-bts.jpg",
-            code: "TRICYCLE // RHYTHM EDIT",
-            desc: "畫面精準對上音樂「四個三拍」節奏的拍點，讓鏡頭切換與旋律形成呼應，象徵記憶的流逝與情感的珍貴，引發觀眾深層共鳴。"
-          }
-        ]
-      },
-      {
-        id: "03",
-        year: "2026",
-        category: "商業廣告製作",
-        award: "2026 金犢獎 優勝",
-        title: "《最近的距離》",
-        role: "擔任職務：副導演、攝影",
-        link: "https://drive.google.com/file/d/1XMrhWdDy4dLxJLVjqpPZUIoYE9F_uikP/view?usp=drive_link",
-        linkLabel: "▶ 觀看《最近的距離》完整影片 ↗",
-        tools: ["副導演現場調度", "廣告攝影", "節奏反轉敘事"],
-        views: [
-          {
-            label: "廣告創意與反轉",
-            img: "./images/distance-main.jpg",
-            code: "DISTANCE // COMMERCIAL",
-            desc: "劇情以青年男女的曖昧氛圍開場，緊接著進入柔道競技的戲劇性反轉，尋找陌生男女第一次面對面接觸、15 公分距離內最合理的情境。"
-          },
-          {
-            label: "曖昧構圖與競技張力對照",
-            img: "./images/distance-light.jpg",
-            baseImg: "./images/distance-main.jpg",
-            compare: true,
-            code: "DISTANCE // CONTRAST",
-            desc: "拖曳拉桿對比柔美曖昧景別與柔道近身對峙的動態攝影張力。"
-          },
-          {
-            label: "品牌核心連結",
-            img: "./images/distance-bts.jpg",
-            code: "DISTANCE // BRAND MESSAGE",
-            desc: "在 15 公分的物理接觸之外，進一步點出透過映客直播找到同頻共振的 Ta，體現美好就在身邊的品牌精神。"
-          }
-        ]
-      },
-      {
-        id: "04",
-        year: "2025",
+        isAward: false,
         category: "品牌微電影美術",
-        award: "麥味登微電影創作",
+        award: "2025 麥味登微電影創作",
         title: "《心的開始》",
-        role: "擔任職務：美術設計",
+        role: "擔任職務：美術",
         link: "https://drive.google.com/file/d/1bBbcpflmVPygPDDbdkdTk8lnnEd4WMnF/view?usp=drive_link",
         linkLabel: "▶ 觀看《心的開始》完整影片 ↗",
-        tools: ["空間美術陳設", "多視角視覺氛圍", "真實故事改編"],
+        tools: ["空間美術陳設", "多視角劇情氛圍", "真實故事改編"],
         views: [
           {
             label: "創作理念與劇情",
             img: "./images/heart-main.jpg",
             code: "MY WARM DAY // ART DIRECTION",
-            desc: "真實故事改編，敘述一段在麥味登開始的溫暖故事。以電影劇情方式呈現多視角開展，帶出有限空間內蘊含的無限情感樣態，呼應 My Warm Day 主題。"
+            desc: "本作品為真實故事改編，敘述一段在麥味登開始的溫暖故事。本片以電影劇情方式呈現多視角劇情開展，並帶出麥味登有限空間內蘊含無限的情感樣態，搭配主角自我解鎖的內在轉變，突顯 My Warm Day 的競賽主題。"
           },
           {
             label: "空間陳設前後對照",
@@ -767,7 +843,7 @@
             desc: "拖曳對照日常早餐店場景與配合角色內在轉變調整後的美術陳設與光影氛圍。"
           },
           {
-            label: "主角內在轉變與視覺",
+            label: "有限空間的情感樣態",
             img: "./images/heart-bts.jpg",
             code: "MY WARM DAY // VISUAL STORY",
             desc: "透過道具細節與空間色調層次，襯托主角自我解鎖的內在轉變過程。"
@@ -775,86 +851,21 @@
         ]
       },
       {
-        id: "05",
-        year: "2025",
-        category: "影像表演與製作",
-        award: "青春有影 百大精選獎",
-        title: "《青春巴斯塔》",
-        role: "擔任職務：主要演員",
-        link: "",
-        linkLabel: "⏳ 影片整理上傳中，敬請期待",
-        tools: ["鏡頭表演", "攝影走位理解", "情緒張力詮釋"],
-        views: [
-          {
-            label: "跨領域表演思考",
-            img: "./images/pasta-main.jpg",
-            code: "PASTA // ACTING STILL",
-            desc: "表演不僅是情緒的釋放，更是對鏡頭語言的精準配合。參與本片時，我運用自身幕後的攝影底蘊去理解攝影機的走位與景別，使表演能更貼合畫面的張力需求。"
-          },
-          {
-            label: "排練走位與鏡頭景別對照",
-            img: "./images/pasta-mood.jpg",
-            baseImg: "./images/pasta-main.jpg",
-            compare: true,
-            code: "PASTA // CAMERA & ACTING",
-            desc: "拖曳對照現場排練走位與實際攝影機景別構圖下的演員肢體與視線配合。"
-          },
-          {
-            label: "從幕後到幕前的創作意義",
-            img: "./images/pasta-bts.jpg",
-            code: "PASTA // REFLECTION",
-            desc: "從幕後走到幕前並獲得百大精選獎肯定，讓我更懂情緒的表達；未來在執導拍片時，也能夠更好地幫助演員進入正確的情緒狀態。"
-          }
-        ]
-      },
-      {
-        id: "06",
-        year: "2024",
-        category: "品牌吉祥物與企劃",
-        award: "2024 夯運動黑客松 全國首獎",
-        title: "高雄運動城市品牌與吉祥物設計",
-        role: "擔任職務：企劃構想、吉祥物與周邊／標準字設計",
-        link: "https://www.instagram.com/yc_v_24/",
-        linkLabel: "前往 IG @yc_v_24 查看設計紀錄 ↗",
-        tools: ["角色 IP 設計", "標準字設計", "周邊商品規劃", "情景劇提案"],
-        views: [
-          {
-            label: "企劃構想與角色設計",
-            img: "./images/hackathon-main.jpg",
-            code: "HACKATHON // 1ST PLACE",
-            desc: "針對高雄運動城市品牌主題，設計兼具高雄在地連結與台灣特色的原創吉祥物、標準字與周邊商品，整合團隊企劃架構並於決賽奪得全國首獎。"
-          },
-          {
-            label: "草圖構想到完稿對照",
-            img: "./images/hackathon-sketch.jpg",
-            baseImg: "./images/hackathon-main.jpg",
-            compare: true,
-            code: "HACKATHON // IP DESIGN",
-            desc: "拖曳檢視吉祥物角色造型草圖、標準字結構與最終完整色彩應用設計。"
-          },
-          {
-            label: "情景劇簡報與團隊協作",
-            img: "./images/hackathon-bts.jpg",
-            code: "HACKATHON // PITCH SHOW",
-            desc: "為展現運動主題的活力，簡報提案特別融入情景劇演繹，在老師與組員的腦力激盪下展現鮮明特色並獲得評審肯定。"
-          }
-        ]
-      },
-      {
         id: "07",
         year: "2023",
+        isAward: false,
         category: "微電影攝影起點",
-        award: "2023 大和影展 入選作品",
+        award: "2023 大和影展 參展作品",
         title: "《希望的種子》",
         role: "擔任職務：攝影",
         link: "https://www.instagram.com/yc_v_24/",
         linkLabel: "前往 IG @yc_v_24 查看紀錄 ↗",
-        tools: ["實拍掌鏡", "基礎構圖與光影", "微電影製作"],
+        tools: ["實拍掌鏡", "基礎構圖與光影", "微電影初體驗"],
         views: [
           {
-            label: "創作起點與攝影實踐",
+            label: "第一次接觸微電影拍攝",
             img: "./images/seed-main.jpg",
-            code: "SEED // CINEMATOGRAPHY",
+            code: "SEED // 2023 DAIWA FILM",
             desc: "第一次正式接觸微電影拍攝並擔任攝影職務，從鏡位選擇、景別安排到現場光線捕捉，奠定後續影像創作與導演思維的重要基礎。"
           },
           {
@@ -866,16 +877,17 @@
             desc: "拖曳比對拍攝前規劃的取景構圖與實際現場拍攝畫面。"
           },
           {
-            label: "拍攝現場紀錄",
+            label: "拍攝現場與成長軌跡",
             img: "./images/seed-bts.jpg",
             code: "SEED // ON SET",
-            desc: "累積首次劇組協作與現場掌鏡經驗，開啟跨足劇情短片、商業廣告與 2D/3D 動畫的創作歷程。"
+            desc: "累積首次劇組協作與現場掌鏡經驗，開啟後來跨足獲獎短片、商業廣告與 2D/3D 動畫的創作歷程。"
           }
         ]
       },
       {
         id: "08",
         year: "2026",
+        isAward: false,
         category: "互動介面研究原型",
         award: "碩士研究計畫原型",
         title: "《獨立遊戲展示網頁 A/B 研究原型》",
@@ -945,7 +957,6 @@
       document.getElementById("projectRole").textContent = p.role;
       document.getElementById("projectDesc").textContent = v.desc;
 
-      // 動態更新分頁按鈕文字
       document.getElementById("tab0").textContent = `01 ${p.views[0].label}`;
       document.getElementById("tab1").textContent = `02 視覺對照拉桿`;
       document.getElementById("tab2").textContent = `03 ${p.views[2].label}`;
@@ -993,7 +1004,7 @@
             <img src="${p.views[0].img}" alt="${p.title}" onerror="this.outerHTML='<div class=\\'thumb-mini-placeholder\\'>${p.id} · ${p.category.slice(0,4)}</div>'" />
           </div>
           <div class="thumb-title">${p.title}</div>
-          <div class="thumb-cat">${p.award}</div>
+          <div class="thumb-cat ${p.isAward ? '' : 'regular'}">${p.isAward ? '🏆 ' + p.award : p.award}</div>
         </div>
       `).join("");
 
