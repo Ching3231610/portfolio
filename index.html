@@ -520,3 +520,676 @@
       font-size: 11px;
       font-weight: 700;
       color: var(--accent-cyan);
+      background: linear-gradient(135deg, #171c26, #0e1117);
+    }
+
+    .thumb-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .thumb-cat {
+      font-size: 10px;
+      color: #fcd34d;
+    }
+
+    .thumb-cat.regular {
+      color: var(--text-secondary);
+    }
+
+    .about-drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .about-drawer.open { display: flex; }
+
+    .about-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-active);
+      border-radius: 18px;
+      max-width: 640px;
+      width: 100%;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+    }
+
+    .about-box h2 { font-size: 20px; }
+
+    .about-box p {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #d0d5dd;
+    }
+
+    .cert-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cert-badge {
+      font-size: 11.5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-name">劉予晴 LIU, YU-CHING</div>
+      <div class="brand-sub">INTERACTIVE MEDIA · 2D/3D ANIMATION · FILMMAKING · VISUAL DESIGN</div>
+    </div>
+
+    <div class="header-controls">
+      <a class="pill-btn" href="./ab-test.html">A/B 實驗原型</a>
+      <button class="pill-btn active-mode" id="smartDimBtn" type="button">視覺降噪：自動</button>
+      <button class="pill-btn" id="openAboutBtn" type="button">關於、證照與聯絡</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage-wrapper">
+      <div class="stage-card" id="stageCard">
+        <div class="stage-badge-bar">
+          <span class="badge" id="stageCategory">微電影創作</span>
+          <span class="badge badge-award" id="stageAward">2025 金犢獎 全球銅獎</span>
+        </div>
+
+        <button class="stage-nav-btn stage-prev" id="prevBtn" type="button" aria-label="上一件作品">‹</button>
+        <button class="stage-nav-btn stage-next" id="nextBtn" type="button" aria-label="下一件作品">›</button>
+
+        <div class="stage-media" id="stageMedia"></div>
+        <div class="compare-handle" id="compareHandle">⇄</div>
+      </div>
+
+      <div class="multi-photo-bar" id="multiPhotoBar">
+        <div class="photo-pills" id="photoPills"></div>
+        <span class="photo-counter" id="photoCounter">照片 1 / 6</span>
+      </div>
+    </div>
+
+    <section class="info-panel">
+      <div class="project-meta">
+        <span id="projectIndex">PROJECT 01 / 07</span>
+        <span>•</span>
+        <span id="projectYear">2025</span>
+      </div>
+
+      <h1 class="project-title" id="projectTitle">《三輪》</h1>
+      <div class="project-role" id="projectRole">擔任職務：導演、攝影、剪輯、調色</div>
+
+      <div class="view-tabs" role="tablist">
+        <button class="view-tab active" data-view="0" type="button" id="tab0">01 故事與核心</button>
+        <button class="view-tab" data-view="1" type="button" id="tab1">02 視覺對照拉桿</button>
+        <button class="view-tab" data-view="2" type="button" id="tab2">03 製作與創作脈絡</button>
+      </div>
+
+      <p class="project-desc" id="projectDesc"></p>
+
+      <div class="tools-list" id="toolsList"></div>
+
+      <div class="action-row" id="actionRow"></div>
+
+      <div class="shortcut-hint">
+        <span><kbd>←</kbd> <kbd>→</kbd> 切換作品</span>
+        <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 頁內切換分頁</span>
+        <span>停留舞台 1.5 秒自動降低下方縮圖干擾</span>
+      </div>
+    </section>
+  </main>
+
+  <section class="dock-section" id="dockSection">
+    <div class="dock-header">
+      <span>視覺縮圖導覽列（獲獎代表作優先排列，免開關彈窗即可連續檢視）</span>
+      <span>游標移入主舞台專注觀看時，縮圖列自動淡化</span>
+    </div>
+    <div class="thumb-strip" id="thumbStrip"></div>
+  </section>
+
+  <div class="about-drawer" id="aboutDrawer">
+    <div class="about-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>劉予晴 LIU, YU-CHING</h2>
+        <button class="pill-btn" id="closeAboutBtn" type="button">關閉 ✕</button>
+      </div>
+      <p>
+        國立聯合大學文化創意與數位行銷學系，橫跨實拍影視（FX30、A7CII、DaVinci Resolve）、2D/3D 動畫（Procreate、Blender、DaVinci Resolve）、品牌吉祥物企劃與互動網頁設計（Photoshop、Illustrator、InDesign、Dreamweaver、GitHub、Figma）、遊戲設計（Unity）。
+      </p>
+      <div>
+        <div style="font-size:12px; color:#98a2b3; margin-bottom:8px;">技術士與專業證照：</div>
+        <div class="cert-badges">
+          <span class="cert-badge">🏅 印前製程 乙級技術士</span>
+          <span class="cert-badge">🏅 印前製程 丙級技術士</span>
+          <span class="cert-badge">🏅 網頁設計 丙級技術士</span>
+          <span class="cert-badge">🏅 TQC+ Photoshop 影像編輯製作</span>
+          <span class="cert-badge">🏅 TQC+ Illustrator 電腦圖像編輯製作</span>
+          <span class="cert-badge">🏅 Google Analytics</span>
+        </div>
+      </div>
+      <p>
+        <strong>網頁介面設計說明：</strong>本作品集採用「頁內即時展演＋底部縮圖導覽」，減少反覆開關彈跳視窗的操作打斷，並加入停留自動淡化縮圖的視覺降噪設計，兼顧找資料效率與視覺專注度。
+      </p>
+      <div class="contact-links">
+        <a class="pill-btn active-mode" href="mailto:chingcandy24@gmail.com">✉ chingcandy24@gmail.com</a>
+        <a class="pill-btn" href="https://www.instagram.com/yc_v_24/" target="_blank" rel="noopener noreferrer">📷 Instagram @yc_v_24</a>
+        <a class="pill-btn" href="./ab-test.html">🧪 開啟 A/B 實驗原型</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const projects = [
+      {
+        id: "01",
+        year: "2025",
+        isAward: true,
+        category: "微電影創作",
+        award: "2025 金犢獎 全球銅獎",
+        title: "《三輪》",
+        role: "擔任職務：導演、攝影、剪輯、調色",
+        link: "https://drive.google.com/file/d/1I7akf2uFyNBE7LXLDcJO3HpRamhgrB5j/view?usp=sharing",
+        linkLabel: "▶ 觀看《三輪》完整影片 ↗",
+        tools: ["LOG 格式拍攝", "Planar Tracker", "四個三拍節奏剪輯", "FX30", "DaVinci Resolve"],
+        views: [
+          {
+            label: "創作緣起與核心",
+            code: "TRICYCLE // GLOBAL BRONZE AWARD",
+            gallery: [
+              { label: "劇照 01", img: "./images/hero-2.jpg" },
+              { label: "劇照 02", img: "./images/sanlun.jpg" },
+              { label: "劇照 03", img: "./images/sanlun1.jpg" },
+              { label: "劇照 04", img: "./images/sanlun2.jpg" },
+              { label: "劇照 05", img: "./images/sanlun3.jpg" },
+              { label: "劇照 06", img: "./images/sanlun4.jpg" }
+            ],
+            desc: "隨著年紀漸長，我們逐漸追求自己的目標，卻也在無形中疏遠了對父母的關心。每當看見街上親子間的互動，總讓我想起童年與父母相處的時光。《三輪》以三輪車模型為情感載體，喚起與父親的回憶，也促使我踏上尋找過往記憶的旅程，重新連結這段深藏心底的親情。"
+          },
+          {
+            label: "LOG 原片與懷舊調色對照",
+            compare: true,
+            code: "TRICYCLE // LOG & COLOR",
+            gallery: [
+              { label: "成片調色", img: "./images/hero-2.jpg" },
+              { label: "LOG 灰片", img: "./images/hero-2-1.jpg" },
+              { label: "Planar Tracker", img: "./images/sanlun5-1.jpg" },
+              { label: "實拍畫面", img: "./images/sanlun5.jpg" }
+            ],
+            desc: "左右拖曳拉桿比對 LOG 原始灰片與後製懷舊色調、Planar Tracker 追蹤卡片的四角透視。"
+          },
+          {
+            label: "畫面美學與三拍節奏",
+            code: "TRICYCLE // RHYTHM & AESTHETICS",
+            gallery: [
+              { label: "拍攝花絮 01", img: "./images/sanlun3.jpg" },
+              { label: "拍攝花絮 02", img: "./images/sanlun4.jpg" }
+            ],
+            desc: "採用 LOG 格式拍攝並融入懷舊褪色質感；畫面精準對上音樂「四個三拍」節奏的拍點，讓鏡頭切換與旋律做出節奏律動，象徵記憶的流逝與情感的珍貴，引發觀眾深層共鳴。"
+          }
+        ]
+      },
+      {
+        id: "02",
+        year: "2026",
+        isAward: true,
+        category: "商業廣告製作",
+        award: "2026 金犢獎 優勝",
+        title: "《最近的距離》",
+        role: "擔任職務：副導演、攝影",
+        link: "https://drive.google.com/file/d/1XMrhWdDy4dLxJLVjqpPZUIoYE9F_uikP/view?usp=drive_link",
+        linkLabel: "▶ 觀看《最近的距離》完整影片 ↗",
+        tools: ["副導演現場調度", "廣告攝影", "反轉敘事結構"],
+        views: [
+          {
+            label: "創作理念與反轉結構",
+            code: "DISTANCE // 2026 WINNER",
+            gallery: [
+              { label: "曖昧開場", img: "./images/distance-4.jpg" },
+              { label: "柔道反轉", img: "./images/distance-5.jpg" },
+              { label: "15公分瞬間", img: "./images/distance-1.jpg" }
+            ],
+            desc: "本件廣告以「最近的距離」作為發想。劇情以青年男女的曖昧開場，緊接著進入柔道競技的反轉，尋找陌生男女第一次面對面接觸、15 公分距離內的最合理情境；更點出透過映客直播找到同頻共振的 Ta，體現美好就在身邊。"
+          },
+          {
+            label: "曖昧反轉柔道對峙",
+            compare: true,
+            code: "DISTANCE // CONTRAST",
+            gallery: [
+              { label: "柔道對峙", img: "./images/distance-5.jpg" },
+              { label: "曖昧反轉", img: "./images/distance-2.jpg" }
+            ],
+            desc: "拖曳拉桿對比曖昧反轉柔道對峙的動態攝影張力。"
+          }
+        ]
+      },
+      {
+        id: "03",
+        year: "2024",
+        isAward: true,
+        category: "品牌吉祥物與企劃",
+        award: "2024 夯運動黑客松 全國首獎",
+        title: "高雄運動城市品牌與吉祥物設計",
+        role: "擔任職務：企劃構想、角色以及周邊設計",
+        link: "",
+        linkLabel: "🏆 2024 夯運動黑客松 全國首獎",
+        tools: ["吉祥物角色設計", "標準字設計", "策略", "簡報提案"],
+        views: [
+          {
+            label: "企劃構想與在地連結",
+            code: "HACKATHON // NATIONAL 1ST PLACE",
+            gallery: [
+              { label: "吉祥物主視覺", img: "./images/hackathon-5.jpg" },
+              { label: "標準字設計", img: "./images/hackathon-4.jpg" },
+              { label: "策略 01", img: "./images/hackathon-6.jpg" },
+              { label: "策略 02", img: "./images/hackathon-7.jpg" },
+              { label: "策略 03", img: "./images/hackathon-8.jpg" },
+              { label: "策略 04", img: "./images/hackathon-9.jpg" },
+              { label: "策略 05", img: "./images/hackathon-10.jpg" },
+              { label: "策略 06", img: "./images/hackathon-11.jpg" }
+            ],
+            desc: "針對主題城市品牌，希望吉祥物能夠與高雄有更多的連結，並與台灣特色相關，因此自行設計了原創吉祥物與標準字（由我負責吉祥物設計），在老師與同學的建議協作下奪得全國首獎。"
+          },
+          {
+            label: "草圖構想到完稿對照",
+            compare: true,
+            code: "HACKATHON // IP DESIGN",
+            gallery: [
+              { label: "完稿設定", img: "./images/hackathon-5.jpg" },
+              { label: "初期草圖", img: "./images/hackathon-12.jpg" }
+            ],
+            desc: "拖曳檢視吉祥物角色造型草圖、標準字結構與最終完整色彩應用設計。"
+          },
+          {
+            label: "情景劇提案與團隊學習",
+            code: "HACKATHON // PITCH & TEAMWORK",
+            gallery: [
+              { label: "簡報提案", img: "./images/hackathon-3.jpg" },
+              { label: "團隊合照", img: "./images/hackathon-1.jpg" }
+            ],
+            desc: "簡報提案時為了展現運動的活力，特別融入情景劇演繹，展現團隊鮮明特色；過程中也向組員學習企劃撰寫與跨領域合作經驗。"
+          }
+        ]
+      },
+      {
+        id: "04",
+        year: "2025",
+        isAward: true,
+        category: "影像表演與製作",
+        award: "2025 青春有影 百大精選獎",
+        title: "《青春巴斯塔》",
+        role: "擔任職務：演員（飾 KIKI）",
+        link: "",
+        linkLabel: "⏳ 作品連結還沒上傳，敬請期待",
+        tools: ["鏡頭表演", "攝影機走位與景別理解", "情緒張力詮釋"],
+        views: [
+          {
+            label: "跨領域的表演思考",
+            code: "PASTA // TOP 100 SELECTION",
+            gallery: [
+              { label: "演出劇照 01", img: "./images/hero-1.jpg" },
+              { label: "演出劇照 02", img: "./images/hero-5.jpg" }
+            ],
+            desc: "表演不僅是情緒的釋放，更是對鏡頭語言的精準配合。參與本片的過程中，我運用自身幕後的攝影底蘊，去理解攝影機的走位與景別，使我的表演能更貼合畫面的張力需求。"
+          },
+          {
+            label: "從幕後到幕前的創作意義",
+            code: "PASTA // CREATIVE MEANING",
+            gallery: [
+              { label: "情緒特寫", img: "./images/hero-3.jpg" },
+              { label: "中景鏡頭", img: "./images/hero-2.jpg" }
+            ],
+            desc: "從幕後走到幕前並獲得肯定，讓我更理解情緒如何被接收與共鳴；未來在創作時，我希望讓觀眾與使用者更容易走進角色的情緒世界，在觀看當下產生真實的觸動。"
+          }
+        ]
+      },
+      {
+        id: "05",
+        year: "2026",
+        isAward: false,
+        category: "2D/3D 混合動畫",
+        award: "16:9 ｜ 約 5.5 分鐘",
+        title: "《鯨魚鯨魚！帶我到夢裡》",
+        role: "Whale, Whale! Take Me to My Dreams!｜兒童心理困境與夢境敘事專題",
+        link: "https://drive.google.com/file/d/1d_6M9ohQRzr4yd8mMA1oGAdUfX_z7yeY/view?usp=sharing",
+        linkLabel: "▶ 觀看《鯨魚鯨魚！帶我到夢裡》完整影片 ↗",
+        tools: ["Procreate", "Procreate Dreams", "Blender", "DaVinci Resolve", "Adobe Firefly"],
+        views: [
+          {
+            label: "故事摘要與核心",
+            code: "WHALE // STORY & THEME",
+            gallery: [
+              { label: "標準字 01", img: "./images/whale-3d-8.jpg" },
+              { label: "3D建模 02", img: "./images/whale-3d-9.jpg" },
+              { label: "2D建模 03", img: "./images/whale-3d-10.jpg" },
+              { label: "UV貼圖 04", img: "./images/whale-3d-13.jpg" }
+            ],
+            desc: "以兒童心理困境為核心，探討同儕交際與家庭期望壓力。透過藍鯨的夢境旅程具象化恐懼、愧疚與誤解，結合 2D 與 3D 動畫切換描繪現實與夢境，引導家長與教師理解孩子不易表達的情感。"
+          },
+          {
+            label: "2D 手繪與 3D 場景對照",
+            compare: true,
+            code: "WHALE // 2D & 3D BLEND",
+            gallery: [
+              { label: "Blender 3D", img: "./images/whale-3d-6.jpg" },
+              { label: "Procreate 2D", img: "./images/whale-3d-14.jpg" }
+            ],
+            desc: "左右拖曳舞台中央拉桿，對照 Procreate / Procreate Dreams 的 2D 角色表現與 Blender 3D 空間光影渲染，呈現現實與夢境之間的風格轉換。"
+          },
+          {
+            label: "標準字發想",
+            code: "WHALE // TITLE & LETTERING",
+            gallery: [
+              { label: "標準字設計", img: "./images/whale-3d-14.png" },
+              { label: "小學生手寫體", img: "./images/whale-3d-15.jpg" }
+            ],
+            desc: "實際邀請小學生親筆寫下《鯨魚鯨魚！帶我到夢裡》，再以此童趣筆觸重新轉化設計成片名標準字。"
+          }
+        ]
+      },
+      {
+        id: "06",
+        year: "2023",
+        isAward: false,
+        category: "微電影攝影起點",
+        award: "2023 大和影展 參展作品",
+        title: "《希望的種子》",
+        role: "擔任職務：攝影",
+        link: "",
+        linkLabel: "🎬 2023 大和影展參展作品",
+        tools: ["實拍掌鏡", "基礎構圖與光影", "微電影初體驗"],
+        views: [
+          {
+            label: "第一次接觸微電影拍攝",
+            code: "SEED // 2023 DAIWA FILM",
+            gallery: [
+              { label: "攝影劇照 01", img: "./images/seed-1.jpg" },
+              { label: "攝影劇照 02", img: "./images/seed-2.jpg" }
+            ],
+            desc: "第一次正式接觸微電影拍攝並擔任攝影職務，從鏡位選擇、景別安排到現場光線捕捉，累積首次劇組協作與現場掌鏡經驗，開啟後來跨足獲獎短片、商業廣告與 2D/3D 動畫的創作歷程。"
+          }
+        ]
+      },
+      {
+        id: "07",
+        year: "2026",
+        isAward: false,
+        category: "互動介面研究原型",
+        award: "碩士研究計畫原型",
+        title: "《獨立遊戲展示網頁 A/B 研究原型》",
+        role: "擔任職務：互動架構設計、HTML/CSS/JS 前端實作",
+        link: "./ab-test.html",
+        linkLabel: "🧪 開啟 A/B 實驗互動原型 ↗",
+        tools: ["HTML5", "CSS3", "JavaScript", "UI/UX 測試"],
+        views: [
+          {
+            label: "頁內展演設計研究",
+            code: "INDIE GAME // IN-PAGE STAGE",
+            gallery: [
+              { label: "原型畫面 01", img: "./images/ux-1.jpg" },
+              { label: "原型畫面 02", img: "./images/ux-2.jpg" }
+            ],
+            desc: "比較「純文字＋彈跳視窗」與「頁內即時展演台＋縮圖導覽」在找資料速度與畫面記憶度上的差異，探索效率與視覺專注度的平衡。"
+          },
+          {
+            label: "線框圖與視覺對照",
+            compare: true,
+            code: "INDIE GAME // WIREFRAME",
+            gallery: [
+              { label: "視覺介面", img: "./images/ux-1.jpg" },
+              { label: "線框結構", img: "./images/ux-wire.jpg" }
+            ],
+            desc: "左右拖曳拉桿對照資訊架構線框（Wireframe）與實際展示視覺介面的版面配置。"
+          },
+          {
+            label: "A/B 實驗測試方式",
+            code: "INDIE GAME // A/B METHOD",
+            gallery: [
+              { label: "測試指標", img: "./images/ux-flow.jpg" },
+              { label: "對照介面", img: "./images/ux-2.jpg" }
+            ],
+            desc: "固定相同作品素材與文字字數，透過快找任務與看圖記憶測驗，記錄完成秒數、點擊次數與答對題數。"
+          }
+        ]
+      }
+    ];
+
+    let currentProject = 0;
+    let currentView = 0;
+    let currentPhoto = 0;
+    let smartDimEnabled = true;
+    let dimTimer = null;
+
+    const stageCard = document.getElementById("stageCard");
+    const stageMedia = document.getElementById("stageMedia");
+    const compareHandle = document.getElementById("compareHandle");
+    const dockSection = document.getElementById("dockSection");
+    const thumbStrip = document.getElementById("thumbStrip");
+    const photoPills = document.getElementById("photoPills");
+    const photoCounter = document.getElementById("photoCounter");
+
+    function buildFallbackHTML(code, title, subtitle) {
+      return `
+        <div class="stage-fallback">
+          <div class="fallback-grid"></div>
+          <div style="font-size:11px; color:#5ed3f3; letter-spacing:0.12em; font-weight:700; z-index:2;">${code}</div>
+          <div style="z-index:2;">
+            <div style="font-size:21px; font-weight:700; color:#f3f5f8; margin-bottom:6px;">${title}</div>
+            <div style="font-size:12px; color:#98a2b3;">${subtitle}（確認 ./images/ 檔名與副檔名一致即可顯示）</div>
+          </div>
+          <div style="font-size:10px; color:#667085; z-index:2;">MULTI-PHOTO IN-PAGE STAGE</div>
+        </div>
+      `;
+    }
+
+    function renderPhotoBar(gallery) {
+      photoCounter.textContent = `照片 ${currentPhoto + 1} / ${gallery.length}`;
+      photoPills.innerHTML = gallery.map((g, idx) => `
+        <button class="photo-pill-btn ${idx === currentPhoto ? 'active' : ''}" data-pidx="${idx}" type="button">
+          ${g.label}
+        </button>
+      `).join("");
+
+      photoPills.querySelectorAll(".photo-pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentPhoto = Number(btn.dataset.pidx);
+          renderStage();
+        });
+      });
+    }
+
+    function renderStage() {
+      const p = projects[currentProject];
+      const v = p.views[currentView] || p.views[0];
+      const gallery = v.gallery || [];
+      if (currentPhoto >= gallery.length) currentPhoto = 0;
+      const activePhoto = gallery[currentPhoto] || { label: v.label, img: "" };
+
+      document.getElementById("projectIndex").textContent = `PROJECT ${p.id} / 0${projects.length}`;
+      document.getElementById("projectYear").textContent = p.year;
+      document.getElementById("stageCategory").textContent = p.category;
+      document.getElementById("stageAward").textContent = p.award;
+      document.getElementById("projectTitle").textContent = p.title;
+      document.getElementById("projectRole").textContent = p.role;
+      document.getElementById("projectDesc").textContent = v.desc;
+
+      // 自動依照每個作品有幾個分頁顯示按鈕（支援 1、2 或 3 個分頁）
+      document.querySelectorAll(".view-tab").forEach((btn, idx) => {
+        if (p.views[idx]) {
+          btn.style.display = "block";
+          btn.textContent = `0${idx + 1} ${p.views[idx].compare ? '視覺對照拉桿' : p.views[idx].label}`;
+          btn.classList.toggle("active", idx === currentView);
+        } else {
+          btn.style.display = "none";
+        }
+      });
+
+      const toolsList = document.getElementById("toolsList");
+      toolsList.innerHTML = p.tools.map(t => `<span class="tool-tag">${t}</span>`).join("");
+
+      const actionRow = document.getElementById("actionRow");
+      if (p.link) {
+        actionRow.innerHTML = `<a class="pill-btn cta-watch" href="${p.link}" target="${p.link.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer">${p.linkLabel || '開啟作品連結 ↗'}</a>`;
+      } else {
+        actionRow.innerHTML = `<span class="pill-btn cta-pending">${p.linkLabel || '尚未上傳'}</span>`;
+      }
+
+      renderPhotoBar(gallery);
+
+      if (v.compare && gallery.length >= 2) {
+        const basePhoto = gallery[0];
+        const overlayPhoto = gallery[currentPhoto === 0 ? 1 : currentPhoto];
+        stageMedia.innerHTML = `
+          <img src="${basePhoto.img}" alt="${p.title}" onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + basePhoto.label, p.title, basePhoto.label).replace(/"/g, '&quot;')}\`" />
+          <div class="compare-overlay visible" id="compareOverlay">
+            <img src="${overlayPhoto.img}" alt="${p.title} 對照" style="width:${stageCard.offsetWidth}px; max-width:none; height:100%; object-fit:cover;"
+                 onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + overlayPhoto.label, p.title, overlayPhoto.label).replace(/"/g, '&quot;')}\`" />
+          </div>
+        `;
+        compareHandle.classList.add("visible");
+        compareHandle.style.left = "50%";
+      } else {
+        compareHandle.classList.remove("visible");
+        stageMedia.innerHTML = `
+          <img src="${activePhoto.img}" alt="${p.title}" onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + activePhoto.label, p.title, activePhoto.label).replace(/"/g, '&quot;')}\`" />
+        `;
+      }
+
+      document.querySelectorAll(".thumb-card").forEach((card, idx) => {
+        card.classList.toggle("active", idx === currentProject);
+      });
+    }
+
+    function renderThumbs() {
+      thumbStrip.innerHTML = projects.map((p, idx) => {
+        const firstImg = p.views[0]?.gallery?.[0]?.img || "";
+        return `
+          <div class="thumb-card ${idx === 0 ? 'active' : ''}" data-idx="${idx}">
+            <div class="thumb-preview">
+              <img src="${firstImg}" alt="${p.title}" onerror="this.outerHTML='<div class=\\'thumb-mini-placeholder\\'>${p.id} · ${p.category.slice(0,4)}</div>'" />
+            </div>
+            <div class="thumb-title">${p.title}</div>
+            <div class="thumb-cat ${p.isAward ? '' : 'regular'}">${p.isAward ? '🏆 ' + p.award : p.award}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".thumb-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.idx);
+          if (idx !== currentProject) {
+            currentProject = idx;
+            currentView = 0;
+            currentPhoto = 0;
+            renderStage();
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll(".view-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentView = Number(btn.dataset.view);
+        currentPhoto = 0;
+        renderStage();
+      });
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      currentProject = (currentProject - 1 + projects.length) % projects.length;
+      currentView = 0;
+      currentPhoto = 0;
+      renderStage();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      currentProject = (currentProject + 1) % projects.length;
+      currentView = 0;
+      currentPhoto = 0;
+      renderStage();
+    });
+
+    stageCard.addEventListener("mousemove", (e) => {
+      const rect = stageCard.getBoundingClientRect();
+      const pctX = (e.clientX - rect.left) / rect.width;
+      const pctY = (e.clientY - rect.top) / rect.height;
+
+      const rotateY = (pctX - 0.5) * 6;
+      const rotateX = (0.5 - pctY) * 6;
+      stageCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+
+      const overlay = document.getElementById("compareOverlay");
+      if (overlay) {
+        const clamped = Math.max(5, Math.min(95, pctX * 100));
+        overlay.style.width = `${clamped}%`;
+        compareHandle.style.left = `${clamped}%`;
+      }
+
+      if (smartDimEnabled && !dockSection.classList.contains("auto-dimmed")) {
+        clearTimeout(dimTimer);
+        dimTimer = setTimeout(() => dockSection.classList.add("auto-dimmed"), 1500);
+      }
+    });
+
+    stageCard.addEventListener("mouseleave", () => {
+      stageCard.style.transform = "rotateX(0deg) rotateY(0deg)";
+      clearTimeout(dimTimer);
+      dockSection.classList.remove("auto-dimmed");
+    });
+
+    const smartDimBtn = document.getElementById("smartDimBtn");
+    smartDimBtn.addEventListener("click", () => {
+      smartDimEnabled = !smartDimEnabled;
+      smartDimBtn.textContent = smartDimEnabled ? "視覺降噪：自動" : "視覺降噪：關閉";
+      smartDimBtn.classList.toggle("active-mode", smartDimEnabled);
+      if (!smartDimEnabled) {
+        clearTimeout(dimTimer);
+        dockSection.classList.remove("auto-dimmed");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") document.getElementById("prevBtn").click();
+      if (e.key === "ArrowRight") document.getElementById("nextBtn").click();
+      if (e.key === "1") document.querySelector('.view-tab[data-view="0"]').click();
+      if (e.key === "2") document.querySelector('.view-tab[data-view="1"]').click();
+      if (e.key === "3") document.querySelector('.view-tab[data-view="2"]').click();
+    });
+
+    const aboutDrawer = document.getElementById("aboutDrawer");
+    document.getElementById("openAboutBtn").addEventListener("click", () => aboutDrawer.classList.add("open"));
+    document.getElementById("closeAboutBtn").addEventListener("click", () => aboutDrawer.classList.remove("open"));
+    aboutDrawer.addEventListener("click", (e) => {
+      if (e.target === aboutDrawer) aboutDrawer.classList.remove("open");
+    });
+
+    renderThumbs();
+    renderStage();
+  </script>
+</body>
+</html>
