@@ -303,7 +303,7 @@
       justify-content: space-between;
       align-items: center;
       pointer-events: none;
-      z-index: 10;
+      z-index: 25;
     }
 
     .badge {
@@ -318,6 +318,19 @@
     .badge-award {
       border-color: rgba(245, 158, 11, 0.45);
       color: #fcd34d;
+      text-decoration: none;
+      pointer-events: auto;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    a.badge-award {
+      cursor: pointer;
+    }
+
+    a.badge-award:hover {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #fcd34d;
+      transform: translateY(-1px);
     }
 
     .stage-nav-btn {
@@ -766,6 +779,7 @@
         tags: ["film"],
         category: "微電影創作",
         award: "2025 金犢獎 全球銅獎",
+        awardLink: "https://www.timesawards.com.tw/Home/myworksDetail?id=2922&liname=3",
         title: "《三輪》",
         role: "擔任職務：導演、攝影、剪輯、調色",
         link: "https://drive.google.com/file/d/1I7akf2uFyNBE7LXLDcJO3HpRamhgrB5j/view?usp=sharing",
@@ -959,12 +973,13 @@
           },
           {
             label: "標準字發想",
+            compare: true,
             code: "WHALE // TITLE & LETTERING",
             gallery: [
               { label: "標準字設計", img: "imageswhale-3d-14.png", caption: "轉化童趣筆觸後的正式片名標準字。" },
               { label: "小學生手寫體", img: "imageswhale-3d-15.jpg", caption: "邀請小學生親筆書寫的原始字形參考。" }
             ],
-            desc: "實際邀請小學生親筆寫下《鯨魚鯨魚！帶我到夢裡》，再以此童趣筆觸重新轉化設計成片名標準字。"
+            desc: "左右拖曳拉桿對照小學生親筆手寫字形與轉化後的正式片名標準字，呈現童趣筆觸如何被保留並整合進主視覺。"
           }
         ]
       },
@@ -1085,7 +1100,12 @@
       document.getElementById("projectIndex").textContent = `PROJECT ${p.id} / 0${projects.length}`;
       document.getElementById("projectYear").textContent = p.year;
       document.getElementById("stageCategory").textContent = p.category;
-      document.getElementById("stageAward").textContent = p.award;
+      const stageAwardEl = document.getElementById("stageAward");
+      if (p.awardLink) {
+        stageAwardEl.outerHTML = `<a class="badge badge-award" id="stageAward" href="${p.awardLink}" target="_blank" rel="noopener noreferrer" title="點擊查看得獎紀錄">${p.award} ↗</a>`;
+      } else {
+        stageAwardEl.outerHTML = `<span class="badge badge-award" id="stageAward">${p.award}</span>`;
+      }
       document.getElementById("projectTitle").textContent = p.title;
       document.getElementById("projectRole").textContent = p.role;
       document.getElementById("projectDesc").textContent = v.desc;
