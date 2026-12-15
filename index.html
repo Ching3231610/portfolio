@@ -320,14 +320,11 @@
       color: #fcd34d;
       text-decoration: none;
       pointer-events: auto;
+      cursor: pointer;
       transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
     }
 
-    a.badge-award {
-      cursor: pointer;
-    }
-
-    a.badge-award:hover {
+    .badge-award:hover {
       background: rgba(245, 158, 11, 0.22);
       border-color: #fcd34d;
       transform: translateY(-1px);
@@ -678,7 +675,7 @@
       <div class="stage-card" id="stageCard">
         <div class="stage-badge-bar">
           <span class="badge" id="stageCategory">微電影創作</span>
-          <span class="badge badge-award" id="stageAward">2025 金犢獎 全球銅獎</span>
+          <a class="badge badge-award" id="stageAward" href="#" target="_blank" rel="noopener noreferrer">2025 金犢獎 全球銅獎 ↗</a>
         </div>
 
         <button class="stage-nav-btn stage-prev" id="prevBtn" type="button" aria-label="上一件作品">‹</button>
@@ -827,6 +824,7 @@
         tags: ["film"],
         category: "商業廣告製作",
         award: "2026 金犢獎 優勝",
+        awardLink: "https://drive.google.com/file/d/1XMrhWdDy4dLxJLVjqpPZUIoYE9F_uikP/view?usp=drive_link",
         title: "《最近的距離》",
         role: "擔任職務：副導演、攝影",
         link: "https://drive.google.com/file/d/1XMrhWdDy4dLxJLVjqpPZUIoYE9F_uikP/view?usp=drive_link",
@@ -862,6 +860,7 @@
         tags: ["design"],
         category: "品牌吉祥物與企劃",
         award: "2024 夯運動黑客松 全國首獎",
+        awardLink: "https://www.instagram.com/yc_v_24/",
         title: "高雄運動城市品牌與吉祥物設計",
         role: "擔任職務：企劃構想、角色以及周邊設計",
         link: "",
@@ -911,6 +910,7 @@
         tags: ["film"],
         category: "影像表演與製作",
         award: "2025 青春有影 百大精選獎",
+        awardLink: "https://www.instagram.com/yc_v_24/",
         title: "《青春巴斯塔》",
         role: "擔任職務：演員（飾 KIKI）",
         link: "",
@@ -944,6 +944,7 @@
         tags: ["design"],
         category: "2D/3D 混合動畫",
         award: "16:9 ｜ 約 5.5 分鐘",
+        awardLink: "https://drive.google.com/file/d/1d_6M9ohQRzr4yd8mMA1oGAdUfX_z7yeY/view?usp=sharing",
         title: "《鯨魚鯨魚！帶我到夢裡》",
         role: "Whale, Whale! Take Me to My Dreams!｜兒童心理困境與夢境敘事專題",
         link: "https://drive.google.com/file/d/1d_6M9ohQRzr4yd8mMA1oGAdUfX_z7yeY/view?usp=sharing",
@@ -990,6 +991,7 @@
         tags: ["film"],
         category: "微電影攝影起點",
         award: "2023 大和影展 參展作品",
+        awardLink: "https://www.instagram.com/yc_v_24/",
         title: "《希望的種子》",
         role: "擔任職務：攝影",
         link: "",
@@ -1100,12 +1102,14 @@
       document.getElementById("projectIndex").textContent = `PROJECT ${p.id} / 0${projects.length}`;
       document.getElementById("projectYear").textContent = p.year;
       document.getElementById("stageCategory").textContent = p.category;
+
       const stageAwardEl = document.getElementById("stageAward");
-      if (p.awardLink) {
-        stageAwardEl.outerHTML = `<a class="badge badge-award" id="stageAward" href="${p.awardLink}" target="_blank" rel="noopener noreferrer" title="點擊查看得獎紀錄">${p.award} ↗</a>`;
-      } else {
-        stageAwardEl.outerHTML = `<span class="badge badge-award" id="stageAward">${p.award}</span>`;
-      }
+      const targetHref = p.awardLink || p.link || "#";
+      stageAwardEl.setAttribute("href", targetHref);
+      stageAwardEl.setAttribute("target", "_blank");
+      stageAwardEl.setAttribute("rel", "noopener noreferrer");
+      stageAwardEl.textContent = `${p.award} ↗`;
+
       document.getElementById("projectTitle").textContent = p.title;
       document.getElementById("projectRole").textContent = p.role;
       document.getElementById("projectDesc").textContent = v.desc;
@@ -1135,10 +1139,15 @@
       if (v.compare && gallery.length >= 2) {
         const basePhoto = gallery[0];
         const overlayPhoto = gallery[currentPhoto === 0 ? 1 : currentPhoto];
+        const isLetteringCompare = v.code === "WHALE // TITLE & LETTERING";
+        const fitStyle = isLetteringCompare
+          ? "object-fit:contain; background:#0d1017;"
+          : "object-fit:cover;";
+
         stageMedia.innerHTML = `
-          <img src="${basePhoto.img}" alt="${p.title}" decoding="async" onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + basePhoto.label, p.title, basePhoto.label).replace(/"/g, '&quot;')}\`" />
+          <img src="${basePhoto.img}" alt="${p.title}" decoding="async" style="${fitStyle}" onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + basePhoto.label, p.title, basePhoto.label).replace(/"/g, '&quot;')}\`" />
           <div class="compare-overlay visible" id="compareOverlay">
-            <img src="${overlayPhoto.img}" alt="${p.title} 對照" decoding="async" style="width:${stageCard.offsetWidth}px; max-width:none; height:100%; object-fit:cover;"
+            <img src="${overlayPhoto.img}" alt="${p.title} 對照" decoding="async" style="width:${stageCard.offsetWidth}px; max-width:none; height:100%; ${fitStyle}"
                  onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + overlayPhoto.label, p.title, overlayPhoto.label).replace(/"/g, '&quot;')}\`" />
           </div>
         `;
