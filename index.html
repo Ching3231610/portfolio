@@ -80,7 +80,7 @@
       border-radius: 999px;
       font-size: 12px;
       cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -91,6 +91,10 @@
       border-color: var(--border-active);
       color: var(--text-primary);
       background: var(--bg-elevated);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
     }
 
     .pill-btn.active-mode {
@@ -142,6 +146,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      perspective: 1100px;
     }
 
     .stage-card {
@@ -153,11 +158,37 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.2s ease-out;
       user-select: none;
+      transform-style: preserve-3d;
     }
 
-    .stage-card:hover { border-color: var(--border-active); }
+    .stage-card.is-comparing {
+      cursor: ew-resize;
+    }
+
+    .stage-card:hover {
+      border-color: var(--border-active);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(94, 211, 243, 0.12);
+    }
+
+    .stage-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(94, 211, 243, 0.11),
+        transparent 70%
+      );
+    }
+
+    .stage-card:hover .stage-spotlight {
+      opacity: 1;
+    }
 
     .stage-media {
       width: 100%;
@@ -171,6 +202,21 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    @keyframes stageFadeIn {
+      from {
+        opacity: 0.45;
+        transform: scale(1.012);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .stage-animate {
+      animation: stageFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .stage-fallback {
@@ -200,6 +246,11 @@
       border-radius: 12px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease;
+    }
+
+    .multi-photo-bar:hover {
+      border-color: rgba(255, 255, 255, 0.14);
     }
 
     .multi-photo-top {
@@ -208,6 +259,38 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .photo-pills-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .photo-step-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .photo-step-btn:hover {
+      color: var(--accent-cyan);
+      border-color: var(--border-active);
+      background: rgba(94, 211, 243, 0.08);
+    }
+
+    .photo-step-btn:active {
+      transform: scale(0.92);
     }
 
     .photo-pills {
@@ -226,12 +309,16 @@
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
     }
 
     .photo-pill-btn:hover {
       color: var(--text-primary);
       border-color: var(--border-active);
+    }
+
+    .photo-pill-btn:active {
+      transform: scale(0.96);
     }
 
     .photo-pill-btn.active {
@@ -276,8 +363,8 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: var(--accent-cyan);
       color: #05070a;
@@ -286,13 +373,19 @@
       display: none;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 14px rgba(94, 211, 243, 0.55);
+      box-shadow: 0 0 16px rgba(94, 211, 243, 0.6);
       pointer-events: none;
       z-index: 15;
       will-change: left;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .compare-handle.visible { display: flex; }
+
+    .stage-card.is-comparing:hover .compare-handle {
+      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow: 0 0 22px rgba(94, 211, 243, 0.8);
+    }
 
     .stage-badge-bar {
       position: absolute;
@@ -345,13 +438,18 @@
       align-items: center;
       justify-content: center;
       z-index: 20;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
     }
 
     .stage-nav-btn:hover {
       background: var(--accent-cyan);
       color: #05070a;
       border-color: var(--accent-cyan);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .stage-nav-btn:active {
+      transform: translateY(-50%) scale(0.95);
     }
 
     .stage-prev { left: 14px; }
@@ -403,10 +501,12 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
     }
 
     .view-tab:hover { color: var(--text-primary); }
+
+    .view-tab:active { transform: scale(0.98); }
 
     .view-tab.active {
       background: var(--bg-elevated);
@@ -418,6 +518,21 @@
       line-height: 1.75;
       color: #d0d5dd;
       min-height: 112px;
+    }
+
+    @keyframes textSoftSlide {
+      from {
+        opacity: 0.35;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .desc-animate {
+      animation: textSoftSlide 0.24s ease-out;
     }
 
     .tools-list {
@@ -433,6 +548,12 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tool-tag:hover {
+      border-color: rgba(94, 211, 243, 0.35);
+      color: var(--text-primary);
     }
 
     .action-row {
@@ -502,12 +623,16 @@
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
     }
 
     .filter-btn:hover {
       color: var(--text-primary);
       border-color: var(--border-active);
+    }
+
+    .filter-btn:active {
+      transform: scale(0.96);
     }
 
     .filter-btn.active {
@@ -544,9 +669,13 @@
     }
 
     .thumb-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       border-color: rgba(94, 211, 243, 0.5);
       background: var(--bg-elevated);
+    }
+
+    .thumb-card:active {
+      transform: translateY(-1px) scale(0.99);
     }
 
     .thumb-card.active {
@@ -567,6 +696,11 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.28s ease;
+    }
+
+    .thumb-card:hover .thumb-preview img {
+      transform: scale(1.04);
     }
 
     .thumb-mini-placeholder {
@@ -608,9 +742,14 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
 
-    .about-drawer.open { display: flex; }
+    .about-drawer.open {
+      display: flex;
+      opacity: 1;
+    }
 
     .about-box {
       background: var(--bg-surface);
@@ -623,6 +762,12 @@
       flex-direction: column;
       gap: 15px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      transform: translateY(8px);
+      transition: transform 0.22s ease;
+    }
+
+    .about-drawer.open .about-box {
+      transform: translateY(0);
     }
 
     .about-box h2 { font-size: 20px; }
@@ -673,6 +818,7 @@
   <main>
     <div class="stage-wrapper">
       <div class="stage-card" id="stageCard">
+        <div class="stage-spotlight" id="stageSpotlight"></div>
         <div class="stage-badge-bar">
           <span class="badge" id="stageCategory">微電影創作</span>
           <a class="badge badge-award" id="stageAward" href="#" target="_blank" rel="noopener noreferrer">2025 金犢獎 全球銅獎 ↗</a>
@@ -687,7 +833,11 @@
 
       <div class="multi-photo-bar" id="multiPhotoBar">
         <div class="multi-photo-top">
-          <div class="photo-pills" id="photoPills"></div>
+          <div class="photo-pills-wrap">
+            <button class="photo-step-btn" id="photoPrevBtn" type="button" aria-label="上一張照片">‹</button>
+            <div class="photo-pills" id="photoPills"></div>
+            <button class="photo-step-btn" id="photoNextBtn" type="button" aria-label="下一張照片">›</button>
+          </div>
           <span class="photo-counter" id="photoCounter">照片 1 / 4</span>
         </div>
         <div class="photo-caption" id="photoCaption"></div>
@@ -1018,10 +1168,13 @@
     let smartDimEnabled = true;
     let dimTimer = null;
     let rafPending = false;
-    let latestMouseX = 0;
+    let latestClientX = 0;
+    let latestClientY = 0;
+    let isDraggingCompare = false;
     const preloadedSet = new Set();
 
     const stageCard = document.getElementById("stageCard");
+    const stageSpotlight = document.getElementById("stageSpotlight");
     const stageMedia = document.getElementById("stageMedia");
     const compareHandle = document.getElementById("compareHandle");
     const dockSection = document.getElementById("dockSection");
@@ -1029,6 +1182,14 @@
     const photoPills = document.getElementById("photoPills");
     const photoCounter = document.getElementById("photoCounter");
     const photoCaption = document.getElementById("photoCaption");
+    const projectDescEl = document.getElementById("projectDesc");
+
+    function triggerSoftAnim(el, className) {
+      if (!el) return;
+      el.classList.remove(className);
+      void el.offsetWidth;
+      el.classList.add(className);
+    }
 
     function matchesFilter(project, filterKey) {
       if (filterKey === "all") return true;
@@ -1112,7 +1273,8 @@
 
       document.getElementById("projectTitle").textContent = p.title;
       document.getElementById("projectRole").textContent = p.role;
-      document.getElementById("projectDesc").textContent = v.desc;
+      projectDescEl.textContent = v.desc;
+      triggerSoftAnim(projectDescEl, "desc-animate");
 
       document.querySelectorAll(".view-tab").forEach((btn, idx) => {
         if (p.views[idx]) {
@@ -1136,7 +1298,10 @@
 
       renderPhotoBar(gallery, v.desc);
 
-      if (v.compare && gallery.length >= 2) {
+      const hasCompare = Boolean(v.compare && gallery.length >= 2);
+      stageCard.classList.toggle("is-comparing", hasCompare);
+
+      if (hasCompare) {
         const basePhoto = gallery[0];
         const overlayPhoto = gallery[currentPhoto === 0 ? 1 : currentPhoto];
         const isLetteringCompare = v.code === "WHALE // TITLE & LETTERING";
@@ -1145,7 +1310,7 @@
           : "object-fit:cover;";
 
         stageMedia.innerHTML = `
-          <img src="${basePhoto.img}" alt="${p.title}" decoding="async" style="${fitStyle}" onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + basePhoto.label, p.title, basePhoto.label).replace(/"/g, '&quot;')}\`" />
+          <img class="stage-animate" src="${basePhoto.img}" alt="${p.title}" decoding="async" style="${fitStyle}" onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + basePhoto.label, p.title, basePhoto.label).replace(/"/g, '&quot;')}\`" />
           <div class="compare-overlay visible" id="compareOverlay">
             <img src="${overlayPhoto.img}" alt="${p.title} 對照" decoding="async" style="width:${stageCard.offsetWidth}px; max-width:none; height:100%; ${fitStyle}"
                  onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + overlayPhoto.label, p.title, overlayPhoto.label).replace(/"/g, '&quot;')}\`" />
@@ -1156,7 +1321,7 @@
       } else {
         compareHandle.classList.remove("visible");
         stageMedia.innerHTML = `
-          <img src="${activePhoto.img}" alt="${p.title}" decoding="async" onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + activePhoto.label, p.title, activePhoto.label).replace(/"/g, '&quot;')}\`" />
+          <img class="stage-animate" src="${activePhoto.img}" alt="${p.title}" decoding="async" onerror="this.outerHTML=\`${buildFallbackHTML(v.code + ' · ' + activePhoto.label, p.title, activePhoto.label).replace(/"/g, '&quot;')}\`" />
         `;
       }
 
@@ -1197,6 +1362,20 @@
         });
       });
     }
+
+    document.getElementById("photoPrevBtn").addEventListener("click", () => {
+      const gallery = (projects[currentProject].views[currentView] || projects[currentProject].views[0]).gallery || [];
+      if (!gallery.length) return;
+      currentPhoto = (currentPhoto - 1 + gallery.length) % gallery.length;
+      renderStage();
+    });
+
+    document.getElementById("photoNextBtn").addEventListener("click", () => {
+      const gallery = (projects[currentProject].views[currentView] || projects[currentProject].views[0]).gallery || [];
+      if (!gallery.length) return;
+      currentPhoto = (currentPhoto + 1) % gallery.length;
+      renderStage();
+    });
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1246,25 +1425,59 @@
       }
     });
 
-    stageCard.addEventListener("mousemove", (e) => {
+    stageCard.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, a")) return;
       const overlay = document.getElementById("compareOverlay");
-      if (!overlay) return;
-      latestMouseX = e.clientX;
+      if (overlay) {
+        isDraggingCompare = true;
+        stageCard.setPointerCapture(e.pointerId);
+      }
+    });
+
+    stageCard.addEventListener("pointerup", (e) => {
+      if (isDraggingCompare) {
+        isDraggingCompare = false;
+        if (stageCard.hasPointerCapture(e.pointerId)) {
+          stageCard.releasePointerCapture(e.pointerId);
+        }
+      }
+    });
+
+    stageCard.addEventListener("pointermove", (e) => {
+      latestClientX = e.clientX;
+      latestClientY = e.clientY;
       if (rafPending) return;
       rafPending = true;
       requestAnimationFrame(() => {
         rafPending = false;
         const rect = stageCard.getBoundingClientRect();
-        const pctX = ((latestMouseX - rect.left) / rect.width) * 100;
-        const clamped = Math.max(5, Math.min(95, pctX));
-        overlay.style.width = `${clamped}%`;
-        compareHandle.style.left = `${clamped}%`;
+        const relX = latestClientX - rect.left;
+        const relY = latestClientY - rect.top;
+        const pctX = (relX / rect.width) * 100;
+        const pctY = (relY / rect.height) * 100;
+
+        stageSpotlight.style.setProperty("--spot-x", `${pctX}%`);
+        stageSpotlight.style.setProperty("--spot-y", `${pctY}%`);
+
+        const normX = (pctX / 100) - 0.5;
+        const normY = (pctY / 100) - 0.5;
+        const rotateY = isDraggingCompare ? 0 : normX * 4.2;
+        const rotateX = isDraggingCompare ? 0 : -normY * 3.4;
+        stageCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+
+        const overlay = document.getElementById("compareOverlay");
+        if (overlay) {
+          const clamped = Math.max(5, Math.min(95, pctX));
+          overlay.style.width = `${clamped}%`;
+          compareHandle.style.left = `${clamped}%`;
+        }
       });
     });
 
     stageCard.addEventListener("mouseleave", () => {
       clearTimeout(dimTimer);
       dockSection.classList.remove("auto-dimmed");
+      stageCard.style.transform = "rotateX(0deg) rotateY(0deg)";
     });
 
     const smartDimBtn = document.getElementById("smartDimBtn");
