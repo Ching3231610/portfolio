@@ -484,15 +484,16 @@
 
     .view-tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       background: var(--bg-surface);
       padding: 5px;
       border-radius: 12px;
       border: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
     }
 
     .view-tab {
-      flex: 1;
+      flex: 1 1 auto;
       padding: 8px 10px;
       border: none;
       border-radius: 8px;
@@ -856,8 +857,9 @@
 
       <div class="view-tabs" role="tablist">
         <button class="view-tab active" data-view="0" type="button" id="tab0">01 故事與核心</button>
-        <button class="view-tab" data-view="1" type="button" id="tab1">02 視覺對照拉桿</button>
-        <button class="view-tab" data-view="2" type="button" id="tab2">03 製作與創作脈絡</button>
+        <button class="view-tab" data-view="1" type="button" id="tab1">02 LOG 與調色拉桿</button>
+        <button class="view-tab" data-view="2" type="button" id="tab2">03 Planar Tracker 拉桿</button>
+        <button class="view-tab" data-view="3" type="button" id="tab3">04 製作與創作脈絡</button>
       </div>
 
       <p class="project-desc" id="projectDesc"></p>
@@ -868,7 +870,7 @@
 
       <div class="shortcut-hint">
         <span><kbd>←</kbd> <kbd>→</kbd> 切換作品</span>
-        <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 頁內切換分頁</span>
+        <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> 頁內切換分頁</span>
         <span>停留舞台 1.5 秒自動降低下方縮圖干擾</span>
       </div>
     </section>
@@ -934,7 +936,7 @@
         tools: ["LOG 格式拍攝", "Planar Tracker", "四個三拍節奏剪輯", "FX30", "DaVinci Resolve"],
         views: [
           {
-            label: "創作緣起與核心",
+            label: "故事與核心",
             code: "TRICYCLE // GLOBAL BRONZE AWARD",
             gallery: [
               { label: "劇照 01", img: "imageshero-2.jpg", caption: "以三輪車模型為情感載體，開啟尋找過往記憶的旅程。" },
@@ -945,19 +947,27 @@
             desc: "隨著年紀漸長，我們逐漸追求自己的目標，卻也在無形中疏遠了對父母的關心。每當看見街上親子間的互動，總讓我想起童年與父母相處的時光。《三輪》以三輪車模型為情感載體，喚起與父親的回憶，也促使我踏上尋找過往記憶的旅程，重新連結這段深藏心底的親情。"
           },
           {
-            label: "LOG 原片與懷舊調色對照",
+            label: "LOG 與調色拉桿",
             compare: true,
             code: "TRICYCLE // LOG & COLOR",
             gallery: [
               { label: "成片調色", img: "imageshero-2.jpg", caption: "DaVinci Resolve 後製懷舊色調，保留記憶溫度。" },
-              { label: "LOG 灰片", img: "imageshero-2-1.jpg", caption: "FX30 LOG 原始灰片，保留高光與暗部細節。" },
+              { label: "LOG 灰片", img: "imageshero-2-1.jpg", caption: "FX30 LOG 原始灰片，保留高光與暗部細節。" }
+            ],
+            desc: "左右拖曳拉桿比對 FX30 LOG 原始灰片與 DaVinci Resolve 後製懷舊色調的色彩還原與層次變化。"
+          },
+          {
+            label: "Planar Tracker 拉桿",
+            compare: true,
+            code: "TRICYCLE // PLANAR TRACKER",
+            gallery: [
               { label: "Planar Tracker", img: "img src=imagessanlun5-1.jpg", caption: "使用 Planar Tracker 進行平面追蹤與畫面合成。" },
               { label: "實拍畫面", img: "img src=imagessanlun5.jpg", caption: "原始拍攝畫面，作為追蹤與合成基準。" }
             ],
-            desc: "左右拖曳拉桿比對 LOG 原始灰片與後製懷舊色調、Planar Tracker 追蹤卡片的四角透視。"
+            desc: "左右拖曳拉桿對照 Planar Tracker 平面追蹤合成後的畫面與原始實拍基準畫面。"
           },
           {
-            label: "畫面美學與三拍節奏",
+            label: "製作與創作脈絡",
             code: "TRICYCLE // RHYTHM & AESTHETICS",
             gallery: [
               { label: "拍攝花絮 01", img: "img src=imagessanlun3.jpg", caption: "配合音樂「四個三拍」節奏調整鏡位與剪輯拍點。" },
@@ -974,7 +984,7 @@
         tags: ["film"],
         category: "商業廣告製作",
         award: "2026 金犢獎 優勝",
-        awardLink: "https://www.timesawards.com.tw/Home/myworksDetail?id=3666&liname=3",
+        awardLink: "https://drive.google.com/file/d/1XMrhWdDy4dLxJLVjqpPZUIoYE9F_uikP/view?usp=drive_link",
         title: "《最近的距離》",
         role: "擔任職務：副導演、攝影",
         link: "https://drive.google.com/file/d/1XMrhWdDy4dLxJLVjqpPZUIoYE9F_uikP/view?usp=drive_link",
@@ -1010,7 +1020,7 @@
         tags: ["design"],
         category: "品牌吉祥物與企劃",
         award: "2024 夯運動黑客松 全國首獎",
-        awardLink: "https://www.sports.gov.tw/News_Content/310/10238",
+        awardLink: "https://www.instagram.com/yc_v_24/",
         title: "高雄運動城市品牌與吉祥物設計",
         role: "擔任職務：企劃構想、角色以及周邊設計",
         link: "",
@@ -1060,11 +1070,11 @@
         tags: ["film"],
         category: "影像表演與製作",
         award: "2025 青春有影 百大精選獎",
-        awardLink: "https://micromovie.org.tw/2025yffaward-list/",
+        awardLink: "https://www.instagram.com/yc_v_24/",
         title: "《青春巴斯塔》",
         role: "擔任職務：演員（飾 KIKI）",
         link: "",
-        linkLabel: "▶ 觀看《青春巴斯塔》完整影片 ↗",
+        linkLabel: "⏳ 作品連結還沒上傳，敬請期待",
         tools: ["鏡頭表演", "攝影機走位與景別理解", "情緒張力詮釋"],
         views: [
           {
@@ -1081,7 +1091,7 @@
             code: "PASTA // CREATIVE MEANING",
             gallery: [
               { label: "情緒特寫", img: "imageshero-3.jpg", caption: "近距離情緒特寫，讓觀眾更容易走進角色內心。" },
-              { label: "中景鏡頭", img: "imageshero-6.jpg", caption: "中景畫面呈現人物與空間的互動關係。" }
+              { label: "中景鏡頭", img: "imageshero-2.jpg", caption: "中景畫面呈現人物與空間的互動關係。" }
             ],
             desc: "從幕後走到幕前並獲得肯定，讓我更理解情緒如何被接收與共鳴；未來在創作時，我希望讓觀眾與使用者更容易走進角色的情緒世界，在觀看當下產生真實的觸動。"
           }
@@ -1127,7 +1137,7 @@
             compare: true,
             code: "WHALE // TITLE & LETTERING",
             gallery: [
-              { label: "標準字設計", img: "imageswhale-3d-8.jpg", caption: "轉化童趣筆觸後的正式片名標準字。" },
+              { label: "標準字設計", img: "imageswhale-3d-14.png", caption: "轉化童趣筆觸後的正式片名標準字。" },
               { label: "小學生手寫體", img: "imageswhale-3d-15.jpg", caption: "邀請小學生親筆書寫的原始字形參考。" }
             ],
             desc: "左右拖曳拉桿對照小學生親筆手寫字形與轉化後的正式片名標準字，呈現童趣筆觸如何被保留並整合進主視覺。"
@@ -1145,7 +1155,7 @@
         title: "《希望的種子》",
         role: "擔任職務：攝影",
         link: "",
-        linkLabel: "▶ 觀看《希望的種子》完整影片 ↗",
+        linkLabel: "🎬 2023 大和影展參展作品",
         tools: ["實拍掌鏡", "基礎構圖與光影", "微電影初體驗"],
         views: [
           {
@@ -1279,7 +1289,7 @@
       document.querySelectorAll(".view-tab").forEach((btn, idx) => {
         if (p.views[idx]) {
           btn.style.display = "block";
-          btn.textContent = `0${idx + 1} ${p.views[idx].compare ? '視覺對照拉桿' : p.views[idx].label}`;
+          btn.textContent = `0${idx + 1} ${p.views[idx].label}`;
           btn.classList.toggle("active", idx === currentView);
         } else {
           btn.style.display = "none";
@@ -1497,6 +1507,7 @@
       if (e.key === "1") document.querySelector('.view-tab[data-view="0"]')?.click();
       if (e.key === "2") document.querySelector('.view-tab[data-view="1"]')?.click();
       if (e.key === "3") document.querySelector('.view-tab[data-view="2"]')?.click();
+      if (e.key === "4") document.querySelector('.view-tab[data-view="3"]')?.click();
     });
 
     const aboutDrawer = document.getElementById("aboutDrawer");
